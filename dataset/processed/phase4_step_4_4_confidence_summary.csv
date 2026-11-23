@@ -1,0 +1,13 @@
+Recommended Team,High,Moderate,Low
+Build & CI/CD Team,98,214,9
+Cassandra Database & Storage Team,292,254,52
+Configuration & Deployment Team,28,69,13
+Cross-functional Review,0,0,329
+Distributed Systems Team,64,107,13
+Documentation Team,4,22,23
+Java/JVM Backend Team,42,76,12
+Manual Triage,0,0,2522
+Networking & Protocols Team,20,71,13
+Performance & Reliability Team,6,17,2
+Security Team,38,60,2
+Testing & QA Team,18,122,0

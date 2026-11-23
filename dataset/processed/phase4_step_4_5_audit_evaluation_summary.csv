@@ -1,0 +1,11 @@
+Metric,Value
+Total audit sample records,75.0
+Determinate audit records,73.0
+Correct assessments,38.0
+Partially correct assessments,13.0
+Incorrect assessments,22.0
+Cannot determine assessments,2.0
+Strict AI-review agreement among determinate records (%),52.05
+Partial-credit AI-review index (%),60.96
+Partially correct share among determinate records (%),17.81
+Incorrect assessment share among determinate records (%),30.14
