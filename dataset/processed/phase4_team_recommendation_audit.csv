@@ -1,0 +1,1122 @@
+Issue id,Summary,Description,Recommended Team,Primary Candidate,Secondary Candidate,Top Rule Score,Second Rule Score,Score Margin,Matched Signal Count,Matched Keywords,Recommendation Signal,Review Required,Human-Verified Team,Routing Assessment,Audit Notes
+13319210,CircleCI UnitTests error - java.lang.OutOfMemoryError: Java heap space,"We persistently see on the latest CircleCI trunk the following error:
+
+(MIDRES)
+
+ 
+{code:java}
+BUILD FAILED
+/tmp/cassandra/build.xml:1982: The following error occurred while executing this line:
+/tmp/cassandra/build.xml:1866: java.lang.OutOfMemoryError: Java heap space
+ at java.lang.AbstractStringBuilder.<init>(AbstractStringBuilder.java:68)
+ at java.lang.StringBuffer.<init>(StringBuffer.java:128)
+ at com.sun.org.apache.xml.internal.utils.FastStringBuffer.getString(FastStringBuffer.java:872)
+ at com.sun.org.apache.xml.internal.dtm.ref.sax2dtm.SAX2DTM2.getStringValueX(SAX2DTM2.java:2937)
+ at com.sun.org.apache.xalan.internal.xsltc.dom.DOMAdapter.getStringValueX(DOMAdapter.java:284)
+ at junit_frames.template$dot$5()
+ at junit_frames.applyTemplates5()
+ at junit_frames.package()
+ at junit_frames.template$dot$0()
+ at junit_frames.applyTemplates()
+ at junit_frames.applyTemplates()
+ at junit_frames.transform()
+ at com.sun.org.apache.xalan.internal.xsltc.runtime.AbstractTranslet.transform(AbstractTranslet.java:620)
+ at com.sun.org.apache.xalan.internal.xsltc.trax.TransformerImpl.transform(TransformerImpl.java:730)
+ at com.sun.org.apache.xalan.internal.xsltc.trax.TransformerImpl.transform(TransformerImpl.java:343)
+ at org.apache.tools.ant.taskdefs.optional.TraXLiaison.transform(TraXLiaison.java:201)
+ at org.apache.tools.ant.taskdefs.XSLTProcess.process(XSLTProcess.java:870)
+ at org.apache.tools.ant.taskdefs.XSLTProcess.execute(XSLTProcess.java:408)
+ at org.apache.tools.ant.taskdefs.optional.junit.AggregateTransformer.transform(AggregateTransformer.java:281)
+ at org.apache.tools.ant.taskdefs.optional.junit.XMLResultAggregator.execute(XMLResultAggregator.java:157)
+ at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:292)
+ at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+ at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+ at java.lang.reflect.Method.invoke(Method.java:498)
+ at org.apache.tools.ant.dispatch.DispatchUtils.execute(DispatchUtils.java:99)
+ at org.apache.tools.ant.Task.perform(Task.java:350)
+ at org.apache.tools.ant.taskdefs.Sequential$$Lambda$149/1543351283.accept(Unknown Source)
+ at java.util.Vector.forEach(Vector.java:1275)
+ at org.apache.tools.ant.taskdefs.Sequential.execute(Sequential.java:67)
+ at org.apache.tools.ant.UnknownElement.execute(UnknownElement.java:292)
+ at sun.reflect.GeneratedMethodAccessor4.invoke(Unknown Source)
+ at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+Total time: 2 minutes 52 seconds
+Exited with code exit status 1
+CircleCI received exit code 1
+{code}
+ 
+
+*Example:* [https://app.circleci.com/pipelines/github/ekaterinadimitrova2/cassandra/285/workflows/f2722016-2353-4c38-9fd2-8614f6609f55/jobs/1648/parallel-runs/16?filterBy=FAILED]",Build & CI/CD Team,Build & CI/CD Team,Testing & QA Team,6.25,2.5,3.75,3,"Build & CI/CD Team: CircleCI, Pipeline, Build | Testing & QA Team: JUnit | Networking & Protocols Team: HTTP | Configuration & Deployment Team: XML | Documentation Team: Examples | Java/JVM Backend Team: Java | Cassandra Database & Storage Team: Cassandra",Strong rule signal,False,,,
+13435844,Intermittent failure on org.apache.cassandra.distributed.test.UnableToParseClientMessageTest.badHeader,"Intermittent failure on {{{}org.apache.cassandra.distributed.test.UnableToParseClientMessageTest.badHeader{}}}:
+
+[https://ci-cassandra.apache.org/job/Cassandra-4.0/363/testReport/org.apache.cassandra.distributed.test/UnableToParseClientMessageTest/badHeader_version_4_v4__2/]
+{code:java}
+Error Message
+Expecting actual not to be empty
+Stacktrace
+junit.framework.AssertionFailedError: 
+Expecting actual not to be empty
+	at org.apache.cassandra.distributed.test.UnableToParseClientMessageTest.test(UnableToParseClientMessageTest.java:159)
+	at org.apache.cassandra.distributed.test.UnableToParseClientMessageTest.badHeader(UnableToParseClientMessageTest.java:100)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+Standard Output
+INFO  [main] <main> 2022-03-22 12:45:37,371 YamlConfigurationLoader.java:97 - Configuration location: file:/home/cassandra/cassandra/test/conf/cassandra.yaml
+DEBUG [main] <main> 2022-03-22 12:45:37,375 YamlConfigurationLoader.java:116 - Loading settings from file:/home/cassandra/cassandra/test/conf/cassandra.yaml
+INFO  [main] <main> 2022-03-22 12:45:37,661 Config.java:706 - Node configuration:[allocate_tokens_for_keyspace=null; allocate_tokens_for_local_replication_factor=null; allow_extra_insec
+...[truncated 127387 chars]...
+55,015 StorageService.java:2784 - Node /127.0.0.1:7012 state jump to shutdown
+DEBUG [node1_isolatedExecutor:3] node1 2022-03-22 12:45:55,016 StorageService.java:2781 - Node /127.0.0.1:7012 state shutdown, token [9223372036854775807]
+INFO  [node1_isolatedExecutor:3] node1 2022-03-22 12:45:55,017 StorageService.java:2784 - Node /127.0.0.1:7012 state jump to shutdown
+INFO  [node1_isolatedExecutor:14] node1 2022-03-22 12:45:57,023 MessagingService.java:441 - Waiting for messaging service to quiesce
+{code}
+This failure can also be reproduced on CircleCI test multiplexer for trunk:
+
+[https://app.circleci.com/pipelines/github/adelapena/cassandra/1442/workflows/b46d2561-1a76-4c75-9f19-9075f42750fb/jobs/14724]
+
+There is only one recent failure on Jenkins, and the multiplexer only hits it once in 500 runs, so flakiness seems very low.",Build & CI/CD Team,Build & CI/CD Team,Configuration & Deployment Team,6.8,4.3,2.5,3,"Build & CI/CD Team: Jenkins, CircleCI, Pipeline | Configuration & Deployment Team: YAML, Configuration, Settings | Testing & QA Team: JUnit | Java/JVM Backend Team: JDK, Java | Networking & Protocols Team: HTTP | Performance & Reliability Team: Failure | Distributed Systems Team: Node | Cassandra Database & Storage Team: Cassandra",Strong rule signal,False,,,
+13529306,CEP-21: o.a.c.d.t.MoveTest appears to call StorageService#getLocalTokens() before any saved tokens exist,"See: https://app.circleci.com/pipelines/github/beobal/cassandra/406/workflows/00cdb02e-4b3e-477a-b997-403121172249/jobs/4201/tests
+
+{noformat}
+java.lang.AssertionError
+	at org.apache.cassandra.service.StorageService.getLocalTokens(StorageService.java:2256)
+	at org.apache.cassandra.distributed.test.MoveTest.lambda$move$e42fa1e3$1(MoveTest.java:67)
+...
+{noformat}",Build & CI/CD Team,Build & CI/CD Team,Networking & Protocols Team,4.3,1.8,2.5,2,"Build & CI/CD Team: CircleCI, Pipeline | Networking & Protocols Team: HTTP | Java/JVM Backend Team: Java | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13302641,test_optimized_primary_range_repair - transient_replication_test.TestTransientReplication,"Dtest failure.
+Example:
+https://app.circleci.com/pipelines/github/ekaterinadimitrova2/cassandra/118/workflows/9e57522d-52fa-4d44-88d8-5cec0e87f517/jobs/585/tests",Build & CI/CD Team,Build & CI/CD Team,Networking & Protocols Team,4.3,1.8,2.5,2,"Build & CI/CD Team: CircleCI, Pipeline | Networking & Protocols Team: HTTP | Documentation Team: Examples | Performance & Reliability Team: Failure | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13572028,Fix cqlsh_tests/test_cqlsh.py,https://app.circleci.com/pipelines/github/driftx/cassandra/1522/workflows/f1cd6321-9a48-4a43-92b3-aed0b610fe5e/jobs/77610/tests,Build & CI/CD Team,Build & CI/CD Team,Networking & Protocols Team,4.3,1.8,2.5,2,"Build & CI/CD Team: CircleCI, Pipeline | Networking & Protocols Team: HTTP | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13454646,Cannot specify ORDER BY of clustering columns after IN-clause constraints on clustering prefix,"When a user specifies a partition key and clustering key prefix with equality predicates, C* supports sorting by the next clustering key (CASSANDRA-10271):
+{code:java}
+SELECT * FROM tbl WHERE pk = 1 AND ck1 = 1 ORDER BY ck2;{code}
+ 
+When a user specifies a partition key with a set-membership predicate, C* supports sorting by the next clustering key (requires merge sort of results for each pk):
+{code:java}
+SELECT * FROM tbl WHERE pk IN (1, 2) ORDER BY ck1;{code}
+ 
+But when a user specifies a partition key with an equality predicate and a clustering key prefix with a set membership predicate, C* *does not* support sorting by the next clustering key:
+{code:java}
+SELECT * FROM tbl WHERE pk = 1 AND ck1 IN (1, 2) ORDER BY ck2;
+org.apache.cassandra.exceptions.InvalidRequestException: Order by currently only supports the ordering of columns following their declared order in the PRIMARY KEY
+{code}
+ 
+This last situation requires a merge sort, but so does the multi-pk situation.
+ 
+The docs seem to indicate that this pattern is supported, as well: [https://docs.datastax.com/en/cql-oss/3.3/cql/cql_using/useQueryIN.html]",Cassandra Database & Storage Team,Cassandra Database & Storage Team,Networking & Protocols Team,4.8,1.8,3.0,4,"Cassandra Database & Storage Team: CQL, Primary Key, Partition | Networking & Protocols Team: HTTP | Documentation Team: Docs | Java/JVM Backend Team: Java",Strong rule signal,False,,,
+13594820,Use direct IO for compaction reads,"If we use direct io to read SSTables during compaction, we can avoid polluting the page cache with data we're about to delete.  As another side effect, we also evict pages to make room for whatever we're putting in.  This unnecessary churn leads to higher CPU overhead and can cause dips in client read latency, as we're going to be evicting pages that could be used to serve those reads.
+
+This is most notable with STCS as the SSTables get larger, potentially evicting the entire hot dataset out of cache, but is affected by every compaction strategy.
+
+This is a follow up to be done after CASSANDRA-15452 since we will have an internal buffer.",Cassandra Database & Storage Team,Cassandra Database & Storage Team,Performance & Reliability Team,6.65,3.5,3.15,3,"Cassandra Database & Storage Team: Compaction, SSTable, Cassandra | Performance & Reliability Team: Latency, CPU",Strong rule signal,False,,,
+13588341,Prevent double closing SSTable writer,"Analytics uses `org.apache.cassandra.io.sstable.SSTableSimpleWriter` to produce SSTables. Its implementation allows to be closed multiple times. However, the subsequent calls to ""close"" cause exception. For example,
+
+
+{code:java}
+java.lang.RuntimeException: Last written key DecoratedKey(-3078932293011064831, 000022fd) >= current key DecoratedKey(-3078932293011064831, 000022fd) writing into nb-1-big-Data.db
+    	at org.apache.cassandra.io.sstable.format.big.BigTableWriter.beforeAppend(BigTableWriter.java:169)
+    	at org.apache.cassandra.io.sstable.format.big.BigTableWriter.append(BigTableWriter.java:208)
+    	at org.apache.cassandra.io.sstable.SimpleSSTableMultiWriter.append(SimpleSSTableMultiWriter.java:48)
+    	at org.apache.cassandra.io.sstable.SSTableTxnWriter.append(SSTableTxnWriter.java:57)
+    	at org.apache.cassandra.io.sstable.SSTableSimpleWriter.writePartition(SSTableSimpleWriter.java:152)
+    	at org.apache.cassandra.io.sstable.SSTableSimpleWriter.writeLastPartitionUpdate(SSTableSimpleWriter.java:125)
+    	at org.apache.cassandra.io.sstable.SSTableSimpleWriter.close(SSTableSimpleWriter.java:93)
+    	at org.apache.cassandra.io.sstable.CQLSSTableWriter.close(CQLSSTableWriter.java:337)
+{code}
+
+
+Cassandra analytics should prevent double closing the underlying writer.",Cassandra Database & Storage Team,Cassandra Database & Storage Team,Documentation Team,4.15,0.8,3.35,2,"Cassandra Database & Storage Team: SSTable, Cassandra | Documentation Team: Examples | Java/JVM Backend Team: Java",Moderate rule signal,True,,,
+13533012,"CEP-21 During startup, don't open SSTables until local metadata log replay is complete","Eagerly opening SSTables when their {{ColumnFamilyStore}} is first instantiated presents problems when replaying the local metadata log during startup. Schema modifications which _had_ been applied by the time an SSTable was written may not have been replayed yet, causing serialization errors. To address this, we can defer opening SSTables until after the local log replay is complete.",Cassandra Database & Storage Team,Cassandra Database & Storage Team,Configuration & Deployment Team,4.75,1.5,3.25,2,"Cassandra Database & Storage Team: SSTable, Schema | Configuration & Deployment Team: Startup",Strong rule signal,False,,,
+13567408,Weird data loss in 3.11 flakiness during decommission,"While testing CASSANDRA-18824 on 3.11, we noticed one flaky result of the newly added decommission test. It looked innocent; however, when digging into the logs, it turned out that, for some reason, the data that were being pumped into the cluster went to the decommissioned node instead of going to the working node.
+
+That is, the data were inserted into a 2-node cluster (RF=1) while, say, node1 got decommissioned. The expected behavior would be that the data land in node2 after that. However, for some reason, in this 1/1000 flaky test, the situation was the opposite, and the data went to the decommissioned node, resulting in a total loss.
+
+I haven't found the reason. I don't know if it is a test failure or a production code problem. I cannot prove that it is only a 3.11 problem. I'm creating this ticket because if this is a real issue and exists on newer branches, it is serious.
+ 
+The logs artifact is lost in CircleCI thus I'm attaching the one I've downloaded earlier, unfortunately it is cleaned up a bit. The relevant part is:
+{noformat}
+DEBUG [node1_isolatedExecutor:3] node1 ColumnFamilyStore.java:949 - Enqueuing flush of tbl: 38.965KiB (0%) on-heap, 0.000KiB (0%) off-heap
+DEBUG [node1_PerDiskMemtableFlushWriter_1:1] node1 Memtable.java:477 - Writing Memtable-tbl(5.176KiB serialized bytes, 100 ops, 0%/0% of on/off-heap limit), flushed range = (max(-3074457345618258603), max(3074457345618258602)]
+DEBUG [node1_PerDiskMemtableFlushWriter_2:1] node1 Memtable.java:477 - Writing Memtable-tbl(5.176KiB serialized bytes, 100 ops, 0%/0% of on/off-heap limit), flushed range = (max(3074457345618258602), max(9223372036854775807)]
+DEBUG [node1_PerDiskMemtableFlushWriter_0:1] node1 Memtable.java:477 - Writing Memtable-tbl(5.176KiB serialized bytes, 100 ops, 0%/0% of on/off-heap limit), flushed range = (min(-9223372036854775808), max(-3074457345618258603)]
+DEBUG [node1_PerDiskMemtableFlushWriter_2:1] node1 Memtable.java:506 - Completed flushing /node1/data2/distributed_test_keyspace/tbl-7fb7aa20ab3a11eeac381f661fe8b82f/me-3-big-Data.db (1.059KiB) for commitlog position CommitLogPosition(segmentId=1704397819937, position=47614)
+DEBUG [node1_PerDiskMemtableFlushWriter_1:1] node1 Memtable.java:506 - Completed flushing /node1/data1/distributed_test_keyspace/tbl-7fb7aa20ab3a11eeac381f661fe8b82f/me-2-big-Data.db (1.091KiB) for commitlog position CommitLogPosition(segmentId=1704397819937, position=47614)
+DEBUG [node1_PerDiskMemtableFlushWriter_0:1] node1 Memtable.java:506 - Completed flushing /node1/data0/distributed_test_keyspace/tbl-7fb7aa20ab3a11eeac381f661fe8b82f/me-1-big-Data.db (1.260KiB) for commitlog position CommitLogPosition(segmentId=1704397819937, position=47614)
+DEBUG [node1_MemtableFlushWriter:1] node1 ColumnFamilyStore.java:1267 - Flushed to [BigTableReader(path='/node1/data0/distributed_test_keyspace/tbl-7fb7aa20ab3a11eeac381f661fe8b82f/me-1-big-Data.db'), BigTableReader(path='/node1/data1/distributed_test_keyspace/tbl-7fb7aa20ab3a11eeac381f661fe8b82f/me-2-big-Data.db'), BigTableReader(path='/node1/data2/distributed_test_keyspace/tbl-7fb7aa20ab3a11eeac381f661fe8b82f/me-3-big-Data.db')] (3 sstables, 17.521KiB), biggest 5.947KiB, smallest 5.773KiB
+DEBUG [node2_isolatedExecutor:1] node2 ColumnFamilyStore.java:949 - Enqueuing flush of tbl: 38.379KiB (0%) on-heap, 0.000KiB (0%) off-heap
+DEBUG [node2_PerDiskMemtableFlushWriter_0:1] node2 Memtable.java:477 - Writing Memtable-tbl(5.176KiB serialized bytes, 100 ops, 0%/0% of on/off-heap limit), flushed range = (null, null]
+DEBUG [node2_PerDiskMemtableFlushWriter_0:1] node2 Memtable.java:506 - Completed flushing /node2/data2/distributed_test_keyspace/tbl-7fb7aa20ab3a11eeac381f661fe8b82f/me-1-big-Data.db (3.409KiB) for commitlog position CommitLogPosition(segmentId=1704397821653, position=54585)
+DEBUG [node2_MemtableFlushWriter:1] node2 ColumnFamilyStore.java:1267 - Flushed to [BigTableReader(path='/node2/data2/distributed_test_keyspace/tbl-7fb7aa20ab3a11eeac381f661fe8b82f/me-1-big-Data.db')] (1 sstables, 7.731KiB), biggest 7.731KiB, 
+{noformat}
+
+As one can see, node1 flushed 3 sstables of {{tbl}} although it is already decommissioned. Node 2 did not flush much. This is opposite to the passing run of the test.
+
+The test code is as follows:
+{code:java}
+        try (Cluster cluster = init(builder().withNodes(2)
+                                             .withTokenSupplier(evenlyDistributedTokens(2))
+                                             .withNodeIdTopology(NetworkTopology.singleDcNetworkTopology(2, ""dc0"", ""rack0""))
+                                             .withConfig(config -> config.with(NETWORK, GOSSIP))
+                                             .start(), 1))
+        {
+            IInvokableInstance nodeToDecommission = cluster.get(1);
+            IInvokableInstance nodeToRemainInCluster = cluster.get(2);
+
+            // Start decomission on nodeToDecommission
+            cluster.forEach(statusToDecommission(nodeToDecommission));
+            logger.info(""Decommissioning node {}"", nodeToDecommission.broadcastAddress());
+
+            // Add data to cluster while node is decomissioning
+            int numRows = 100;
+            cluster.schemaChange(""CREATE TABLE IF NOT EXISTS "" + KEYSPACE + "".tbl (pk int, ck int, v int, PRIMARY KEY (pk, ck))"");
+            insertData(cluster, 1, numRows, ConsistencyLevel.ONE);
+
+            // Check data before cleanup on nodeToRemainInCluster
+            assertEquals(100, nodeToRemainInCluster.executeInternal(""SELECT * FROM "" + KEYSPACE + "".tbl"").length); // <----------- HERE it was reported 0 rows
+    }
+{code}",Cassandra Database & Storage Team,Cassandra Database & Storage Team,Distributed Systems Team,7.5,4.0,3.5,6,"Cassandra Database & Storage Team: SSTable, Memtable, Commit Log | Distributed Systems Team: Gossip, Cluster, Node | Testing & QA Team: Flaky Tests, Testing | Build & CI/CD Team: CircleCI | Configuration & Deployment Team: Config | Networking & Protocols Team: Network | Performance & Reliability Team: Failure | Java/JVM Backend Team: Java",Strong rule signal,False,,,
+13520553,Cython not tested on 4.0,"We [test cython|https://github.com/apache/cassandra/blob/trunk/.circleci/config-2_1.yml#L334] in 4.1 and trunk, but it is missing on 4.0 which has the same cython configuration.",Configuration & Deployment Team,Configuration & Deployment Team,Build & CI/CD Team,4.1,2.5,1.6,3,"Configuration & Deployment Team: YAML, Configuration, Config | Build & CI/CD Team: CircleCI | Networking & Protocols Team: HTTP | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13410143,Allow column_index_size_in_kb to be configurable through nodetool,"Configuring the column_index_size_in_kb setting requires a cassandra.yaml change and bouncing the instance.
+
+Allowing column_index_size_in_kb to be configurable through nodetool can help in the operational landscape.",Configuration & Deployment Team,Configuration & Deployment Team,Cassandra Database & Storage Team,2.8,0.4,2.4,2,"Configuration & Deployment Team: YAML, Settings | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13300185,Provide ability to configure IAuditLogger,"Currently there is a parameterless constructor expected for IAuditLogger instances. There is not any way how to ""inject"" configuration properties from cassandra.yaml into these concrete classes. This would be very handy for custom IAuditLogger implementations.
+
+ 
+
+PR: [https://github.com/apache/cassandra/pull/555]
+
+[|https://github.com/smiklosovic/cassandra/tree/CASSANDRA-15748]",Configuration & Deployment Team,Configuration & Deployment Team,Networking & Protocols Team,4.5,1.8,2.7,3,"Configuration & Deployment Team: YAML, Configuration, Properties | Networking & Protocols Team: HTTP | Cassandra Database & Storage Team: Cassandra",Strong rule signal,False,,,
+13549578,Re-organize ordering of configuration properties in cassandra.yaml,"I was setting up a cluster from scratch and I was configuring cassandra.yaml, obviously. What I do not like about the current content of cassandra.yaml is that some of its sections are seemingly scattered across that file and if feels like out of place / order.
+
+For example, if one wants to configure encryption it is on line 1458 and 1516 respectively. Snitch is on line 1402. The whole file has 2100 lines. So in order to configure a snitch, which is very common scenario when setting up a node, if I do not know that the field I am going to edit is called ""endpoint_snitch"" so I can just jump to it, I need to scroll to the three quarters of the file to edit it.
+
+I think that the most commonly edited sections of the configuration file should be on the very top or somewhere around it so as I am editing that file from scratch I just go section by section and I do not jump around, I just edit that or I skip it and I configure what is next - ordered by the probability that a section is going to be configured differently from a default.
+
+I also noticed that these properties are missing in cassandra.yaml, we can add it there upon refactorisation of this.
+
+memtable conf
+dynamic_snitch",Configuration & Deployment Team,Configuration & Deployment Team,Distributed Systems Team,6.75,4.0,2.75,4,"Configuration & Deployment Team: YAML, Configuration, Properties | Distributed Systems Team: Snitch, Cluster, Node | Cassandra Database & Storage Team: Memtable, Cassandra | Security Team: Encryption | Documentation Team: Examples",Strong rule signal,False,,,
+13575431,Nodetool to get/set guardrails configurations,"Currently guardrails are only configurable through JMX / cassandra.yaml
+
+This provides a nodetool command to interact with all the getters/setters for guardrails.
+
+ 
+
+4.1 PR: [https://github.com/apache/cassandra/pull/3243]
+
+trunk PR: [https://github.com/apache/cassandra/pull/3244]",Configuration & Deployment Team,Configuration & Deployment Team,Java/JVM Backend Team,4.25,2.0,2.25,2,"Configuration & Deployment Team: Configuration, YAML | Java/JVM Backend Team: JMX | Networking & Protocols Team: HTTP | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13311749,Ec2Snitch fails on upgrade in legacy mode,"CASSANDRA-7839 changed the way the EC2 DC/Rack naming was handled in the Ec2Snitch to match AWS conventions.
+
+The ""legacy"" mode was introduced to allow upgrades from Cassandra 3.0/3.x and keep the same naming as before (while the ""standard"" mode uses the new naming convention).
+
+When performing an upgrade in the us-west-2 region, the second node failed to start with the following exception:
+
+ 
+{code:java}
+ERROR [main] 2020-06-16 09:14:42,218 Ec2Snitch.java:210 - This ec2-enabled snitch appears to be using the legacy naming scheme for regions, but existing nodes in cluster are using the opposite: region(s) = [us-west-2], availability zone(s) = [2a]. Please check the ec2_naming_scheme property in the cassandra-rackdc.properties configuration file for more details.
+ERROR [main] 2020-06-16 09:14:42,219 CassandraDaemon.java:789 - Exception encountered during startup
+java.lang.IllegalStateException: null
+	at org.apache.cassandra.service.StorageService.validateEndpointSnitch(StorageService.java:573)
+	at org.apache.cassandra.service.StorageService.checkForEndpointCollision(StorageService.java:530)
+	at org.apache.cassandra.service.StorageService.prepareToJoin(StorageService.java:800)
+	at org.apache.cassandra.service.StorageService.initServer(StorageService.java:659)
+	at org.apache.cassandra.service.StorageService.initServer(StorageService.java:610)
+	at org.apache.cassandra.service.CassandraDaemon.setup(CassandraDaemon.java:373)
+	at org.apache.cassandra.service.CassandraDaemon.activate(CassandraDaemon.java:650)
+	at org.apache.cassandra.service.CassandraDaemon.main(CassandraDaemon.java:767)
+{code}
+ 
+
+The exception leads back to [this piece of code|https://github.com/apache/cassandra/blob/cassandra-4.0-alpha4/src/java/org/apache/cassandra/locator/Ec2Snitch.java#L183-L185].
+
+After adding some logging, it turned out the DC name of the first upgraded node was considered invalid as a legacy one:
+{code:java}
+INFO  [main] 2020-06-16 09:14:42,216 Ec2Snitch.java:183 - Detected DC us-west-2
+INFO  [main] 2020-06-16 09:14:42,217 Ec2Snitch.java:185 - dcUsesLegacyFormat=false / usingLegacyNaming=true
+ERROR [main] 2020-06-16 09:14:42,217 Ec2Snitch.java:188 - Invalid DC name us-west-2
+{code}
+ 
+
+The problem is that the regex that's used to identify legacy dc names will match both old and new names : 
+{code:java}
+boolean dcUsesLegacyFormat = !dc.matches(""[a-z]+-[a-z].+-[\\d].*"");
+{code}
+Knowing that some dc names didn't change between the two modes (us-west-2 for example), I don't see how we can use the dc names to detect if the legacy mode is being used by other nodes in the cluster.
+  
+ The rack names on the other hand are totally different in the legacy and standard modes and can be used to detect mismatching settings.
+  
+ My go to fix would be to drop the check on datacenters by removing the following lines: [https://github.com/apache/cassandra/blob/cassandra-4.0-alpha4/src/java/org/apache/cassandra/locator/Ec2Snitch.java#L172-L186]",Cross-functional Review,Distributed Systems Team,Configuration & Deployment Team,4.0,3.5,0.5,3,"Distributed Systems Team: Snitch, Cluster, Node | Configuration & Deployment Team: Configuration, Properties, Startup | Networking & Protocols Team: HTTP | Documentation Team: Examples | Java/JVM Backend Team: Java | Cassandra Database & Storage Team: Cassandra",Weak or ambiguous rule signal,True,,,
+13319391,thrift_hsha_test.TestThriftHSHA test_closing_connections is broken on 3.0 and 3.11,"This test seems to have been broken on 3.0 for a while now; I ran Circle CI with HIGHER configs from ab6a87bf60174d9a6e7cd727702da3004c0dbeeb (from Jul 6 18:05:18 2020)  all the way to HEAD ebf9c74c4ea8aefb1262458664571fdb52b76102 (from Jul 24 18:47:39 2020).
+
+Interestingly, when I run the test locally against latest 3.0 it passes.
+
+This is not a flaky test, as it fails on no-vnode and vnode for every attempt (tried 9 times)
+
+{code}
+        if rc != 0:
+>           raise ToolError(cmd_args, rc, out, err)
+E           ccmlib.node.ToolError: Subprocess ['nodetool', '-h', 'localhost', '-p', '7100', 'enablethrift'] exited with non-zero status; exit status: 2; 
+E           stderr: error: Could not create ServerSocket on address /127.0.0.1:9160.
+E           -- StackTrace --
+E           org.apache.thrift.transport.TTransportException: Could not create ServerSocket on address /127.0.0.1:9160.
+E           	at org.apache.thrift.transport.TNonblockingServerSocket.<init>(TNonblockingServerSocket.java:96)
+E           	at org.apache.thrift.transport.TNonblockingServerSocket.<init>(TNonblockingServerSocket.java:79)
+E           	at org.apache.thrift.transport.TNonblockingServerSocket.<init>(TNonblockingServerSocket.java:75)
+E           	at org.apache.cassandra.thrift.TCustomNonblockingServerSocket.<init>(TCustomNonblockingServerSocket.java:39)
+E           	at org.apache.cassandra.thrift.THsHaDisruptorServer$Factory.buildTServer(THsHaDisruptorServer.java:80)
+E           	at org.apache.cassandra.thrift.TServerCustomFactory.buildTServer(TServerCustomFactory.java:55)
+E           	at org.apache.cassandra.thrift.ThriftServer$ThriftServerThread.<init>(ThriftServer.java:128)
+E           	at org.apache.cassandra.thrift.ThriftServer.start(ThriftServer.java:55)
+E           	at org.apache.cassandra.service.StorageService.startRPCServer(StorageService.java:386)
+E           	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+E           	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+E           	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+E           	at java.lang.reflect.Method.invoke(Method.java:498)
+E           	at sun.reflect.misc.Trampoline.invoke(MethodUtil.java:71)
+E           	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+E           	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+E           	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+E           	at java.lang.reflect.Method.invoke(Method.java:498)
+E           	at sun.reflect.misc.MethodUtil.invoke(MethodUtil.java:275)
+E           	at com.sun.jmx.mbeanserver.StandardMBeanIntrospector.invokeM2(StandardMBeanIntrospector.java:112)
+E           	at com.sun.jmx.mbeanserver.StandardMBeanIntrospector.invokeM2(StandardMBeanIntrospector.java:46)
+E           	at com.sun.jmx.mbeanserver.MBeanIntrospector.invokeM(MBeanIntrospector.java:237)
+E           	at com.sun.jmx.mbeanserver.PerInterface.invoke(PerInterface.java:138)
+E           	at com.sun.jmx.mbeanserver.MBeanSupport.invoke(MBeanSupport.java:252)
+E           	at com.sun.jmx.interceptor.DefaultMBeanServerInterceptor.invoke(DefaultMBeanServerInterceptor.java:819)
+E           	at com.sun.jmx.mbeanserver.JmxMBeanServer.invoke(JmxMBeanServer.java:801)
+E           	at javax.management.remote.rmi.RMIConnectionImpl.doOperation(RMIConnectionImpl.java:1468)
+E           	at javax.management.remote.rmi.RMIConnectionImpl.access$300(RMIConnectionImpl.java:76)
+E           	at javax.management.remote.rmi.RMIConnectionImpl$PrivilegedOperation.run(RMIConnectionImpl.java:1309)
+E           	at javax.management.remote.rmi.RMIConnectionImpl.doPrivilegedOperation(RMIConnectionImpl.java:1401)
+E           	at javax.management.remote.rmi.RMIConnectionImpl.invoke(RMIConnectionImpl.java:829)
+E           	at sun.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+E           	at sun.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+E           	at sun.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+E           	at java.lang.reflect.Method.invoke(Method.java:498)
+E           	at sun.rmi.server.UnicastServerRef.dispatch(UnicastServerRef.java:357)
+E           	at sun.rmi.transport.Transport$1.run(Transport.java:200)
+E           	at sun.rmi.transport.Transport$1.run(Transport.java:197)
+E           	at java.security.AccessController.doPrivileged(Native Method)
+E           	at sun.rmi.transport.Transport.serviceCall(Transport.java:196)
+E           	at sun.rmi.transport.tcp.TCPTransport.handleMessages(TCPTransport.java:573)
+E           	at sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run0(TCPTransport.java:834)
+E           	at sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.lambda$run$0(TCPTransport.java:688)
+E           	at java.security.AccessController.doPrivileged(Native Method)
+E           	at sun.rmi.transport.tcp.TCPTransport$ConnectionHandler.run(TCPTransport.java:687)
+E           	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+E           	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+E           	at java.lang.Thread.run(Thread.java:748)
+
+../env/src/ccm/ccmlib/node.py:2162: ToolError
+{code}",Cross-functional Review,Java/JVM Backend Team,Networking & Protocols Team,3.4,3.0,0.4,3,"Java/JVM Backend Team: JMX, Threading, Java | Networking & Protocols Team: TCP, Transport | Testing & QA Team: Flaky Tests | Security Team: Security | Distributed Systems Team: Node | Configuration & Deployment Team: Config | Cassandra Database & Storage Team: Cassandra",Weak or ambiguous rule signal,True,,,
+13597553,Timeout in config is not respected,"Come across a bad data model where the request_timeout and read_request_timeout had been increased. On upgrading to 4.1 I noticed the query to the bad partitions (ie. large number of rows and tombstones and large amount of data on disk) would fail with timeout.
+
+I have setup test cluster to reproduce on 5.0.2. I write1Kb rows to the same partition. The client and server side are both set to 15 minute timeouts. Setting page-size to 1 million (so fetching the page takes awhile). I get the following error on the client:
+
+ 
+
+!image-2024-11-04-11-43-55-089.png!
+
+And a read timeout shows in the metrics and max latency is 12.1 seconds.",Cross-functional Review,Cassandra Database & Storage Team,Configuration & Deployment Team,3.0,2.3,0.7,2,"Cassandra Database & Storage Team: Tombstone, Partition | Configuration & Deployment Team: Config, Settings, Upgrade | Performance & Reliability Team: Latency | Distributed Systems Team: Cluster",Weak or ambiguous rule signal,True,,,
+13454649,Fix testBatchCLShutdownImmediately,"Failing on 4.1 and trunk in different ways.
+
+trunk:
+h3.  
+{code:java}
+Error Message
+Expect batch commitlog shutdown immediately, but took 60003
+
+Stacktrace
+junit.framework.AssertionFailedError: Expect batch commitlog shutdown immediately, but took 60003 at org.apache.cassandra.db.commitlog.BatchCommitLogTest.testBatchCLShutDownImmediately(BatchCommitLogTest.java:78) at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+{code}
+ 
+
+4.1:
+h3.  
+{code:java}
+Stacktrace
+java.io.UncheckedIOException at org.apache.cassandra.io.util.PathUtils.propagateUnchecked(PathUtils.java:768) at org.apache.cassandra.io.util.PathUtils.propagateUnchecked(PathUtils.java:753) at org.apache.cassandra.io.util.PathUtils.delete(PathUtils.java:255) at org.apache.cassandra.io.util.PathUtils.delete(PathUtils.java:297) at org.apache.cassandra.io.util.PathUtils.delete(PathUtils.java:304) at org.apache.cassandra.io.util.File.delete(File.java:158) at org.apache.cassandra.io.util.File.delete(File.java:167) at org.apache.cassandra.db.commitlog.CommitLogSegmentManagerCDC.discard(CommitLogSegmentManagerCDC.java:75) at org.apache.cassandra.db.commitlog.AbstractCommitLogSegmentManager.closeAndDeleteSegmentUnsafe(AbstractCommitLogSegmentManager.java:490) at org.apache.cassandra.db.commitlog.AbstractCommitLogSegmentManager.stopUnsafe(AbstractCommitLogSegmentManager.java:463) at org.apache.cassandra.db.commitlog.CommitLog.stopUnsafe(CommitLog.java:503) at org.apache.cassandra.db.commitlog.CommitLog.resetUnsafe(CommitLog.java:469) at org.apache.cassandra.db.commitlog.CommitLogTest.beforeTest(CommitLogTest.java:190) at jdk.internal.reflect.GeneratedMethodAccessor3.invoke(Unknown Source) at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) Caused by: java.nio.file.NoSuchFileException: build/test/cassandra/commitlog/CommitLog-7-1655412746719.log at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92) at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111) at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:116) at java.base/sun.nio.fs.UnixFileSystemProvider.implDelete(UnixFileSystemProvider.java:249) at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:105) at java.base/java.nio.file.Files.delete(Files.java:1142) at org.apache.cassandra.io.util.PathUtils.delete(PathUtils.java:250)
+
+Standard Output
+DEBUG [main] 2022-06-16 20:55:09,747 InternalLoggerFactory.java:63 - Using SLF4J as the default logging framework DEBUG [main] 2022-06-16 20:55:09,754 InternalThreadLocalMap.java:83 - -Dio.netty.threadLocalMap.stringBuilder.initialSize: 1024 DEBUG [main] 2022-06-16 20:55:09,754 InternalThreadLocalMap.java:86 - -Dio.netty.threadLocalMap.stringBuilder.maxSize: 4096 INFO [main] 2022-06-16 20:55:09,754 CipherFactory.java:68 - initializing CipherFactory INFO [main] 2022-06-16 20:55:09,755 JKSKeyPro ...[truncated 2038621 chars]... tLog-7-1655412912227.log INFO [main] 2022-06-16 20:55:31,900 CommitLog.java:174 - No commitlog files found; skipping replay DEBUG [main] 2022-06-16 20:55:32,127 CommitLogReader.java:266 - Reading build/test/cassandra/commitlog/CommitLog-7-1655412912229.log (CL version 7, messaging version 12, compression org.apache.cassandra.io.compress.ZstdCompressor{}) INFO [main] 2022-06-16 20:55:32,141 CommitLogReader.java:257 - Finished reading
+{code}
+build/test/cassandra/commitlog/CommitLog-7-1655412912229.log",Cross-functional Review,Cassandra Database & Storage Team,Testing & QA Team,2.9,2.5,0.4,2,"Cassandra Database & Storage Team: Commit Log, Cassandra | Testing & QA Team: JUnit | Networking & Protocols Team: Netty | Java/JVM Backend Team: JDK, Java | Build & CI/CD Team: Build",Weak or ambiguous rule signal,True,,,
+13568006,Restarting a node causes MV unavailable exceptions afterward,"If a cluster is started with materialized views enabled and a client is constantly writing to one, when a node is restarted shortly after startup it may throw UEs:
+
+{quote}
+INFO  [GossipStage:1] 2024-02-09 06:17:10,073 Gossiper.java:1419 - Node /10.5.11.102:7000 has restarted, now UP
+ERROR [MutationStage-2] 2024-02-09 06:17:10,074 Keyspace.java:650 - Unknown exception caught while attempting to update MaterializedView! stresstest.transport_orders
+org.apache.cassandra.exceptions.UnavailableException: Cannot achieve consistency level ONE
+        at org.apache.cassandra.exceptions.UnavailableException.create(UnavailableException.java:37)
+        at org.apache.cassandra.locator.ReplicaPlans.assureSufficientLiveReplicas(ReplicaPlans.java:169)
+        at org.apache.cassandra.locator.ReplicaPlans.assureSufficientLiveReplicasForWrite(ReplicaPlans.java:112)
+        at org.apache.cassandra.locator.ReplicaPlans.forWrite(ReplicaPlans.java:353)
+        at org.apache.cassandra.locator.ReplicaPlans.forWrite(ReplicaPlans.java:344)
+        at org.apache.cassandra.locator.ReplicaPlans.forWrite(ReplicaPlans.java:338)
+        at org.apache.cassandra.service.StorageProxy.wrapViewBatchResponseHandler(StorageProxy.java:1417)
+        at org.apache.cassandra.service.StorageProxy.mutateMV(StorageProxy.java:1077)
+        at org.apache.cassandra.db.view.TableViews.pushViewReplicaUpdates(TableViews.java:169)
+        at org.apache.cassandra.db.Keyspace.applyInternal(Keyspace.java:645)
+        at org.apache.cassandra.db.Keyspace.applyFuture(Keyspace.java:476)
+        at org.apache.cassandra.db.Mutation.applyFuture(Mutation.java:223)
+        at org.apache.cassandra.db.MutationVerbHandler.doVerb(MutationVerbHandler.java:54)
+        at org.apache.cassandra.net.InboundSink.lambda$new$0(InboundSink.java:78)
+        at org.apache.cassandra.net.InboundSink.accept(InboundSink.java:97)
+        at org.apache.cassandra.net.InboundSink.accept(InboundSink.java:45)
+        at org.apache.cassandra.net.InboundMessageHandler$ProcessMessage.run(InboundMessageHandler.java:430)
+        at org.apache.cassandra.concurrent.ExecutionFailure$1.run(ExecutionFailure.java:133)
+        at org.apache.cassandra.concurrent.SEPWorker.run(SEPWorker.java:142)
+        at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+        at java.lang.Thread.run(Thread.java:750)
+{quote}
+
+It's not immediately clear what the impact of this is since the error is on restart and not communicated back to the client.",Cross-functional Review,Distributed Systems Team,Networking & Protocols Team,2.85,2.5,0.35,3,"Distributed Systems Team: Node, Consistency, Cluster | Networking & Protocols Team: Netty | Cassandra Database & Storage Team: Keyspace, Cassandra | Java/JVM Backend Team: Threading, Java | Configuration & Deployment Team: Startup",Weak or ambiguous rule signal,True,,,
+13567488,Intermittent test failures in SchemaIT,"Noted on a few DataStax Jenkins runs of the Java driver test suite, specifically a test run for a recent PR for CASSANDRA-19290.  Seems to be very intermittent.
+
+ 
+{code:java}
+Per-Commit / Matrix - SERVER_VERSION = 'dse-6.8.30', JABBA_VERSION = 'openjdk@1.11' / Execute-Tests / com.datastax.oss.driver.core.metadata.SchemaIT.should_disable_schema_programmatically_when_enabled_in_config{code}
+ 
+{noformat}
+Error MessageExpecting:
+  {foo=com.datastax.dse.driver.internal.core.metadata.schema.DefaultDseTableMetadata@a8599027}
+not to contain key:
+  fooStacktracejava.lang.AssertionError: 
+
+Expecting:
+  {foo=com.datastax.dse.driver.internal.core.metadata.schema.DefaultDseTableMetadata@a8599027}
+not to contain key:
+  foo
+	at com.datastax.oss.driver.core.metadata.SchemaIT.should_disable_schema_programmatically_when_enabled_in_config(SchemaIT.java:158)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at org.junit.rules.ExternalResource$1.evaluate(ExternalResource.java:54)
+	at org.junit.rules.RunRules.evaluate(RunRules.java:20)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.apache.maven.surefire.junitcore.pc.Scheduler$1.run(Scheduler.java:345)
+	at org.apache.maven.surefire.junitcore.pc.InvokerStrategy.schedule(InvokerStrategy.java:47)
+	at org.apache.maven.surefire.junitcore.pc.Scheduler.schedule(Scheduler.java:316)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runners.Suite.runChild(Suite.java:128)
+	at org.junit.runners.Suite.runChild(Suite.java:27)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.apache.maven.surefire.junitcore.pc.Scheduler$1.run(Scheduler.java:345)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:539)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:833){noformat}",Cross-functional Review,Build & CI/CD Team,Testing & QA Team,5.0,4.3,0.7,2,"Build & CI/CD Team: Maven, Jenkins | Testing & QA Team: JUnit, Test Suite | Java/JVM Backend Team: JDK, Threading, Java | Cassandra Database & Storage Team: Schema, Cassandra | Performance & Reliability Team: Failure",Weak or ambiguous rule signal,True,,,
+13494415,Parameterize and generate .circleci/config-2_1.yml rather than manually maintain,"Reference email thread [DISCUSS] Potential circleci config and workflow changes, specifically David's message [here|https://lists.apache.org/thread/059c4s6v8q9rl5lmhkj8xhfmwdj2fy2d]
+
+To quote him:
+bq. CI is a combinatorial problem, we need to run all jobs for all JDKs, vnode on/off, cdc on/off, compression on/of, etc…. But this is currently controlled and fleshed out by humans who want to add new jobs. We should move away from maintaining .circleci/config-2_1.yml and instead auto-generate it. Simple example of this problem is jdk11 support… we run a subset of tests on jdk11 and say its supported… will jdk17 have the same issue? Will it be even less tests? Why does the burden lie on everyone to “do the right thing” when all they want is a simple job?
+
+Derek Chen-Becker has also started a more granular email thread with a potential design alternative along these lines available [here|https://lists.apache.org/thread/mvql1p5y2j7so18427zcg4zxc9vzl7l3].
+
+Based on the output of those discussions, we should reflect the conclusion here and track that work.",Cross-functional Review,Configuration & Deployment Team,Build & CI/CD Team,3.9,3.75,0.15,2,"Configuration & Deployment Team: YAML, Config | Build & CI/CD Team: CircleCI | Networking & Protocols Team: HTTP | Java/JVM Backend Team: Threading | Documentation Team: Examples",Weak or ambiguous rule signal,True,,,
+13556437,Test failure: sstableutil_test.TestSSTableUtil.test_abortedcompaction,"Seen here:
+
+https://app.circleci.com/pipelines/github/ekaterinadimitrova2/cassandra/2544/workflows/f221b339-c336-475c-b094-daab486756d3/jobs/44832/tests
+{code:java}
+failed on teardown with ""Unexpected error found in node logs (see stdout for full details). Errors: [[node1] 'ERROR [SSTableBatchOpen:1] 2023-11-01 00:49:29,910 JVMStabilityInspector.java:68 - Exception in thread Thread[SSTableBatchOpen:1,5,SSTableBatchOpen]\njava.lang.AssertionError: Stats component is missing for sstable /tmp/dtest-14cqh6up/test/node1/data0/system/prepared_statements-18a9c2576a0c3841ba718cd529849fef/nb-4-big\n\tat org.apache.cassandra.io.sstable.format.SSTableReader.open(SSTableReader.java:470)\n\tat org.apache.cassandra.io.sstable.format.SSTableReader.open(SSTableReader.java:381)\n\tat org.apache.cassandra.io.sstable.format.SSTableReader$2.run(SSTableReader.java:551)\n\tat org.apache.cassandra.concurrent.FutureTask$1.call(FutureTask.java:96)\n\tat org.apache.cassandra.concurrent.FutureTask.call(FutureTask.java:61)\n\tat org.apache.cassandra.concurrent.FutureTask.run(FutureTask.java:71)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)\n\tat java.base/java.lang.Thread.run(Thread.java:829)', [node1] 'ERROR [SSTableBatchOpen:3] 2023-11-01 00:49:29,910 JVMStabilityInspector.java:68 - Exception in thread Thread[SSTableBatchOpen:3,5,SSTableBatchOpen]\njava.lang.AssertionError: Stats component is missing for sstable /tmp/dtest-14cqh6up/test/node1/data0/system/prepared_statements-18a9c2576a0c3841ba718cd529849fef/nb-5-big\n\tat org.apache.cassandra.io.sstable.format.SSTableReader.open(SSTableReader.java:470)\n\tat org.apache.cassandra.io.sstable.format.SSTableReader.open(SSTableReader.java:381)\n\tat org.apache.cassandra.io.sstable.format.SSTableReader$2.run(SSTableReader.java:551)\n\tat org.apache.cassandra.concurrent.FutureTask$1.call(FutureTask.java:96)\n\tat org.apache.cassandra.concurrent.FutureTask.call(FutureTask.java:61)\n\tat org.apache.cassandra.concurrent.FutureTask.run(FutureTask.java:71)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)\n\tat java.base/java.lang.Thread.run(Thread.java:829)']"" Unexpected error found in node logs (see stdout for full details). Errors: [[node1] 'ERROR [SSTableBatchOpen:1] 2023-11-01 00:49:29,910 JVMStabilityInspector.java:68 - Exception in thread Thread[SSTableBatchOpen:1,5,SSTableBatchOpen]\njava.lang.AssertionError: Stats component is missing for sstable /tmp/dtest-14cqh6up/test/node1/data0/system/prepared_statements-18a9c2576a0c3841ba718cd529849fef/nb-4-big\n\tat org.apache.cassandra.io.sstable.format.SSTableReader.open(SSTableReader.java:470)\n\tat org.apache.cassandra.io.sstable.format.SSTableReader.open(SSTableReader.java:381)\n\tat org.apache.cassandra.io.sstable.format.SSTableReader$2.run(SSTableReader.java:551)\n\tat org.apache.cassandra.concurrent.FutureTask$1.call(FutureTask.java:96)\n\tat org.apache.cassandra.concurrent.FutureTask.call(FutureTask.java:61)\n\tat org.apache.cassandra.concurrent.FutureTask.run(FutureTask.java:71)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)\n\tat java.base/java.lang.Thread.run(Thread.java:829)', [node1] 'ERROR [SSTableBatchOpen:3] 2023-11-01 00:49:29,910 JVMStabilityInspector.java:68 - Exception in thread Thread[SSTableBatchOpen:3,5,SSTableBatchOpen]\njava.lang.AssertionError: Stats component is missing for sstable /tmp/dtest-14cqh6up/test/node1/data0/system/prepared_statements-18a9c2576a0c3841ba718cd529849fef/nb-5-big\n\tat org.apache.cassandra.io.sstable.format.SSTableReader.open(SSTableReader.java:470)\n\tat org.apache.cassandra.io.sstable.format.SSTableReader.open(SSTableReader.java:381)\n\tat org.apache.cassandra.io.sstable.format.SSTableReader$2.run(SSTableReader.java:551)\n\tat org.apache.cassandra.concurrent.FutureTask$1.call(FutureTask.java:96)\n\tat org.apache.cassandra.concurrent.FutureTask.call(FutureTask.java:61)\n\tat org.apache.cassandra.concurrent.FutureTask.run(FutureTask.java:71)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)\n\tat java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)\n\tat io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)\n\tat java.base/java.lang.Thread.run(Thread.java:829)']{code}",Cross-functional Review,Build & CI/CD Team,Networking & Protocols Team,4.3,4.3,0.0,2,"Build & CI/CD Team: CircleCI, Pipeline | Networking & Protocols Team: Netty, HTTP | Cassandra Database & Storage Team: SSTable, Cassandra | Java/JVM Backend Team: Threading, Java | Performance & Reliability Team: Failure | Distributed Systems Team: Node",Weak or ambiguous rule signal,True,,,
+13377694,Request-Based Native Transport Rate-Limiting,"Together, CASSANDRA-14855, CASSANDRA-15013, and CASSANDRA-15519 added support for a runtime-configurable, per-coordinator limit on the number of bytes allocated for concurrent requests over the native protocol. It supports channel back-pressure by default, and optionally supports throwing OverloadedException if that is requested in the relevant connection’s STARTUP message.
+
+This can be an effective tool to prevent the coordinator from running out of memory, but it may not correspond to how expensive a queries are or provide a direct conceptual mapping to how users think about request capacity. I propose adding the option of request-based (or perhaps more correctly message-based) back-pressure, coexisting with (and reusing the logic that supports) the current bytes-based back-pressure.
+
+_We can roll this forward in phases_, where the server’s cost accounting becomes more accurate, we segment limits by operation type/keyspace/etc., and the client/driver reacts more intelligently to (especially non-back-pressure) overload, _but something minimally viable could look like this_:
+
+1.) Reuse most of the existing logic in Limits, et al. to support a simple per-coordinator limit only on native transport requests per second. Under this limit will be CQL reads and writes, but also auth requests, prepare requests, and batches. This is obviously simplistic, and it does not account for the variation in cost between individual queries, but even a fixed cost model should be useful in aggregate.
+ * If the client specifies THROW_ON_OVERLOAD in its STARTUP message at connection time, a breach of the per-node limit will result in an OverloadedException being propagated to the client, and the server will discard the request.
+ * If THROW_ON_OVERLOAD is not specified, the server will stop consuming messages from the channel/socket, which should back-pressure the client, while the message continues to be processed.
+
+2.) This limit is infinite by default (or simply disabled), and can be enabled via the YAML config or JMX at runtime. (It might be cleaner to have a no-op rate limiter that's used when the feature is disabled entirely.)
+
+3.) The current value of the limit is available via JMX, and metrics around coordinator operations/second are already available to compare against it.
+
+4.) Any interaction with existing byte-based limits will intersect. (i.e. A breach of any limit, bytes or request-based, will actuate back-pressure or OverloadedExceptions.)
+
+In this first pass, explicitly out of scope would be any work on the client/driver side.
+
+In terms of validation/testing, our biggest concern with anything that adds overhead on a very hot path is performance. In particular, we want to fully understand how the client and server perform along two axes constituting 4 scenarios. Those are a.) whether or not we are breaching the request limit and b.) whether the server is throwing on overload at the behest of the client. Having said that, query execution should dwarf the cost of limit accounting.",Cross-functional Review,Cassandra Database & Storage Team,Networking & Protocols Team,4.4,4.0,0.4,3,"Cassandra Database & Storage Team: CQL, Keyspace, Cassandra | Networking & Protocols Team: Socket, Transport, Protocol | Configuration & Deployment Team: YAML, Startup, Config | Performance & Reliability Team: Out of Memory, Performance | Distributed Systems Team: Coordinator, Node | Java/JVM Backend Team: JMX | Testing & QA Team: Testing",Weak or ambiguous rule signal,True,,,
+13550522,Test failure: org.apache.cassandra.db.RangeTombstoneTest#overlappingRangeTest,"The unit test {{org.apache.cassandra.db.RangeTombstoneTest#overlappingRangeTest}} seems to be flaky at least on 4.1 and 5.0:
+
+* 4.1: https://app.circleci.com/pipelines/github/adelapena/cassandra/3206/workflows/e43a16ff-5849-40e6-b78b-7f732d748b86/jobs/78331/tests
+* 5.0: https://app.circleci.com/pipelines/github/adelapena/cassandra/3204/workflows/96c19c84-6acc-4f71-9805-5a451aca9eaf/jobs/77991/tests
+
+{code}
+java.lang.NullPointerException: Cannot invoke ""org.apache.cassandra.db.rows.Row.hasLiveData(long, boolean)"" because the return value of ""org.apache.cassandra.db.partitions.Partition.getRow(org.apache.cassandra.db.Clustering)"" is null
+	at org.apache.cassandra.db.RangeTombstoneTest.overlappingRangeTest(RangeTombstoneTest.java:421)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+{code}
+The repeated runs can be generated with:
+{code}
+.circleci/generate.sh -p -s -e REPEATED_UTESTS=org.apache.cassandra.db.RangeTombstoneTest -e REPEATED_UTESTS_COUNT=1000
+{code}
+The error seems to have a flakiness under 0.1%, and I haven't seen it on Butler.",Cross-functional Review,Java/JVM Backend Team,Testing & QA Team,4.9,4.5,0.4,3,"Java/JVM Backend Team: NullPointerException, JDK, Java | Testing & QA Team: Unit Testing, Flaky Tests | Build & CI/CD Team: CircleCI, Pipeline | Networking & Protocols Team: HTTP | Cassandra Database & Storage Team: Partition, Cassandra | Performance & Reliability Team: Failure",Weak or ambiguous rule signal,True,,,
+13535590,nodetool describecluster command is not showing correct Down count.,"There are some nodes down in the cluster of Cassandra Version 4.x
+
+# nodetool describecluster command output shows these ips as unreachable.
+
+UNREACHABLE: [<ip1>, <ip2>, <ip3>]
+
+Stats for all nodes:
+        Live: 3
+        Joining: 0
+        Moving: 0
+        Leaving: 0
+        Unreachable: 3
+
+But under data center , count of down pod is always shown as 0.
+
+Data Centers: 
+    dc1 #Nodes: 3 #Down: 0
+    dc2 #Nodes: 3 #Down: 0
+
+ 
+
+Steps to reproduce:
+ # Setup two Data centers dc1,dc2, each datacenter was having 3 nodes - dc1:3,dc2:3
+ # mark down any 3 nodes of two data centers.
+ # Run nodetool describecluster command from the live node and check the Unreachable count , which is 3 and Down Count is 0 , both are not matched.
+
+ 
+
+Expected Output: Unreachable and Down count should have the same value.
+
+Data Centers:
+        dc1 #Nodes: 3 #Down: 1
+
+        dc2 #Nodes: 3 #Down: 2",Distributed Systems Team,Distributed Systems Team,Cassandra Database & Storage Team,3.0,0.4,2.6,3,"Distributed Systems Team: Datacenter, Cluster, Node | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13345348,Add metric for checking the token-awarness of the users,"In order to increase the speed of the interaction with a Cassandra database, especially when the consistency level and the replication factor settings make one node enough for responding, having knowledge of the token allocation among the nodes and querying the specific node which holds the data requested might be a good solution. Basically, in these conditions, the internode communication latency is eliminated.
+
+A metric which counts the number of queries that resolve on the coordinator node, and the number of those which do not, might be useful for the client applications which are designed to be token-aware as this way it would be easy to see if they work as expected (the number of remote executed queries is low) or not.",Distributed Systems Team,Distributed Systems Team,Performance & Reliability Team,4.5,2.0,2.5,4,"Distributed Systems Team: Replication, Coordinator, Consistency | Performance & Reliability Team: Latency | Configuration & Deployment Team: Settings | Cassandra Database & Storage Team: Cassandra",Strong rule signal,False,,,
+13556241,Bring PropertyFileSnitch & RackInferringSnitch into line with TCM,"With TCM, all snitch implementations should only be responsible for the initial the topology configuration of the local node. For example, PFS should behave more like {{GossipingPropertyFileSnitch}} in that its configuration file specifies the DC & rack for the local node only. Each node in the cluster is responsible for updating its own topology info in {{ClusterMetadata}} when it is registered and the location of peers can be easily looked up there.
+
+Modifying the DC & rack of a live node via GPFS/PFS config is desabled by default and strongly discouraged (CASSANDRA-10242/CASSANDRA-10243/CASSANDRA-9474) and there are {{StartupChecks}} in place to prevent changing location at startup. 
+
+Given that modifying location of a joined node is a fundamentally unsafe operation, we should remove the ability to do so. The argument for allowing it has previously been that if a DC or cluster has no data, then the overhead of decommissioning and re-joining nodes to fix location is prohibitive. CEP-21 fixes that by making those operations more reliable, so the override becomes less valuable. 
+
+
+Implementation can be found in:
+https://github.com/beobal/cassandra/commit/8ec1ea705210b7e2e38d888768ba83faa53754d8
+https://github.com/beobal/cassandra/commit/7b41f063e04f25b8215318f51d908732b1f21f5f
+https://github.com/beobal/cassandra/commit/09cdc5351ad049d97c7eeb53c4e68701c088a711
+
+CI summary results attached. For right now, we've only been foccussing on unit tests, in-jvm & python dtests, so the failures in other suites are to be expected. Unfortunately, the archive containing the detailed results is too large to attach as a single file, so will look into the best way to work around that.
+The intention is to fix all suites before merging the feature branch.
+
+||Suite||Total||Passed||Skipped||Failed||Errors||
+|jvm dtest|1508|1465|24|8|11|
+|python dtest|1083|790|262|28|3|
+|unit|12082|12006|61|6|9|",Distributed Systems Team,Distributed Systems Team,Configuration & Deployment Team,4.8,3.1,1.7,4,"Distributed Systems Team: Snitch, Topology, Cluster | Configuration & Deployment Team: Configuration, Startup, Config | Testing & QA Team: Unit Testing | Java/JVM Backend Team: JVM | Networking & Protocols Team: HTTP | Documentation Team: Examples | Performance & Reliability Team: Failure | Cassandra Database & Storage Team: Cassandra",Strong rule signal,False,,,
+13329784,Node state incorrectly set to NORMAL after nodetool disablegossip and enablegossip during bootstrap,"At high level, {{StorageService#setGossipTokens}} set the gossip state to {{NORMAL}} blindly. Therefore, re-enabling gossip (stop and start gossip) overrides the actual gossip state.
+  
+It could happen in the below scenario.
+# Bootstrap failed. The gossip state remains in {{BOOT}} / {{JOINING}} and code execution exits StorageService#initServer.
+# Operator runs nodetool to stop and re-start gossip. The gossip state gets flipped to {{NORMAL}}",Distributed Systems Team,Distributed Systems Team,None,5.8,0.0,5.8,3,"Distributed Systems Team: Gossip, Bootstrap, Node",Strong rule signal,False,,,
+13562626,CMS: Nodes can restart with new ipaddress already defined in the cluster,"I am simulating running a cluster in Kubernetes and testing what happens when several pods go down and  ip addresses are swapped between nodes. In 4.0 this is blocked and the node cannot be restarted.
+
+
+
+To simulate this I create a 3 node cluster on a local machine using 3 loopback addresses
+
+{code}
+127.0.0.1
+127.0.0.2
+127.0.0.3
+{code}
+
+The nodes are created correctly and the first node is assigned as a CMS node as shown:
+
+{code}
+bin/nodetool -p 7199 describecms
+{code}
+
+Cluster Metadata Service:
+{code}
+Members: /127.0.0.1:7000
+Is Member: true
+Service State: LOCAL
+{code}
+
+At this point I bring down the nodes 127.0.0.2 and 127.0.0.3 and swap the ip addresses for the rpc_address and listen_address 
+ 
+The nodes come back as normal, but the nodeid has now been swapped against the ip address:
+
+Before:
+{code}
+Datacenter: datacenter1
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address    Load       Tokens  Owns (effective)  Host ID                               Rack
+UN  127.0.0.3  75.2 KiB   16      76.0%             6d194555-f6eb-41d0-c000-000000000003  rack1
+UN  127.0.0.2  86.77 KiB  16      59.3%             6d194555-f6eb-41d0-c000-000000000002  rack1
+UN  127.0.0.1  80.88 KiB  16      64.7%             6d194555-f6eb-41d0-c000-000000000001  rack1
+{code}
+
+After:
+{code}
+Datacenter: datacenter1
+=======================
+Status=Up/Down
+|/ State=Normal/Leaving/Joining/Moving
+--  Address    Load        Tokens  Owns (effective)  Host ID                               Rack
+UN  127.0.0.3  149.62 KiB  16      76.0%             6d194555-f6eb-41d0-c000-000000000003  rack1
+UN  127.0.0.2  155.48 KiB  16      59.3%             6d194555-f6eb-41d0-c000-000000000002  rack1
+UN  127.0.0.1  75.74 KiB   16      64.7%             6d194555-f6eb-41d0-c000-000000000001  rack1
+{code}
+
+On previous tests of this I have created a table with a replication factor of 1, inserted some data before the swap.   After the swap the data on nodes 2 and 3 is now missing. 
+
+
+One theory I have is that I am using different port numbers for the different nodes, and I am only swapping the ip addresses and not the port numbers, so the ip:port still looks unique
+
+i.e. 127.0.0.2:9043 becomes 127.0.0.2:9044
+and 127.0.0.3:9044 becomes 127.0.0.3:9043",Distributed Systems Team,Distributed Systems Team,Testing & QA Team,4.7,0.7,4.0,4,"Distributed Systems Team: Replication, Datacenter, Cluster | Testing & QA Team: Testing",Strong rule signal,False,,,
+13567221,"An ""include"" is broken on the Storage Engine documentation page","The example code at the bottom of the ""Storage Engine"" page doesn't appear to be including the code properly.  See https://cassandra.apache.org/doc/stable/cassandra/architecture/storage_engine.html#example-code",Documentation Team,Documentation Team,Networking & Protocols Team,3.75,1.8,1.95,3,"Documentation Team: Documentation, Examples, Docs | Networking & Protocols Team: HTTP | Cassandra Database & Storage Team: Storage, Cassandra",Moderate rule signal,True,,,
+13356295,Automate the container based integration testing in cassandra-diff,We should automate the container based integration testing that is described in the README. So it runs as part of the build process instead of a manual one.,Documentation Team,Documentation Team,Testing & QA Team,3.5,1.05,2.45,2,"Documentation Team: README, Manual | Testing & QA Team: Testing | Build & CI/CD Team: Build | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13584565,Update CQLSH website documentation to remove Python 2.7 reference,"The CQLSH [Compatibility (4.1)|https://cassandra.apache.org/doc/stable/cassandra/tools/cqlsh.html#compatibility] section mentions Python 2.7 but this should be Python 3 now.
+
+Note: it seems to be only an issue only with 4.1.
+
+The trunk link here is correct: [Compatibility (trunk)|https://cassandra.apache.org/doc/trunk/cassandra/managing/tools/cqlsh.html]",Documentation Team,Documentation Team,Networking & Protocols Team,2.95,1.8,1.15,2,"Documentation Team: Documentation, Docs | Networking & Protocols Team: HTTP | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13362162,Add version to website documentation,"The docs for the start_native_transport config variable say that the default is true. In testing this, however, I found that when not set native transport was not started. Whereas when I set the variable to ""true"", native transport was started.",Documentation Team,Documentation Team,Networking & Protocols Team,2.95,1.0,1.95,2,"Documentation Team: Documentation, Docs | Networking & Protocols Team: Transport | Testing & QA Team: Testing | Configuration & Deployment Team: Config",Moderate rule signal,True,,,
+13421152,DOCS - Improve audit logging documentation for production,"After using audit logging in production, it turns out that documentation is lacking some important information.
+
+Namely:
+ * {{roll_cycle}} can be overriden by Chronicle Queue
+ * {{max_log_size}} is ignored if {{archive_command}} option is set
+ * {{archive_command}} prevents Chronicle Queue Shrink Manager from working",Documentation Team,Documentation Team,None,3.3,0.0,3.3,2,"Documentation Team: Documentation, Docs",Moderate rule signal,True,,,
+13429092,JVM Crashing with SIGSEGV for Cassandra 3.11.3,"I am running a Cassandra 3.11.3 cluster with latest Corretto-8 and seeing JVM crashes with SIGSEGV signal at random intervals across various Cassandra nodes. This crash seems to happen more frequently while I am doing rolling restarts on the cluster.
+
+I am attaching the JVM error report for the crashes that are observed here in this case. [^hs_err.txt]
+
+
+Looking at the error report, it appears that the problematic frame is {*}binarySearch{*}, which ultimately calls [this|https://github.com/apache/cassandra/blob/cassandra-3.11.3/src/java/org/apache/cassandra/utils/memory/MemoryUtil.java#L175]. As per my knowledge, it is not recommended to use the sun.misc.Unsafe outside the JDK. Could you please advice here.
+
+Thanks.",Java/JVM Backend Team,Java/JVM Backend Team,Networking & Protocols Team,5.4,1.8,3.6,3,"Java/JVM Backend Team: JVM, JDK, Java | Networking & Protocols Team: HTTP | Distributed Systems Team: Cluster, Node | Performance & Reliability Team: Crash | Cassandra Database & Storage Team: Cassandra",Strong rule signal,False,,,
+13287485,cassandra-stress in user profile mode fails on handling set<set<int>> columns,"Reason:
+ c-s reads metadata from database, and build column generator from it.
+ But this logic is build in a way so that it does not support generator recursion, which is necessary to support embedded collections.
+
+Fix:
+ This fix is simple exclude this type of columns from being processed.
+
+Steps to reproduce:
+ # docker run -d --name cassandra cassandra:latest
+ # cassandra-stress user profile=cs_no_mv_basic_profile.yaml ops'(insert=1)' cl=ONE n=20 -pop seq=1..10000000 -port jmx=6868 -mode cql3 native -rate threads=2 -node 172.17.0.2
+ # docker exec -ti cassandra cqlsh -e 'ALTER TABLE mview.users ADD ( asdasdasd set<frozen<set>>);'
+ # cassandra-stress user profile=cs_no_mv_basic_profile.yaml ops'(insert=1)' cl=ONE n=20 -pop seq=1..10000000 -port jmx=6868 -mode cql3 native -rate threads=2 -node 172.17.0.2
+
+Result:
+ Extra Schema Definitions: null
+ Generator Configs:
+ password: Size: Fixed: key=80;
+ last_name: Size: Uniform: min=1,max=32;
+ id: Size: Uniform: min=1,max=10;
+ first_name: Size: Fixed: key=16;
+ email: Size: Uniform: min=16,max=50;
+ username: Size: Uniform: min=10,max=30;
+ Query Definitions:
+ read1: CQL:select * from mview.users where id = ? LIMIT 10;Fields:samerow;
+ Token Range Queries:
+ Insert Settings:
+ partitions: fixed(1)
+ batchtype: UNLOGGED
+ Connected to cluster: , max pending requests per connection 128, max connections per host 8
+ Datacenter: datacenter1; Host: /172.17.0.2:9042; Rack: rack1
+ Created schema. Sleeping 1s for propagation.
+ java.lang.NullPointerException
+ at org.apache.cassandra.stress.StressProfile$ColumnInfo.getGenerator(StressProfile.java:760)
+ at org.apache.cassandra.stress.StressProfile$ColumnInfo.getGenerator(StressProfile.java:800)
+ at org.apache.cassandra.stress.StressProfile$ColumnInfo.getGenerator(StressProfile.java:800)
+ at org.apache.cassandra.stress.StressProfile$ColumnInfo.getGenerator(StressProfile.java:755)
+ at org.apache.cassandra.stress.StressProfile$GeneratorFactory.get(StressProfile.java:733)
+ at org.apache.cassandra.stress.StressProfile$GeneratorFactory.newGenerator(StressProfile.java:726)
+ at org.apache.cassandra.stress.StressProfile.newGenerator(StressProfile.java:696)
+ at org.apache.cassandra.stress.StressProfile.printSettings(StressProfile.java:126)
+ at org.apache.cassandra.stress.settings.StressSettings.lambda$printSettings$1(StressSettings.java:311)
+ at java.util.LinkedHashMap.forEach(LinkedHashMap.java:684)
+ at org.apache.cassandra.stress.settings.StressSettings.printSettings(StressSettings.java:311)
+ at org.apache.cassandra.stress.Stress.run(Stress.java:95)
+ at org.apache.cassandra.stress.Stress.main(Stress.java:62)",Java/JVM Backend Team,Java/JVM Backend Team,Cassandra Database & Storage Team,5.5,4.0,1.5,4,"Java/JVM Backend Team: NullPointerException, JMX, Threading | Cassandra Database & Storage Team: CQL, Partition, Schema | Configuration & Deployment Team: YAML, Settings, Config | Distributed Systems Team: Datacenter, Cluster, Node | Build & CI/CD Team: Build | Networking & Protocols Team: Connection",Strong rule signal,False,,,
+13438244,Set Constants.KEY_DTEST_API_CONFIG_CHECK=true by default for in-jvm upgrade tests,"We reached lazy consensus on this here:
+
+[https://lists.apache.org/thread/knxs0p220d6jxgggn53v4o99jnk2qbj0]",Java/JVM Backend Team,Java/JVM Backend Team,Networking & Protocols Team,4.0,1.8,2.2,2,"Java/JVM Backend Team: JVM, Threading | Networking & Protocols Team: HTTP | Configuration & Deployment Team: Upgrade",Moderate rule signal,True,,,
+13330280,Cassandra 4b2 - JVM options from *.options not read/set,"Trying out Cassandra 4 beta 2 with Java 8 (AdoptOpenJDK) in AWS.
+{noformat}
+NAME=""Amazon Linux AMI""
+VERSION=""2018.03""
+ID=""amzn""
+ID_LIKE=""rhel fedora""
+VERSION_ID=""2018.03""
+PRETTY_NAME=""Amazon Linux AMI 2018.03""
+ANSI_COLOR=""0;33""
+CPE_NAME=""cpe:/o:amazon:linux:2018.03:ga""
+HOME_URL=""http://aws.amazon.com/amazon-linux-ami/""
+{noformat}
+
+It seems the Cassandra JVM results in using Parallel GC.
+{noformat}
+INFO  [Service Thread] 2020-10-01 00:00:56,233 GCInspector.java:299 - PS Scavenge GC in 541ms.  PS Old Gen: 5152844776 -> 5726724752;
+WARN  [Service Thread] 2020-10-01 00:00:56,234 GCInspector.java:297 - PS MarkSweep GC in 1969ms.  PS Eden Space: 2111307776 -> 0; PS Old Gen: 5726724752 -> 2581334376; PS Survivor Space: 363850224 -> 0
+{noformat}
+
+Although {{jvm8-server.options}} is using CMS.
+{noformat}
+#################
+#  GC SETTINGS  #
+#################
+
+### CMS Settings
+-XX:+UseParNewGC
+-XX:+UseConcMarkSweepGC
+-XX:+CMSParallelRemarkEnabled
+-XX:SurvivorRatio=8
+-XX:MaxTenuringThreshold=1
+-XX:CMSInitiatingOccupancyFraction=75
+-XX:+UseCMSInitiatingOccupancyOnly
+-XX:CMSWaitDuration=10000
+-XX:+CMSParallelInitialMarkEnabled
+-XX:+CMSEdenChunksRecordAlways
+## some JVMs will fill up their heap when accessed via JMX, see CASSANDRA-6541
+-XX:+CMSClassUnloadingEnabled
+...
+{noformat}
+
+In Cassandra 3, default has been CMS.
+
+So, possibly there is something wrong in reading/processing {{jvm8-server.options}}?",Java/JVM Backend Team,Java/JVM Backend Team,Networking & Protocols Team,6.0,1.8,4.2,4,"Java/JVM Backend Team: JVM, JMX, Threading | Networking & Protocols Team: HTTP | Configuration & Deployment Team: Settings | Cassandra Database & Storage Team: Cassandra",Strong rule signal,False,,,
+13359265,Hint messages are incorrectly re-serialized for filtering in in-jvm dtests,"Hint messages for dropped tables can still be dispatched, but they’re ignored on the receiving side all usual code paths. Since we’re attempting to re-serialize hint message for dropped table in in-jvm tests, we exercise path that is impossible in regular code, and for which there is no protocol specification. 
+
+
+Stack trace: 
+
+{code}
+INFO  [AsyncAppender-Worker-ASYNC] 2021-02-17 18:50:13,759 SubstituteLogger.java:169 - ERROR [MutationStage-2] 2021-02-17 18:50:13,726 AbstractLocalAwareExecutorService.java:166 - Uncaught exception on thread Thread[MutationStage-2,5,node4]
+java.lang.NullPointerException: null
+	at org.apache.cassandra.hints.Hint$Serializer.serializedSize(Hint.java:150)
+	at org.apache.cassandra.hints.HintMessage$Serializer.serializedSize(HintMessage.java:86)
+	at org.apache.cassandra.hints.HintMessage$Serializer.serializedSize(HintMessage.java:77)
+	at org.apache.cassandra.net.Message$Serializer.payloadSize(Message.java:1289)
+	at org.apache.cassandra.net.Message$Serializer.access$1200(Message.java:607)
+	at org.apache.cassandra.net.Message.payloadSize(Message.java:1341)
+	at org.apache.cassandra.net.Message.access$900(Message.java:66)
+	at org.apache.cassandra.net.Message$Serializer.serializePost40(Message.java:759)
+	at org.apache.cassandra.net.Message$Serializer.serialize(Message.java:618)
+	at org.apache.cassandra.distributed.impl.Instance.serializeMessage(Instance.java:322)
+	at org.apache.cassandra.distributed.impl.Instance.lambda$registerInboundFilter$4(Instance.java:273)
+	at org.apache.cassandra.net.InboundSink$Filtered.accept(InboundSink.java:62)
+	at org.apache.cassandra.net.InboundSink$Filtered.accept(InboundSink.java:49)
+	at org.apache.cassandra.net.InboundSink.accept(InboundSink.java:93)
+	at org.apache.cassandra.distributed.impl.Instance.lambda$null$6(Instance.java:365)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:515)
+	at org.apache.cassandra.concurrent.AbstractLocalAwareExecutorService$FutureTask.run(AbstractLocalAwareExecutorService.java:162)
+	at org.apache.cassandra.concurrent.AbstractLocalAwareExecutorService$LocalSessionFutureTask.run(AbstractLocalAwareExecutorService.java:134)
+	at org.apache.cassandra.concurrent.SEPWorker.run(SEPWorker.java:119)
+	at relocated.shaded.io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:834)
+{code}",Java/JVM Backend Team,Java/JVM Backend Team,Networking & Protocols Team,6.5,3.5,3.0,4,"Java/JVM Backend Team: JVM, NullPointerException, Threading | Networking & Protocols Team: Netty, Protocol | Cassandra Database & Storage Team: Cassandra",Strong rule signal,False,,,
+13410918,Fix formatting in  cassandra.yaml,"We have a few parameters with small formatting issues in cassandra.yaml which are not caught because by default they are commented out.
+
+Cassandra 4.0:
+ * a few parameters are added with _parameter *=* value_ instead of _parameter *:* value_
+
+trunk:
+ * same issue as in 4.0
+ * few parameters added with _;_ after the value",Manual Triage,Configuration & Deployment Team,Cassandra Database & Storage Team,3.0,0.6,2.4,1,Configuration & Deployment Team: YAML | Cassandra Database & Storage Team: Cassandra,Weak or ambiguous rule signal,True,,,
+13432722,Add new CQL function maxWritetime,"The function ""writetime"" does not support multi-cell types, e.g. collections and UDT. It would be useful to enable querying the latest modified timestamp of a column value. 
+
+I'd like to propose to add a new function named ""maxWritetime"", which returns the largest timestamp amongst the cells. When being applied to the single cell types, it returns the same result as ""writetime"".",Manual Triage,Cassandra Database & Storage Team,None,3.0,0.0,3.0,1,Cassandra Database & Storage Team: CQL,Weak or ambiguous rule signal,True,,,
+13429397,"WEBSITE - Homepage quotes + spotlight updates, March 2022",This ticket is to capture the work associated with updating the Apache Cassandra homepage and a few edits to blog posts to fix incorrect dates and text.,Manual Triage,Cassandra Database & Storage Team,None,0.4,0.0,0.4,1,Cassandra Database & Storage Team: Cassandra,Weak or ambiguous rule signal,True,,,
+13447090,Option to disable write path during streaming for CDC enabled tables,"For the CDC-enabled tables, a special write path is employed during streaming. The mutations streamed are written into commit log first. 
+
+There are scenarios that the commit logs can accumulate, which lead to failure of streaming and blocking writes. 
+
+I'd like to propose adding a dynamic toggle to disable the special write path for CDC during streaming. 
+
+Please note that the toggle is a trade-off. Because the special write path is there in the hope to ensure data consistency. Turning it off allows the streaming to pass, but in some extreme scenarios, the downstream CDC consumers may have holes in the stream, depending on how they consumes the commit logs.",Manual Triage,Cassandra Database & Storage Team,Distributed Systems Team,2.5,1.0,1.5,1,Cassandra Database & Storage Team: Commit Log | Distributed Systems Team: Consistency | Performance & Reliability Team: Failure,Weak or ambiguous rule signal,True,,,
+13368916,Document how to update LICENSE.txt and NOTICE.txt,,Manual Triage,None,None,0.0,0.0,0.0,0,,Weak or ambiguous rule signal,True,,,
+13408348,"Blog post: ""Harry: A Fuzz Testing Tool for Apache Cassandra""","This ticket is to capture the work associated with publishing the November 2021 blog post titled ""Harry, an Open Source Fuzz Testing and Verification Tool for Apache Cassandra.""
+
+If this blog cannot be published by the November 9 publish date, please be sure to *correct the date* before going live.
+
+This ticket can be closed once the blog post has gone live on the website.",Manual Triage,Testing & QA Team,Cassandra Database & Storage Team,1.05,0.6,0.45,1,Testing & QA Team: Testing | Cassandra Database & Storage Team: Cassandra,Weak or ambiguous rule signal,True,,,
+13319062,SEP.shutdownAndWait does not wait for termination and SEPExecutor.awaitTermination may hang,"SharedExecutorPool.shutdownAndWait calls shutdownNow on the executors it owns, which has the side effect of removing the executor from the list, then uses the same emptied list to try and wait for them to complete shutting down, which completes immediately.
+ 
+Once fixed by copying the list in SEP.shutdownAndWait, the SEPExecutorTest suite fails with a timeout due to a startup race in SEPWorker.
+ 
+If a SEPExecutor is shutdown immediately after maybeSchedule creates a new SEPWorker,
+but before it is able to execute the first task then it exits immediately on entering the work loop with a work and task permit reserved for it, which invalidates the work/task permit accounting and prevents calling the shutdown SimpleCondition.signalAll when the last SEPWorker exits.",Manual Triage,Configuration & Deployment Team,None,1.0,0.0,1.0,1,Configuration & Deployment Team: Startup,Weak or ambiguous rule signal,True,,,
+13372146,Use source release of python driver from pip rather than GitHub,We pull python driver from GitHub but we should pull it from pip instead,Manual Triage,Build & CI/CD Team,None,1.2,0.0,1.2,1,Build & CI/CD Team: Release,Weak or ambiguous rule signal,True,,,
+13567439,invalid EstimatedHistogramReservoirSnapshot::getValue values due to race condition in DecayingEstimatedHistogramReservoir,"`DecayingEstimatedHistogramReservoir` has a race condition between `update` and `rescaleIfNeeded`.
+A sample which ends up (`update`) in an already scaled decayingBucket (`rescaleIfNeeded`) may still use a non-scaled weight because `decayLandmark` has not been updated yet at the moment of `update`.
+ 
+The observed consequence was flooding of the cluster with speculative retries (we happened to hit low-percentile buckets with overweight samples, which drove p99 below true p50 for a long time).
+
+Please note that despite the manifestation being similar to CASSANDRA-19330, these are two distinct bugs in their own right.
+
+This bug affects versions 4.0+
+On 3.11 there's locking in DEHR. I did not check earlier versions.",Manual Triage,Distributed Systems Team,Cassandra Database & Storage Team,0.8,0.4,0.4,1,Distributed Systems Team: Cluster | Cassandra Database & Storage Team: Cassandra,Weak or ambiguous rule signal,True,,,
+13560474,Preclude irrecoverable log corruption in case split-brain situation during leader election with absent seeds,"It should be possible to detect a scenario where two partitioned nodes independently elect themselves as the first CMS nodes in a brand new cluster. In such a case, metadata changes should not be applied so that the conflict can be resolved.",Manual Triage,Distributed Systems Team,None,1.5,0.0,1.5,2,"Distributed Systems Team: Cluster, Node",Weak or ambiguous rule signal,True,,,
+13545351,Test failure: org.apache.cassandra.cql3.ViewTest.testIgnoreUpdate-compression.jdk11 (from org.apache.cassandra.cql3.ViewTest-compression.jdk11),"Seen here - [https://ci-cassandra.apache.org/job/Cassandra-trunk/1650/testReport/junit/org.apache.cassandra.cql3/ViewTest/testIgnoreUpdate_compression_jdk11/]
+h3.  
+{code:java}
+Error Message
+expected:<1> but was:<2>
+
+Stacktrace
+junit.framework.AssertionFailedError: expected:<1> but was:<2> at org.apache.cassandra.cql3.ViewTest.testIgnoreUpdate(ViewTest.java:328) at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62) at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) at org.jboss.byteman.contrib.bmunit.BMUnitRunner$6.evaluate(BMUnitRunner.java:263) at org.jboss.byteman.contrib.bmunit.BMUnitRunner$1.evaluate(BMUnitRunner.java:97)
+{code}",Manual Triage,Testing & QA Team,Java/JVM Backend Team,2.5,2.4,0.1,1,"Testing & QA Team: JUnit | Java/JVM Backend Team: JDK, Java | Networking & Protocols Team: HTTP | Performance & Reliability Team: Failure | Cassandra Database & Storage Team: Cassandra",Weak or ambiguous rule signal,True,,,
+13316505,Remove previously deprecated HintedHandoffManager,"{{HintedHandOffManager}} was deprecated about 6 years ago:
+
+https://github.com/apache/cassandra/commit/96d41f0e0e44d9b3114a5d80dedf12053d36a76b
+
+with the TODO to remove it for 4.0. While looking at CASSANDRA-15582 and examining the published JMX elements it seemed sensible to remove this MBean to help clean up a bit as it appears to just be a proxy to the {{HintService}} at this point.",Manual Triage,Java/JVM Backend Team,Networking & Protocols Team,2.0,1.8,0.2,1,Java/JVM Backend Team: JMX | Networking & Protocols Team: HTTP | Cassandra Database & Storage Team: Cassandra,Weak or ambiguous rule signal,True,,,
+13437356,Fix setters for native_transport_max_concurrent_requests_in_bytes and native_transport_max_concurrent_requests_in_bytes_per_ip,"While working on CASSANDRA-17341 we noticed that while native_transport_max_concurrent_requests_in_bytes and native_transport_max_concurrent_requests_in_bytes_per_ip  are checked for -1 during startup and have default value, this is not the case in their setters. 
+
+We fixed this for trunk but those properties exist also in previous versions. We need to check those setters and probably to back port similar fix.
+
+CC [~maedhroz] , [~dcapwell]  and [~mck]",Manual Triage,Configuration & Deployment Team,Cassandra Database & Storage Team,2.0,0.4,1.6,2,"Configuration & Deployment Team: Properties, Startup | Cassandra Database & Storage Team: Cassandra",Weak or ambiguous rule signal,True,,,
+13560184,Improve ClusterMetadata diff collector,"We have created a rudimentory diff collector while debugging differences in cluster metadata, but it would be good to take another look and think if we would like to improve anything there. If we think what we have is good enough, it is also fine.",Manual Triage,Distributed Systems Team,None,0.8,0.0,0.8,1,Distributed Systems Team: Cluster,Weak or ambiguous rule signal,True,,,
+13377324,Move CASSANDRA-14559s bootstrap_test.py::TestBootstrap::test_node_cannot_join_as_hibernating_node_without_replace_address into a jvm-dtest,"In debugging an issue I ended up porting bootstrap_test.py::TestBootstrap::test_node_cannot_join_as_hibernating_node_without_replace_address into a jvm-dtest, it would be good to move away from the python dtest in favor of a jvm-dtest",Manual Triage,Java/JVM Backend Team,Cassandra Database & Storage Team,3.0,0.6,2.4,1,Java/JVM Backend Team: JVM | Cassandra Database & Storage Team: Cassandra,Weak or ambiguous rule signal,True,,,
+13491388,Upgrade Netty on 5.0,"I haven't been able to identify from the Netty docs which was the lowest version where JDK17 was added but we are about 40 versions behind in netty 4 so I suspect we better update. 
+
+-We need to consider there was an issue with class cast exceptions when building with JDK17 with newer versions of netty (the newest available in March 2022). For the record, we didn't see those when running CI on JDK8 and JDK11. We also need to carefully revise the changes between the netty versions. -->- CASSANDRA-18180
+
+Upgrading will cover also a fix in netty that was discussed in [this|https://the-asf.slack.com/archives/CK23JSY2K/p1665567660202989] ASF Slack thread. 
+
+CC [~benedict] , [~aleksey]",Networking & Protocols Team,Networking & Protocols Team,Java/JVM Backend Team,5.55,1.0,4.55,2,"Networking & Protocols Team: Netty, HTTP | Java/JVM Backend Team: Threading | Configuration & Deployment Team: Upgrade | Documentation Team: Docs | Cassandra Database & Storage Team: Cassandra",Strong rule signal,False,,,
+13528761,Test failure: org.apache.cassandra.distributed.test.ByteBuddyExamplesTest.countTest,"jdk8 and jdk11 all faild at some time, jdk8 failed once, and jdk11 failed twice.
+
+
+for jdk 11:
+org.apache.cassandra.distributed.test.ByteBuddyExamplesTest.countTest-.jdk11 (from org.apache.cassandra.distributed.test.ByteBuddyExamplesTest-.jdk11)
+Error Message
+expected:<1> but was:<2>
+Stacktrace
+junit.framework.AssertionFailedError: expected:<1> but was:<2>
+	at org.apache.cassandra.distributed.test.ByteBuddyExamplesTest.lambda$countTest$81c80a4a$1(ByteBuddyExamplesTest.java:93)
+	at org.apache.cassandra.concurrent.FutureTask$1.call(FutureTask.java:96)
+	at org.apache.cassandra.concurrent.FutureTask.call(FutureTask.java:61)
+	at org.apache.cassandra.concurrent.FutureTask.run(FutureTask.java:71)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1128)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:628)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.base/java.lang.Thread.run(Thread.java:829)
+
+for jdk 8:
+Error Message
+expected:<1> but was:<4>
+Stacktrace
+junit.framework.AssertionFailedError: expected:<1> but was:<4>
+	at org.apache.cassandra.distributed.test.ByteBuddyExamplesTest.lambda$countTest$81c80a4a$1(ByteBuddyExamplesTest.java:93)
+	at org.apache.cassandra.concurrent.FutureTask$1.call(FutureTask.java:96)
+	at org.apache.cassandra.concurrent.FutureTask.call(FutureTask.java:61)
+	at org.apache.cassandra.concurrent.FutureTask.run(FutureTask.java:71)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+	at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+	at java.lang.Thread.run(Thread.java:750)
+
+
+https://ci-cassandra.apache.org/job/Cassandra-4.1/286/testReport/org.apache.cassandra.distributed.test/ByteBuddyExamplesTest/countTest_2/
+
+https://ci-cassandra.apache.org/job/Cassandra-trunk/1489/testReport/org.apache.cassandra.distributed.test/ByteBuddyExamplesTest/countTest__jdk11/",Networking & Protocols Team,Networking & Protocols Team,Java/JVM Backend Team,4.3,3.4,0.9,2,"Networking & Protocols Team: Netty, HTTP | Java/JVM Backend Team: JDK, Threading, Java | Testing & QA Team: JUnit | Performance & Reliability Team: Failure | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13524054,Test Failures: dtest repair_tests.repair_test.TestRepair.test_simple_sequential_repair,"h1. Regression
+
+dtest-offheap.repair_tests.repair_test.TestRepair.test_simple_sequential_repair (from Cassandra dtests)
+Failing for the past 1 build (Since [#540|https://ci-cassandra.apache.org/job/Cassandra-4.0/540/] )
+[Took 3 min 45 sec.|https://ci-cassandra.apache.org/job/Cassandra-4.0/540/testReport/dtest-offheap.repair_tests.repair_test/TestRepair/test_simple_sequential_repair/history]
+ 
+!https://ci-cassandra.apache.org/static/f3f9be2d/images/32x32/health-80plus.png! Failed 1 times in the last 30 runs. Flakiness: 3%, Stability: 96%
+h3. Error Message
+
+failed on teardown with ""Unexpected error found in node logs (see stdout for full details). Errors: [[node2] 'ERROR [MemtableReclaimMemory:2] 2023-02-08 06:05:59,669 CassandraDaemon.java:581 - Exception in thread Thread[MemtableReclaimMemory:2,5,main]\njava.lang.AssertionError: null\n\tat org.apache.cassandra.utils.memory.MemtablePool$SubPool.released(MemtablePool.java:193)\n\tat org.apache.cassandra.utils.memory.MemtableAllocator$SubAllocator.releaseAll(MemtableAllocator.java:151)\n\tat org.apache.cassandra.utils.memory.MemtableAllocator$SubAllocator.setDiscarded(MemtableAllocator.java:142)\n\tat org.apache.cassandra.utils.memory.MemtableAllocator.setDiscarded(MemtableAllocator.java:93)\n\tat org.apache.cassandra.utils.memory.NativeAllocator.setDiscarded(NativeAllocator.java:203)\n\tat org.apache.cassandra.db.Memtable.setDiscarded(Memtable.java:212)\n\tat org.apache.cassandra.db.ColumnFamilyStore$Flush$1.runMayThrow(ColumnFamilyStore.java:1216)\n\tat org.apache.cassandra.utils.WrappedRunnable.run(WrappedRunnable.java:28)\n\tat java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\n\tat java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)\n\tat io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)\n\tat java.lang.Thread.run(Thread.java:750)']""
+h3. Stacktrace
+
+Unexpected error found in node logs (see stdout for full details). Errors: [[node2] 'ERROR [MemtableReclaimMemory:2] 2023-02-08 06:05:59,669 CassandraDaemon.java:581 - Exception in thread Thread[MemtableReclaimMemory:2,5,main]\njava.lang.AssertionError: null\n\tat org.apache.cassandra.utils.memory.MemtablePool$SubPool.released(MemtablePool.java:193)\n\tat org.apache.cassandra.utils.memory.MemtableAllocator$SubAllocator.releaseAll(MemtableAllocator.java:151)\n\tat org.apache.cassandra.utils.memory.MemtableAllocator$SubAllocator.setDiscarded(MemtableAllocator.java:142)\n\tat org.apache.cassandra.utils.memory.MemtableAllocator.setDiscarded(MemtableAllocator.java:93)\n\tat org.apache.cassandra.utils.memory.NativeAllocator.setDiscarded(NativeAllocator.java:203)\n\tat org.apache.cassandra.db.Memtable.setDiscarded(Memtable.java:212)\n\tat org.apache.cassandra.db.ColumnFamilyStore$Flush$1.runMayThrow(ColumnFamilyStore.java:1216)\n\tat org.apache.cassandra.utils.WrappedRunnable.run(WrappedRunnable.java:28)\n\tat java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1149)\n\tat java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)\n\tat io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)\n\tat java.lang.Thread.run(Thread.java:750)']",Networking & Protocols Team,Networking & Protocols Team,Cassandra Database & Storage Team,4.3,2.9,1.4,2,"Networking & Protocols Team: Netty, HTTP | Cassandra Database & Storage Team: Memtable, Cassandra | Performance & Reliability Team: Stability, Failure | Java/JVM Backend Team: Threading, Java | Distributed Systems Team: Node | Build & CI/CD Team: Build",Moderate rule signal,True,,,
+13579714,IndexOutOfBoundsException thrown executing query when bound parameters are missing,"I prepared a query and tried to execute it without binding the parameters and this exception was thrown.  I think we should do a better job of telling the user how they didn't pass enough params instead of throwing exceptions.
+
+I prepared this query:
+{noformat}
+SELECT * from system.local  WHERE token(key) > ? AND token(key) < ?{noformat}
+Here's the exception:
+
+ 
+{noformat}
+ERROR [Native-Transport-Requests-1] 2024-05-17 13:39:51,786 ErrorMessage.java:457 - Unexpected exception during request
+java.lang.IndexOutOfBoundsException: null
+    at java.base/java.nio.Buffer.checkIndex(Buffer.java:693)
+    at java.base/java.nio.HeapByteBuffer.getLong(HeapByteBuffer.java:458)
+    at org.apache.cassandra.utils.ByteBufferUtil.toLong(ByteBufferUtil.java:505)
+    at org.apache.cassandra.dht.Murmur3Partitioner$2.fromByteArray(Murmur3Partitioner.java:376)
+    at org.apache.cassandra.cql3.restrictions.StatementRestrictions.getTokenBound(StatementRestrictions.java:913)
+    at org.apache.cassandra.cql3.restrictions.StatementRestrictions.getPartitionKeyBoundsForTokenRestrictions(StatementRestrictions.java:879)
+    at org.apache.cassandra.cql3.restrictions.StatementRestrictions.getPartitionKeyBounds(StatementRestrictions.java:841)
+    at org.apache.cassandra.cql3.statements.SelectStatement.getRangeCommand(SelectStatement.java:793)
+    at org.apache.cassandra.cql3.statements.SelectStatement.getQuery(SelectStatement.java:408)
+    at org.apache.cassandra.cql3.statements.SelectStatement.execute(SelectStatement.java:332)
+    at org.apache.cassandra.cql3.statements.SelectStatement.execute(SelectStatement.java:108)
+    at org.apache.cassandra.cql3.QueryProcessor.processStatement(QueryProcessor.java:256)
+    at org.apache.cassandra.cql3.QueryProcessor.processPrepared(QueryProcessor.java:823)
+    at org.apache.cassandra.cql3.QueryProcessor.processPrepared(QueryProcessor.java:801)
+    at org.apache.cassandra.transport.messages.ExecuteMessage.execute(ExecuteMessage.java:167)
+    at org.apache.cassandra.transport.Message$Request.execute(Message.java:256)
+    at org.apache.cassandra.transport.Dispatcher.processRequest(Dispatcher.java:194)
+    at org.apache.cassandra.transport.Dispatcher.processRequest(Dispatcher.java:213)
+    at org.apache.cassandra.transport.Dispatcher.processRequest(Dispatcher.java:240)
+    at org.apache.cassandra.transport.Dispatcher$RequestProcessor.run(Dispatcher.java:137)
+    at org.apache.cassandra.concurrent.FutureTask$1.call(FutureTask.java:96)
+    at org.apache.cassandra.concurrent.FutureTask.call(FutureTask.java:61)
+    at org.apache.cassandra.concurrent.FutureTask.run(FutureTask.java:71)
+    at org.apache.cassandra.concurrent.SEPWorker.run(SEPWorker.java:143)
+    at io.netty.util.concurrent.FastThreadLocalRunnable.run(FastThreadLocalRunnable.java:30)
+    at java.base/java.lang.Thread.run(Thread.java:829){noformat}
+Found in cassandra-5.0 branch, not sure how far back it goes.",Networking & Protocols Team,Networking & Protocols Team,Java/JVM Backend Team,3.5,1.4,2.1,2,"Networking & Protocols Team: Netty, Transport | Java/JVM Backend Team: Threading, Java | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13425003,Test Failure: dtest-upgrade.upgrade_tests.upgrade_through_versions_test.TestProtoV3Upgrade_AllVersions_EndsAt_3_11_X.test_parallel_upgrade,"https://ci-cassandra.apache.org/job/Cassandra-4.0/320/testReport/dtest-upgrade.upgrade_tests.upgrade_through_versions_test/TestProtoV3Upgrade_AllVersions_EndsAt_3_11_X/test_parallel_upgrade/
+
+Failed 2 times in the last 30 runs. Flakiness: 6%, Stability: 93%
+Error Message
+test teardown failure
+
+{code}
+Stacktrace
+Unexpected error found in node logs (see stdout for full details). Errors: [WARN  [MessagingService-Incoming-/127.0.0.1] 2022-01-25 18:46:40,431 IncomingTcpConnection.java:100 - UnknownColumnFamilyException reading from socket; closing
+org.apache.cassandra.db.UnknownColumnFamilyException: Got slice command for nonexistent table system_auth.roles.  If the table was just created, this is likely due to the schema not being fully propagated.  Please wait for schema agreement on table creation.
+	at org.apache.cassandra.db.SliceFromReadCommandSerializer.deserialize(SliceFromReadCommand.java:184) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.db.ReadCommandSerializer.deserialize(ReadCommand.java:158) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.db.ReadCommandSerializer.deserialize(ReadCommand.java:132) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.net.MessageIn.read(MessageIn.java:99) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.net.IncomingTcpConnection.receiveMessage(IncomingTcpConnection.java:200) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.net.IncomingTcpConnection.receiveMessages(IncomingTcpConnection.java:177) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.net.IncomingTcpConnection.run(IncomingTcpConnection.java:91) ~[apache-cassandra-2.2.19.jar:2.2.19], WARN  [MessagingService-Incoming-/127.0.0.1] 2022-01-25 18:46:40,431 IncomingTcpConnection.java:100 - UnknownColumnFamilyException reading from socket; closing
+org.apache.cassandra.db.UnknownColumnFamilyException: Got slice command for nonexistent table system_auth.roles.  If the table was just created, this is likely due to the schema not being fully propagated.  Please wait for schema agreement on table creation.
+	at org.apache.cassandra.db.SliceFromReadCommandSerializer.deserialize(SliceFromReadCommand.java:184) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.db.ReadCommandSerializer.deserialize(ReadCommand.java:158) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.db.ReadCommandSerializer.deserialize(ReadCommand.java:132) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.net.MessageIn.read(MessageIn.java:99) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.net.IncomingTcpConnection.receiveMessage(IncomingTcpConnection.java:200) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.net.IncomingTcpConnection.receiveMessages(IncomingTcpConnection.java:177) ~[apache-cassandra-2.2.19.jar:2.2.19]
+	at org.apache.cassandra.net.IncomingTcpConnection.run(IncomingTcpConnection.java:91) ~[apache-cassandra-2.2.19.jar:2.2.19]]
+{code}",Networking & Protocols Team,Networking & Protocols Team,Performance & Reliability Team,3.3,2.25,1.05,2,"Networking & Protocols Team: HTTP, Socket | Performance & Reliability Team: Stability, Failure | Cassandra Database & Storage Team: Schema, Cassandra | Configuration & Deployment Team: Upgrade | Distributed Systems Team: Node | Java/JVM Backend Team: Java",Moderate rule signal,True,,,
+13286131,Add histogram to prepared statements and expose as virtual table,"One of the biggest challenges as an operator is understanding what queries are being executed and how long they take.  We have the ability to take short samples via profileload, but it’s lacking the full diagnostics that keeping histograms on each prepared statement could give us.  Having this would be a massive benefit to most operators as they currently have no idea what Cassandra is actually doing.
+
+Before committing let’s be sure to record some CPU flame graphs to ensure there isn’t noticeable performance overhead.",Performance & Reliability Team,Performance & Reliability Team,Cassandra Database & Storage Team,2.5,0.4,2.1,2,"Performance & Reliability Team: CPU, Performance | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13581578,Stream processing for SimpleRestriction::bindAndGetClusteringElements,"Part 2 (of 2) of low-hanging fruit Stream performance improvements.
+
+The second main Stream contributor to allocations and CPU was SimpleRestriction::bindAndGetClusteringElements, which contributes to 5% of all allocations for a 50/50 workload. The image attached shows allocation profiling on _trunk_ (see purple highlighted sections for Stream-related allocs).
+
+The 'after' profile for a 50/50 workload shows a reduction from 4.58% allocations down to 1.37%. For a 90/10 (w/r) workload we see 4.28% decrease to 1.10%.",Performance & Reliability Team,Performance & Reliability Team,None,2.5,0.0,2.5,2,"Performance & Reliability Team: CPU, Performance",Moderate rule signal,True,,,
+13296801,Performance regression on internode messaging,"Me and [~jasonstack] have been investigating a performance regression affecting 4.0 during a 3 nodes, RF 3 write throughput test with a timeseries like workload, as shown in this plot, where blue is 3.11 and orange is 4.0:
+
+!Oss40vsOss311.png|width=389,height=214!
+
+ It's been a bit of a long investigation, but two clues ended up standing out:
+1) An abnormal number of expired messages on 4.0 (as shown in the attached  system log), while 3.11 has almost none.
+2) An abnormal GC activity (as shown in the attached gc log).
+
+Turns out the two are related, as the [on expired callback|https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/net/OutboundConnection.java#L462] creates a huge amount of strings in the {{id()}} call. The next question is what causes all those message expirations; we thoroughly reviewed the internode messaging code and the only issue we could find so far is related to the ""batch pruning"" calls [here|https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/net/OutboundMessageQueue.java#L81] and [here|https://github.com/apache/cassandra/blob/trunk/src/java/org/apache/cassandra/net/OutboundMessageQueue.java#L188]: it _seems_ too much time is spent on those, causing the event loop to fall behind in processing the rest of the messages, which will end up being expired. This is supported by the analysis of the collapsed stacks (after fixing the GC issue):
+{noformat}
+(tprint (top-aggregated-calls oss40nogc ""EventLoopDelivery:doRun"" 5))
+org/apache/cassandra/net/OutboundConnection$EventLoopDelivery:doRun 3456
+org/apache/cassandra/net/OutboundMessageQueue:access$600 1621
+org/apache/cassandra/net/PrunableArrayQueue:prune 1621
+org/apache/cassandra/net/OutboundMessageQueue$WithLock:close 1621
+org/apache/cassandra/net/OutboundMessageQueue:pruneInternalQueueWithLock 1620
+{noformat}
+
+Those are the top 5 sampled calls from {{EventLoopDelivery#doRun()}} which spends half of its time pruning. But only a tiny portion of such pruning time is spent actually expiring:
+{noformat}
+(tprint (top-aggregated-calls oss40nogc ""OutboundMessageQueue:pruneInternalQueueWithLock"" 5))
+org/apache/cassandra/net/OutboundMessageQueue:pruneInternalQueueWithLock 1900
+org/apache/cassandra/net/PrunableArrayQueue:prune 1894
+org/apache/cassandra/net/OutboundMessageQueue$1Pruner:onPruned 147
+org/apache/cassandra/net/OutboundConnection$$Lambda$444/740904487:accept 147
+org/apache/cassandra/net/OutboundConnection:onExpired 147
+{noformat}
+
+And indeed, the {{PrunableArrayQueue:prune()}} self time is dominant:
+{noformat}
+(tprint (top-self-calls oss40nogc ""PrunableArrayQueue:prune"" 5))
+org/apache/cassandra/net/PrunableArrayQueue:prune 1718
+org/apache/cassandra/net/OutboundConnection:releaseCapacity 27
+java/util/concurrent/ConcurrentHashMap:replaceNode 19
+java/util/concurrent/ConcurrentLinkedQueue:offer 16
+java/util/concurrent/LinkedBlockingQueue:offer 15
+{noformat}
+
+That said, before proceeding with a PR to fix those issues, I'd like to understand: what's the reason to prune so often, rather than just when polling the message during delivery? If there's a reason I'm missing, let's talk about how to optimize pruning, otherwise let's get rid of that.",Performance & Reliability Team,Performance & Reliability Team,Networking & Protocols Team,3.5,1.8,1.7,2,"Performance & Reliability Team: Throughput, Performance | Networking & Protocols Team: HTTP | Distributed Systems Team: Node | Java/JVM Backend Team: Java | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13362911,single-threaded write workloads can spend ~70% time waiting on SEPExecutor,"Hi all! While conducting benchmarking of Cassandra against other databases for a particular healthcare solution, I found some surprising anomalies in single-threaded write performance. 
+
+Analysis & tracing suggest there might be some inefficiencies in inter-thread execution in Cassandra;
+ * Tracing showed an average delay of 1.52 ms between StorageProxy.performLocally() being called, and the LocalMutationRunnable actually executing.
+ * Total operation time averaged 2.06 ms (measured at Message.Dispatcher processRequest()). This suggested ~72% of the +total operation time+ being lost waiting for thread scheduling in SEPExecutor.
+ * With I tested with multiple threads, performance with 10 threads was 27x higher. This supports a hypothesis that scheduling delays may be hindering single-threaded progress.
+ * Transaction throughput for Cassandra with a single-threaded workload, measured far lower than that of PostgreSQL on the same hardware. Postgres achieved ~200k committed transactions/ minute including fsync; Cassandra achieves ~37k per minute. Given they are both essentially writing to a commit log, it may be informative to understand why the differences are arising.
+
+Cassandra's architecture seems in theory like it might be aligned for our usecase, given the Commit Log and Log Structured Merge design. Some of our customers have configurations posing high single-threaded loads. Therefore I spent some time trying to understand why efficiency for such loads seemed less than expected.
+
+My investigation so far:
+ * benchmarked Cassandra 3.11.10
+ * stack-dumped it under load & identified a pattern of threads waiting in AbstractWriteResponseHandler while nothing else is busy
+ * checked out Cassandra 3.11.10 source, built it, debugged  & stepped through key areas to try and understand behavior.
+ * instrumented key areas with custom tracing code & timestamps to 0.01 millisecond.
+ ** _see patch attached._
+ * benchmarked Cassandra 4 beta 4 & verified delays also present
+ * shown & traced delays with my healthcare scenario benchmark
+ * shown & traced delays with the +Cassandra stress-test+ tool.
+
+The configuration was:
+ * single-node Cassandra running locally, on a recent Dell laptop with NVmE SSD.
+ * for the healthcare scenario:
+ ** Java client app running 1 or 10 threads;
+ ** trialled LOCAL_ONE and ANY consistency levels;
+ ** trialled unbatched, BatchType.UNLOGGED and BatchType.LOGGED.
+ * for 'cassandra-stress':
+ ** cassandra-stress.bat write n=10000 -rate threads=1
+
+Without deeply understanding the code, I have considered a couple of possible areas/ ideas as to improvement. I worked on the 3.11.10 codebase. I'd be interested to understand whether or not these might be sound or not; note that neither achieves as much improvement as might theoretically be hoped for.
+
+My investigations based on the key observation of large delays between StorageProxy.performLocally() being invoked and the LocalMutationRunnable actually executing, for single-threaded workloads.
+
+What I looked at:
+ * Without fully understanding SEPExecutor.takeWorkPermit() – it answers true to execute immediately, false if scheduled – for this workload scheduling seemed slow.
+ ** takeWorkPermit() answers false if no work permits are available.
+ ** I noticed takeWorkPermit() also answers false if no task permits are available, +even if no task permit need be taken.+
+ ** by changing this condition I was able to gain +45% performance.
+ * Without deeply understanding SEP Executor/ Worker or sleep algorithms, I noted that in a single-thread workload SEPWorkers would likely spin & be put to sleep for a period after completing each task.
+ ** I did wonder if the park -times- or parking behavior (empirically observed at 10,000 - 20,000 nanos) could contribute to threads being more aggressively de-scheduled.
+ ** an experiment in keeping 1 SEPWorker awake (not sleeping at all) gained +7.9% performance.
+ ** _Note: initial ticket misread code as requesting 500,000 nanosecond sleeps. This has now been corrected._
+ * Without deeply understanding SEP Executor/ Worker, I feel there may be more questions around how SEP Workers are brought out of SPINNING/ sleep state and whether this logic functions promptly & correctly.
+ ** At a very initial stage of investigation: +SEPWorker.assign() unparks threads when transitioning out of STOPPED state, but code appears potentially not to unpark threads coming out of SPINNING state.+
+ ** _This is a very cursory ""looking at the code"" & initial debugging stage, but I'm not certain it's accurate._ _Attempted experiments to unpark for the SPINNING -> Work transition so far_ _have_ _caused lockups of 100% machine CPU use or dropped messages, rather than helping anything._
+ ** _If & when I can find out more, I'll post it here._
+
+I will post the tracing code & traces I captured, and welcome some feedback and thoughts on these performance questions from the Cassandra dev community. Thanks all!",Performance & Reliability Team,Performance & Reliability Team,Cassandra Database & Storage Team,4.5,2.9,1.6,3,"Performance & Reliability Team: Throughput, CPU, Performance | Cassandra Database & Storage Team: Commit Log, Cassandra | Distributed Systems Team: Consistency, Node | Configuration & Deployment Team: Configuration | Java/JVM Backend Team: Threading, Java",Strong rule signal,False,,,
+13596635,Integrate SAI's index state and query performance metrics w/ nodetool tablestats,"The output structure of {{nodetool tablestats}} might be amenable to adding a number of SAI state/performance metrics, which are predominantly table-scoped. (There are some that are scoped at the column level, of course, but the table-level items could be useful if we don't want to directly call JMX and want a general idea of how we're doing with things like post-filtering read latency.)
+
+The decisions we have to make are along the lines of ""What percentile to use for post-filtering read latency?"", but I imagine we can follow whatever existing pattern exists.",Performance & Reliability Team,Performance & Reliability Team,Java/JVM Backend Team,3.5,2.0,1.5,2,"Performance & Reliability Team: Latency, Performance | Java/JVM Backend Team: JMX",Moderate rule signal,True,,,
+13359660,Upgrade to Jackson Databind 2.9.10.8 or later fix high vulnerabilities,"There are 22 high CVEs
+
+
+CVE ID | Severity | Packages | Source Package | Fixed Package Version
+-- | -- | -- | -- | --
+CVE-2020-24750 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.6
+CVE-2020-24616 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.6
+CVE-2020-14195 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.5
+CVE-2020-14062 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.5
+CVE-2020-14061 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.5
+CVE-2020-14060 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.5
+CVE-2020-35491 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-35490 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-35728 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2021-20190 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.7
+CVE-2020-25649 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.10.5.1, 2.9.10.7, 2.6.7.4
+CVE-2020-36187 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-36188 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-36189 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-36186 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-36185 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-36183 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-36184 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-36182 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-36179 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-36180 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8
+CVE-2020-36181 | high | com.fasterxml.jackson.core_jackson-databind | 2.9.10.4 | fixed in 2.9.10.8",Security Team,Security Team,Configuration & Deployment Team,6.75,0.9,5.85,2,"Security Team: Vulnerability, CVE | Configuration & Deployment Team: Upgrade",Strong rule signal,False,,,
+13517683,netty-all vulnerability: CVE-2022-41915,This is being reported by the OWASP scan.,Security Team,Security Team,Networking & Protocols Team,8.25,3.75,4.5,2,"Security Team: CVE, Vulnerability | Networking & Protocols Team: Netty",Strong rule signal,False,,,
+13560194,Security vulnerabilities in Netty in cassandra netty-all-4.1.58.Final.jar,"CVE - 
+|CVE-2021-21290 (BDSA-2021-0311)|
+|CVE-2021-21295 (BDSA-2021-0589)|
+|CVE-2021-21409 (BDSA-2021-0828)|
+|CVE-2021-37136 (BDSA-2021-2832)|
+|CVE-2021-37137 (BDSA-2021-2831)|
+|CVE-2021-43797 (BDSA-2021-3741)|
+|CVE-2022-24823|
+|CVE-2022-41881 (BDSA-2022-3559)|
+|CVE-2023-34462 (BDSA-2023-1556)|",Security Team,Security Team,Networking & Protocols Team,7.95,3.75,4.2,3,"Security Team: Vulnerability, CVE, Security | Networking & Protocols Team: Netty | Cassandra Database & Storage Team: Cassandra",Strong rule signal,False,,,
+13404332,Allow reverse iteration of resources during permissions checking,"When we perform authz checks for AuthenticatedUser on a given resource, we traverse the resource hierarchy until we either find the required permission or we exhaust the traversal. This goes from most specific resource (i.e. iResource we're interested in) to the broadest (the root for that iResource type).
+
+Since permissions are a whitelist it isn't possible for a permission granted on a more specific resource to be negated or overridden by a grant on a resource lower in the hierarchy towards the root. For example, for DataResource, the hierarchy goes:
+{code:java}
+root -> keyspace -> table{code}
+So for instance if we:
+
+ 
+{code:java}
+GRANT ALL ON KEYSPACE ks TO admin_user; 
+{code}
+ It is impossible to grant admin_user any set of permissions more restrictive than ALL on ks.
+
+When a request comes in for a user with permissions on a ks for example, you can have a path of:
+ # Validate SELECT on t1
+ # Then check for SELECT on ks
+ # Then check for permissions on 'root'
+
+These unnecessary lookups can negate some of the benefits of caching (and pre-warming, which another ticket is in flight for), and lead to issues on bounces with timeouts.
+
+Additionally, the permissions cache ends up storing far more entries than necessary, as a subsequent request for ks.t2 by user_x will go through the same process and create a second cache entry etc.
+
+So all this said - this is something we should allow operators to opt-in to; impact and performance is going to be highly dependent on the pattern of authentication granting and usage on a cluster.",Security Team,Security Team,Cassandra Database & Storage Team,3.5,2.0,1.5,2,"Security Team: Authentication, Permissions | Cassandra Database & Storage Team: Keyspace | Performance & Reliability Team: Performance | Distributed Systems Team: Cluster | Documentation Team: Examples | Java/JVM Backend Team: Java",Moderate rule signal,True,,,
+13402505,Separating CQLSH credentials from the cqlshrc file,"Currently, the CQLSH tool accepts credentials (username & password) from the following 3 places:
+1. the command line parameter ""-p""
+2. the cqlshrc file
+3. prompt the user
+
+This is not ideal.
+Credentials in the command line is a security risk, because it could be see by other users on a shared system.
+The cqlshrc file is better, but still not good enough. Because the cqlshrc file is a config file, it's often acceptable to have it as a world readable file, and share it with other users. It also prevents user from having multiple sets of credentials, either for the same Cassandra cluster or different clusters.
+
+To improve the security of CQLSH and make it secure by design, I propose the following changes:
+ * Warn the user if a password is giving in the command line, and recommend them to use a credential file instead
+ * Warn the user if credentials are present in the cqlshrc file and the cqlshrc file is not secure (e.g.: world readable or owned by a different user)
+ * Deprecate credentials in the cqlshrc, and recommend the user to move them to a separate credential file. The aim is to not break anything at the moment, but eventually stop accepting credentials from the cqlshrc file.
+ * Reject the credentials file if it's not secure, and tell the user how to secure it. Optionally, prompt the user for password if it's an interactive session. (Think how does OpenSSH handle insecure credential files)",Security Team,Security Team,Configuration & Deployment Team,3.05,2.1,0.95,2,"Security Team: Credentials, Security | Configuration & Deployment Team: Command Line, Config | Distributed Systems Team: Cluster | Cassandra Database & Storage Team: Cassandra",Moderate rule signal,True,,,
+13358396,Fix flaky test testMultiExpressionQueriesWhereRowSplitBetweenSSTables - org.apache.cassandra.index.sasi.SASIIndexTest,"https://app.circleci.com/pipelines/github/dcapwell/cassandra/862/workflows/d2b10373-5bd1-4895-a738-1c28587cae62/jobs/5136
+
+{code}
+junit.framework.AssertionFailedError: []
+	at org.apache.cassandra.index.sasi.SASIIndexTest.testMultiExpressionQueriesWhereRowSplitBetweenSSTables(SASIIndexTest.java:589)
+	at org.apache.cassandra.index.sasi.SASIIndexTest.testMultiExpressionQueriesWhereRowSplitBetweenSSTables(SASIIndexTest.java:468)
+{code}",Testing & QA Team,Testing & QA Team,Build & CI/CD Team,5.5,4.3,1.2,2,"Testing & QA Team: Flaky Tests, JUnit | Build & CI/CD Team: CircleCI, Pipeline | Networking & Protocols Team: HTTP | Cassandra Database & Storage Team: Cassandra | Java/JVM Backend Team: Java",Moderate rule signal,True,,,
+13320818,sstableexpiredblockers,During CASSANDRA-15883 / CASSANDRA-15991 it was detected unit test coverage for this tool is minimal. There is a unit test to enhance upon under {{test/unit/org/apache/cassandra/tools}}.,Testing & QA Team,Testing & QA Team,Cassandra Database & Storage Team,4.5,0.4,4.1,2,"Testing & QA Team: Unit Testing, Test Coverage | Cassandra Database & Storage Team: Cassandra",Strong rule signal,False,,,
+13494435,Remove -l / -m / -h designation and have two options: free or paid tier circle config,"Currently the -h designation is wasteful and should not be used, and the -f designation won't actually successfully run to completion.
+
+We should default to a ""free tier"" config (probably print a warning that it's generating config w/subset of full tests that should not be used to validate commits in big warning letters) that runs a subset of the test suites for users working on patches to validate their work (unit test only? unit + in-jvm dtest? TBD), and add a flag to generate a config using larger containers + parallelization for the ""paid"" tier for folks w/paid circleci accounts.,
+
+It looks like -p is available right now fwiw.",Testing & QA Team,Testing & QA Team,Build & CI/CD Team,4.3,2.5,1.8,2,"Testing & QA Team: Unit Testing, Test Suite | Build & CI/CD Team: CircleCI | Java/JVM Backend Team: JVM | Configuration & Deployment Team: Config",Moderate rule signal,True,,,
+13376461,Fix flaky test testHasVersion3Nodes - org.apache.cassandra.gms.GossiperTest,"https://app.circleci.com/pipelines/github/dcapwell/cassandra/893/workflows/3737a7f7-e636-4aac-ac52-a215ec9b008f/jobs/5374
+
+{code}
+junit.framework.AssertionFailedError: expected null, but was:<4.0.0-SNAPSHOT>
+	at org.apache.cassandra.gms.GossiperTest.testHasVersion3Nodes(GossiperTest.java:148)
+{code}",Testing & QA Team,Testing & QA Team,Build & CI/CD Team,5.5,4.3,1.2,2,"Testing & QA Team: Flaky Tests, JUnit | Build & CI/CD Team: CircleCI, Pipeline | Networking & Protocols Team: HTTP | Cassandra Database & Storage Team: Cassandra | Java/JVM Backend Team: Java",Moderate rule signal,True,,,
+13283837,Fix flaky test org.apache.cassandra.cql3.validation.operations.AlterTest testDropListAndAddListWithSameName,"https://app.circleci.com/jobs/github/dcapwell/cassandra/482/tests
+
+{code}
+junit.framework.AssertionFailedError: Invalid value for row 0 column 2 (mycollection of type list<text>), expected <null> but got <[first element]>
+	at org.apache.cassandra.cql3.CQLTester.assertRows(CQLTester.java:1070)
+	at org.apache.cassandra.cql3.validation.operations.AlterTest.testDropListAndAddListWithSameName(AlterTest.java:91)
+{code}",Testing & QA Team,Testing & QA Team,Build & CI/CD Team,5.5,2.5,3.0,2,"Testing & QA Team: Flaky Tests, JUnit | Build & CI/CD Team: CircleCI | Networking & Protocols Team: HTTP | Cassandra Database & Storage Team: Cassandra | Java/JVM Backend Team: Java",Strong rule signal,False,,,
