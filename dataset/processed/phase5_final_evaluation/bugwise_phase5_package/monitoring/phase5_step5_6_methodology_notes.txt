@@ -1,0 +1,78 @@
+BUGWISE - PHASE 5 STEP 5.6
+FEEDBACK COLLECTION AND MODEL DRIFT MONITORING
+
+1. FEEDBACK COLLECTION
+
+A feedback log schema and reusable append_priority_feedback()
+function have been created.
+
+The feedback log supports:
+
+- Original issue ID
+- Predicted priority
+- Prediction confidence
+- Reviewer-corrected priority
+- Reviewer comments
+- Model version
+- UTC timestamps
+- Review status
+
+No real application feedback has been collected yet.
+The feedback logger is prepared for future FastAPI integration.
+
+2. DATA DRIFT MONITORING
+
+The existing training dataset is used as the historical
+reference population.
+
+The existing chronological test dataset is used as a
+newer holdout monitoring sample.
+
+Numeric feature drift is monitored using PSI and the
+two-sample Kolmogorov-Smirnov test.
+
+PSI interpretation uses heuristic thresholds:
+
+- Below 0.10: Low drift
+- 0.10 to below 0.20: Moderate drift
+- 0.20 or higher: High drift
+
+These thresholds are practical monitoring conventions,
+not universal statistical guarantees.
+
+3. LABEL DISTRIBUTION MONITORING
+
+The actual Priority label distribution is compared
+between the training and test datasets.
+
+This is an offline historical comparison, not a
+continuous production monitoring system.
+
+4. TEXT VOCABULARY MONITORING
+
+The saved TF-IDF analyzer and vocabulary are used
+to measure the proportion of analyzer tokens that
+were not present in the original vocabulary.
+
+5. PREDICTION MONITORING
+
+Predicted class distributions and confidence summaries
+are compared between training and holdout datasets.
+
+Training predictions are in-sample and therefore
+must not be interpreted as an unbiased performance estimate.
+
+6. LIMITATIONS
+
+- No live application feedback has been collected.
+- No live production monitoring is active.
+- No model retraining has been performed.
+- The monitoring comparison uses an existing historical split.
+- KS p-values are exploratory and are not adjusted for
+  multiple feature testing.
+- Drift does not automatically imply reduced model accuracy.
+- A separate labeled evaluation set is needed to establish
+  actual performance deterioration.
+
+The FastAPI backend will later connect real application
+feedback and periodic monitoring to these components.

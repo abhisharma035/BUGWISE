@@ -1,0 +1,15 @@
+{
+    "project": "BugWise",
+    "phase": "Phase 5",
+    "step": "Step 5.3",
+    "method": "Word TF-IDF + Character TF-IDF + Cosine Similarity",
+    "total_reports": 4612,
+    "historical_reports": 3684,
+    "query_reports": 928,
+    "candidate_pairs": 4640,
+    "manual_audit_pairs": 100,
+    "historical_cutoff": "2023-12-11 13:57:00+00:00",
+    "maximum_candidates_per_query": 5,
+    "duplicate_ground_truth_available": false,
+    "evaluation_status": "Candidate retrieval implemented; independent duplicate-pair validation pending."
+}

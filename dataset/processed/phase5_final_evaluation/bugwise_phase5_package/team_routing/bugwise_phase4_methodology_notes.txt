@@ -1,0 +1,18 @@
+Project: BugWise - Trust-Aware Intelligent Software Bug Triage Platform
+Dataset: Cassandra bug dataset containing 4,612 reports.
+Routing method: Rule-based technical skill matching across 10 team categories.
+Recommendation type: Team-level suggestions only. No real individual developer assignments are predicted.
+Confidence index: A heuristic evidence index from 0 to 100 using rule score (40%), score margin (35%) and matched signal count (25%). It is not a calibrated probability.
+High confidence: Requires a direct team recommendation, index >= 80, top score >= 4.5, margin >= 1.5 and at least 3 matched signals.
+Moderate confidence: Requires a direct team recommendation, index >= 50, top score >= 3, margin >= 0.75 and at least 2 matched signals.
+Low confidence: All other routing cases, including manual triage and cross-functional review.
+Audit sample: 75 sampled reports: 5 per direct team, 10 cross-functional cases and 15 manual-triage cases.
+Audit assessment: The 75 assessments are AI-assisted preliminary judgments, not independent human verification or ground-truth labels.
+Audit correct: 38
+Audit partially correct: 13
+Audit incorrect: 22
+Audit cannot determine: 2
+Strict AI-review agreement: 52.05% among 73 determinate audit records. This is not independently validated model accuracy.
+Partial-credit index: 60.96%. Correct = 1, partially correct = 0.5, incorrect = 0. This is an exploratory summary only.
+Human approval: All team suggestions require human approval before actual assignment.
+Evaluation limitation: The dataset has no verified historical assignee labels. The sample was stratified by existing routing outcome and is not a representative random sample of all bugs.

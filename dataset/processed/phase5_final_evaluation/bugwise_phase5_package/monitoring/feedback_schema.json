@@ -1,0 +1,13 @@
+{
+    "feedback_id": "Unique UUID for each feedback record",
+    "issue_id": "Original bug report identifier",
+    "prediction_timestamp_utc": "UTC timestamp of prediction",
+    "predicted_priority": "Priority predicted by BugWise",
+    "prediction_confidence": "Model confidence between 0 and 1",
+    "corrected_priority": "Priority confirmed or corrected by reviewer",
+    "feedback_type": "confirmed or corrected",
+    "reviewer_comment": "Optional reviewer explanation",
+    "review_status": "pending_review, approved or rejected",
+    "model_version": "Version identifier of the saved model",
+    "created_at_utc": "UTC timestamp of feedback submission"
+}

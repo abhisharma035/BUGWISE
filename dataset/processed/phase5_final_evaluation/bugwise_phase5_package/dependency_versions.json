@@ -1,0 +1,16 @@
+{
+    "Python": "3.13.9",
+    "Packages": {
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "scikit-learn": "1.9.1",
+        "scipy": "1.18.1",
+        "joblib": "1.6.0",
+        "shap": "0.54.1",
+        "matplotlib": "3.11.2",
+        "sentence-transformers": "6.3.0",
+        "faiss-cpu": "1.16.0",
+        "langchain-core": "1.8.4",
+        "langchain-ollama": "1.2.0"
+    }
+}

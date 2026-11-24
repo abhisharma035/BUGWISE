@@ -1,0 +1,35 @@
+{
+    "project": "BugWise",
+    "phase": "Phase 5",
+    "step": "Step 5.5",
+    "model": "TF-IDF + Logistic Regression",
+    "explainer": "SHAP LinearExplainer",
+    "shap_version": "0.54.1",
+    "training_reports": 3689,
+    "testing_reports": 923,
+    "background_samples": 100,
+    "explained_samples": 55,
+    "feature_count": 20000,
+    "classes": [
+        "High",
+        "Low",
+        "Normal",
+        "Urgent"
+    ],
+    "shap_array_shape": [
+        55,
+        20000,
+        4
+    ],
+    "explanation_output": "Class-specific raw Logistic Regression decision scores",
+    "maximum_additivity_error": 5.10702591327572e-15,
+    "global_feature_method": "Mean absolute SHAP contribution across explained samples and priority classes",
+    "limitations": [
+        "SHAP explains model behavior, not causation.",
+        "The explanation sample is stratified and is not a new model performance evaluation.",
+        "Explanations use the original TF-IDF vocabulary.",
+        "SHAP values represent raw decision scores, not changes in class probabilities.",
+        "The underlying priority classifier has known minority-class prediction limitations."
+    ],
+    "created_at_utc": "2026-11-24T17:31:54.733894+00:00"
+}

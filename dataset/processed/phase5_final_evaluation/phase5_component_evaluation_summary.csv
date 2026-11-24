@@ -1,0 +1,8 @@
+Component,Implementation,Evaluation_Evidence,Implementation_Status,Evaluation_Status
+Priority Classification,TF-IDF + Logistic Regression,Saved classification metrics and report,Completed,Existing test evaluation available; minority-class performance limited
+Resolution-Time Prediction,TF-IDF + Ridge Regression,Chronologically corrected experiment,Initial implementation completed,Weak baseline-level results; not ready for operational decisions
+Duplicate Bug Detection,Word/Character TF-IDF + Cosine Similarity,Candidate retrieval and provisional audit,Completed,Independent duplicate ground truth pending
+RAG Historical Retrieval,Sentence Transformers + FAISS,Five scenario retrieval tests,Completed,Qualitative relevance review and independent retrieval evaluation pending
+RAG Answer Generation,LangChain + Local Ollama,Sample answer and citation membership validation,Initial implementation completed,Deeper answer-grounding evaluation pending
+SHAP Explainability,SHAP LinearExplainer,"Global, class-wise and local explanations",Completed,"Additivity check passed; explanation sample is diagnostic, not model performance evaluation"
+Feedback and Drift,Feedback logger + PSI + KS + OOV monitoring,Offline drift report and temporary logger test,Prototype completed,Live feedback and production monitoring deferred to backend integration

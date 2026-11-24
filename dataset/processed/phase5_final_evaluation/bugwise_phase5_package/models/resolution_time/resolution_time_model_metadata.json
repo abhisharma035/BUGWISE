@@ -1,0 +1,42 @@
+{
+    "project": "BugWise",
+    "phase": "Phase 5",
+    "step": "Step 5.2",
+    "task": "Bug Resolution-Time Prediction",
+    "total_raw_reports": 4612,
+    "eligible_resolved_reports": 3412,
+    "training_records": 2731,
+    "testing_records": 681,
+    "split_date": "2023-11-03 21:01:00+00:00",
+    "selected_model": "TF-IDF + Ridge Regression",
+    "target": "Resolution duration in hours",
+    "target_transform": "log1p",
+    "input_features": [
+        "TF-IDF from Summary and Description",
+        "summary_char_count",
+        "description_char_count",
+        "summary_token_count",
+        "description_token_count",
+        "description_is_missing",
+        "issue_key_count",
+        "version_like_pattern_count",
+        "exception_error_count",
+        "has_stack_trace",
+        "url_count",
+        "created_month",
+        "created_day_of_week",
+        "created_hour",
+        "created_is_weekend"
+    ],
+    "mae_hours": 760.218,
+    "median_absolute_error_hours": 282.523,
+    "rmse_hours": 1500.756,
+    "r2_score": -0.131,
+    "limitations": [
+        "The confidence of predictions is not calibrated.",
+        "Historical final descriptions may contain information that was not available at original report creation.",
+        "The dataset contains only resolved examples for target training.",
+        "Unresolved reports cannot provide completed resolution-time targets.",
+        "The model is an initial research prototype and requires further evaluation."
+    ]
+}

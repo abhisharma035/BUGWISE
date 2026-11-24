@@ -1,0 +1,18 @@
+{
+    "project": "BugWise",
+    "package": "Phase 5 AI/ML Model Package",
+    "phase": 5,
+    "packaged_at_utc": "2026-11-24T17:43:43.330669+00:00",
+    "python_version": "3.13.9",
+    "operating_system": "Windows-11-10.0.26300-SP0",
+    "priority_model": "TF-IDF + Logistic Regression",
+    "resolution_model": "TF-IDF + Ridge Regression; experimental",
+    "duplicate_detection": "Word/Character TF-IDF + Cosine Similarity",
+    "rag_embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "rag_vector_database": "FAISS",
+    "rag_generation_model": "llama3.2:3b",
+    "rag_runtime": "Ollama",
+    "backend_framework": "Python FastAPI - planned Phase 6",
+    "frontend_framework": "React + Tailwind CSS - planned Phase 7",
+    "production_ready": false
+}

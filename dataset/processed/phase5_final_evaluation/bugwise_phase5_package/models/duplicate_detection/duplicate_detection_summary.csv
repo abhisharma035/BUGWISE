@@ -1,0 +1,2 @@
+Total Usable Reports,Historical Reports,Newer Query Reports,Historical Cutoff,Queries With Positive Similarity Candidates,Queries With Top1 Similarity >= 0.30,Queries With Top1 Similarity >= 0.50,Queries With Top1 Similarity >= 0.70,Duplicate-Resolved Query Reports,Duplicate-Resolved Queries With Top1 >= 0.50,Total Candidate Pairs,Maximum Candidates Per Query,Similarity Method,Duplicate Ground Truth Available
+4612,3684,928,2023-12-11 13:57:00+00:00,928,426,114,30,17,4,4640,5,Word TF-IDF + Character TF-IDF + Cosine Similarity,False

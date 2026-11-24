@@ -1,0 +1,29 @@
+{
+    "project": "BugWise",
+    "phase": "Phase 5",
+    "step": "Step 5.4.1",
+    "component": "Historical Bug Retrieval",
+    "dataset": "GitBugs Cassandra",
+    "original_reports": 4612,
+    "indexed_chunks": 10389,
+    "truncated_descriptions": 27,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_dimension": 384,
+    "model_max_sequence_length": 256,
+    "chunk_size_characters": 750,
+    "chunk_overlap_characters": 100,
+    "maximum_description_characters": 12000,
+    "vector_index": "FAISS IndexFlatIP",
+    "similarity_method": "Cosine Similarity",
+    "normalized_embeddings": true,
+    "top_k": 5,
+    "llm_generation_integrated": false,
+    "limitations": [
+        "Similarity is not proof that two bug reports are duplicates.",
+        "Very long descriptions are limited to the configured character cap.",
+        "The embedding model may truncate inputs beyond its maximum sequence length.",
+        "Retrieved resolutions are historical records, not guaranteed fixes.",
+        "Independent retrieval evaluation is still pending."
+    ],
+    "created_at_utc": "2026-11-24T16:37:07.599007+00:00"
+}

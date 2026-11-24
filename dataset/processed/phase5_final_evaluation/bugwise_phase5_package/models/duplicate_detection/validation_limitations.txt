@@ -1,0 +1,13 @@
+DUPLICATE DETECTION VALIDATION STATUS
+
+The system retrieves candidate duplicates using
+word and character TF-IDF with cosine similarity.
+
+The supplied manual audit suggestions are provisional
+and must not be represented as independently verified
+human ground truth.
+
+The Cassandra dataset does not supply complete verified
+Duplicate Of issue relationships.
+
+Independent duplicate validation remains pending.

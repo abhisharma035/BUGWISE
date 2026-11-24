@@ -1,0 +1,22 @@
+Feature,TFIDF Value,SHAP Contribution,Impact
+https,0.07291695352397985,0.014575297300375182,Pushes toward predicted class
+summit,0.43564693745054434,0.012257947570137664,Pushes toward predicted class
+open,0.30685952341268447,0.010732934477309984,Pushes toward predicted class
+draft,0.24467225502846798,0.006508230974394112,Pushes toward predicted class
+apache cassandra,0.11310940726675776,0.0056845885016729904,Pushes toward predicted class
+cassandra summit,0.2627577035998607,0.005402935978991686,Pushes toward predicted class
+2023,0.3727155880989825,0.0032505102990446036,Pushes toward predicted class
+apache,0.10595783658944455,0.00039690996723394797,Pushes toward predicted class
+the,0.044301972505755016,-0.0004047860647742601,Pushes away from predicted class
+edit,0.18496639822200386,-0.0004476214561642363,Pushes away from predicted class
+docs.google.com,0.2057766023395395,-0.003578231319982298,Pushes away from predicted class
+https docs.google.com,0.2057766023395395,-0.003578231319982298,Pushes away from predicted class
+d,0.15611054403540964,-0.004431977291482995,Pushes away from predicted class
+docs.google.com document,0.20950682278803048,-0.004693267702545638,Pushes away from predicted class
+document d,0.20950682278803048,-0.004693267702545638,Pushes away from predicted class
+cassandra,0.06830373130459182,-0.006748617737906929,Pushes away from predicted class
+announcing,0.24129786017631985,-0.007128141955258486,Pushes away from predicted class
+for,0.0576598290738861,-0.00924743347369236,Pushes away from predicted class
+blog,0.27388712039275054,-0.014860880318100792,Pushes away from predicted class
+document,0.17950879378214077,-0.01548967856418291,Pushes away from predicted class
+for the,0.11142717403648139,-0.01924917545720921,Pushes away from predicted class

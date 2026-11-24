@@ -1,0 +1,22 @@
+{
+    "model_name": "Logistic Regression",
+    "best_cv_macro_f1": 0.3431,
+    "best_parameters": {
+        "classifier__C": 0.1,
+        "classifier__class_weight": "balanced"
+    },
+    "test_metrics": {
+        "Accuracy": 0.7681,
+        "Balanced Accuracy": 0.41,
+        "Macro Precision": 0.3479,
+        "Macro Recall": 0.41,
+        "Macro F1": 0.3583,
+        "Weighted F1": 0.82
+    },
+    "priority_labels": [
+        "High",
+        "Low",
+        "Normal",
+        "Urgent"
+    ]
+}

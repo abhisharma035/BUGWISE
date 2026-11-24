@@ -1,0 +1,22 @@
+{
+    "Project": "BugWise",
+    "Phase": "Phase 5",
+    "Step": "Step 5.6",
+    "Reference_Dataset_Reports": 3689,
+    "Monitoring_Dataset_Reports": 923,
+    "Numeric_Features_Monitored": 16,
+    "Numeric_Features_High_Drift": 0,
+    "Numeric_Features_Moderate_Drift": 0,
+    "Numeric_Features_Low_Drift": 16,
+    "Priority_Distribution_PSI": 7.997355103846665e-05,
+    "Priority_Distribution_Drift_Level": "Low",
+    "Training_Mean_OOV_Rate": 0.33777372247448245,
+    "Testing_Mean_OOV_Rate": 0.36795138185019804,
+    "OOV_KS_P_Value": 5.732433003763303e-17,
+    "Feedback_Records_Collected": 0,
+    "Feedback_Status": "Schema and logger created; no actual application feedback collected yet.",
+    "Monitoring_Type": "Offline chronological train-versus-holdout comparison",
+    "Live_Monitoring_Active": false,
+    "Model_Retraining_Performed": false,
+    "Created_At_UTC": "2026-11-24T17:37:28.672509+00:00"
+}

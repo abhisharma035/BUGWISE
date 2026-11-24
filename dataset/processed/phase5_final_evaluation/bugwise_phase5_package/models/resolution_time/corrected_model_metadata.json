@@ -1,0 +1,23 @@
+{
+    "project": "BugWise",
+    "phase": "Phase 5",
+    "step": "Step 5.2",
+    "experiment": "Temporally corrected resolution-time model",
+    "eligible_resolved_reports": 3412,
+    "original_training_records": 2731,
+    "corrected_training_records": 2586,
+    "excluded_future_label_records": 145,
+    "testing_records": 681,
+    "split_date": "2023-11-03 21:01:00+00:00",
+    "selected_model": "Corrected Median Baseline",
+    "mae_hours": 758.346,
+    "median_absolute_error_hours": 277.314,
+    "rmse_hours": 1508.528,
+    "r2_score": -0.142,
+    "method": "Chronological split with training targets restricted to outcomes resolved before cutoff.",
+    "caveats": [
+        "Heuristic initial research model.",
+        "Potential post-creation description edits cannot be verified without issue-history snapshots.",
+        "The evaluation represents eventually resolved test reports."
+    ]
+}
