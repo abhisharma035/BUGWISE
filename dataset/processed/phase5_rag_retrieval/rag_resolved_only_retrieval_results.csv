@@ -1,0 +1,47 @@
+Rank,Issue id,Similarity Score,Summary,Status,Priority,Resolution,Created,Resolved,Matched Chunk,Retrieved Evidence
+1,13311232,0.7770373821258545,Bootstrap completes Successfully without streaming all the data,Resolved,Normal,Duplicate,13/Jun/20 03:50,13/Jun/20 14:35,3,"Bug Summary: Bootstrap completes Successfully without streaming all the data
+Bug Description: 92 StorageService.java:1505 - Bootstrap completed! for the tokens
+{code}
+Cassandra Version: 3.11.3
+
+I am not able to reproduce this issue all the time, but it happened couple of times. Is there any  race condition/corner case, which could cause this issue?"
+2,13511953,0.7464351654052734,Streaming progress virtual table lock contention can trigger TCP_USER_TIMEOUT and fail streaming,Resolved,Normal,Fixed,11/Dec/22 00:34,12/Jan/23 17:49,1,"Bug Summary: Streaming progress virtual table lock contention can trigger TCP_USER_TIMEOUT and fail streaming
+Bug Description: Running four concurrent host replacements on a 4.1.0 development cluster has repeatably failed to complete bootstrap with all four hosts failing bootsrrap and staying in JOINING, logging the message.
+{code:java}
+ERROR 2022-12-07T21:15:48,860 [main] org.apache.cassandra.service.StorageService:2019 - Error while waiting on bootstrap to complete. Bootstrap will have to be restarted.
+{code}
+Bootstrap fails as the the FileStreamTasks on the streaming followers encounter an EOF while transmitting the files.
+{code:java}
+ERROR 2022-12-07T15:49:39,164 [NettyStreaming-Outbound-/1.2.3.4.7000:2] org.apache.cassandra.streaming.StreamSession:718 - [Stream #8d313690-7674-11ed-813f-95c261b64a82] Streaming error occurred on session with peer 1.2.3.4:7000 th"
+3,13409763,0.7367516756057739,When streaming sees a ClosedChannelException this triggers the disk failure policy,Resolved,Normal,Fixed,02/Nov/21 23:38,04/Feb/22 19:53,4,"Bug Summary: When streaming sees a ClosedChannelException this triggers the disk failure policy
+Bug Description: 136)
+ at org.apache.cassandra.net.AsyncStreamingInputPlus.consume(AsyncStreamingInputPlus.java:155)
+ at org.apache.cassandra.io.sstable.format.big.BigTableZeroCopyWriter.write(BigTableZeroCopyWriter.java:217)
+ ... 9 common frames omitted
+{code}
+
+When bootstrap fails and streaming is closed, this triggers the disk failure policy which causes the JVM to halt by default (if this happens outside of bootstrap, then we stop transports and keep the JVM up).
+
+org.apache.cassandra.streaming.StreamDeserializingTask attempts to handle this by ignoring this exception, but the call to org.apache.cassandra.streaming.messages.IncomingStreamMessage$1.deserialize
+ Does try/catch and inspects exception; triggering this condition."
+4,13362678,0.7225456833839417,nodetool bootstrap resume returns success even if there is an error during bootstrap,Resolved,Normal,Fixed,05/Mar/21 18:50,28/Oct/22 22:45,1,"Bug Summary: nodetool bootstrap resume returns success even if there is an error during bootstrap
+Bug Description: ""nodetool bootstrap resume” prints a relevant error message if the operation fails, but it then proceeds to return a normal error code. It ignores the ProgressEventType.ERROR message that arrives before COMPLETE. This also happens when we handle failed connections. BootstrapMonitor should at least track whether or not it has seen an error, which would allow us to throw when one occurs after signaling, and therefore to inform callers.
+
+Trunk PR: [https://github.com/apache/cassandra/pull/1949]"
+5,13288962,0.7121135592460632,Flakey test - TestBootstrap.test_resumable_bootstrap,Resolved,Normal,Fixed,02/Mar/20 17:56,10/Mar/20 23:52,17,"Bug Summary: Flakey test - TestBootstrap.test_resumable_bootstrap
+Bug Description: 'ccmlib.node.TimeoutError'>
+
+02 Mar 2020 17:16:34 [node3] Missing: ['Some data streaming failed']:
+
+INFO  [main] 2020-03-02 12:06:34,963 YamlConfigura.....
+
+See system.log for remainder
+
+[<TracebackEntry /Users/ekaterina.dimitri/IdeaProjects/cassandra-dtest-d/bootstrap_test.py:365>, <TracebackEntry /Users/ekaterina.dimitri/dtest-new2/src/ccm/ccmlib/node.py:536>]
+
+ 
+
+===End Flaky Test Report===
+
+*======================================================================================================== 1 failed in 1258.32 seconds =========================================================================================================*
+{noformat}"

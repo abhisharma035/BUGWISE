@@ -1,0 +1,226 @@
+Rank,Issue id,Similarity Score,Summary,Status,Priority,Resolution,Created,Resolved,Matched Chunk,Retrieved Evidence,Query ID,Scenario,Query Text
+1,13408974,0.7637929916381836,Fix test: bootstrap_test.py::TestBootstrap::test_bootstrap_with_reset_bootstrap_state,Resolved,Normal,Duplicate,28/Oct/21 19:11,02/Nov/21 18:17,2,"Bug Summary: Fix test: bootstrap_test.py::TestBootstrap::test_bootstrap_with_reset_bootstrap_state
+Bug Description: cassandra-dtest/bootstrap_test.py:483>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:895>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:664>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:588>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:56>]
+test_bootstrap_with_reset_bootstrap_state failed; it passed 0 out of the required 1 times.
+ <class 'ccmlib.node.TimeoutError'>
+ 28 Oct 2021 19:08:23 [node3] after 120.41/120 seconds Missing: ['127.0.0.1:7000.* is now UP'] not found in system.log:
+ Head: 
+ Tail: ...
+ [<TracebackEntry /Users/jmckenzie/src/cassandra-dtest/bootstrap_test.py:483>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:895>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:664>",RAG_TEST_01,Bootstrap Failure,A Cassandra node fails to complete bootstrap after restart and cannot rejoin the cluster.
+2,13362678,0.7569562792778015,nodetool bootstrap resume returns success even if there is an error during bootstrap,Resolved,Normal,Fixed,05/Mar/21 18:50,28/Oct/22 22:45,1,"Bug Summary: nodetool bootstrap resume returns success even if there is an error during bootstrap
+Bug Description: ""nodetool bootstrap resume” prints a relevant error message if the operation fails, but it then proceeds to return a normal error code. It ignores the ProgressEventType.ERROR message that arrives before COMPLETE. This also happens when we handle failed connections. BootstrapMonitor should at least track whether or not it has seen an error, which would allow us to throw when one occurs after signaling, and therefore to inform callers.
+
+Trunk PR: [https://github.com/apache/cassandra/pull/1949]",RAG_TEST_01,Bootstrap Failure,A Cassandra node fails to complete bootstrap after restart and cannot rejoin the cluster.
+3,13575015,0.7336690425872803,Test Failure: test_bootstrap_with_reset_bootstrap_state,Open,Normal,,08/Apr/24 16:37,,2,"Bug Summary: Test Failure: test_bootstrap_with_reset_bootstrap_state
+Bug Description: = self.cluster
+ cluster.set_environment_variable('CASSANDRA_TOKEN_PREGENERATION_DISABLED', 'True')
+ cluster.set_configuration_options(values={'stream_throughput_outbound_megabits_per_sec': 1})
+ cluster.populate(2).start()
+ 
+ node1 = cluster.nodes['node1']
+ node1.stress(['write', 'n=100K', '-schema', 'replication(factor=2)'])
+ node1.flush()
+ 
+ # kill node1 in the middle of streaming to let it fail
+ t = InterruptBootstrap(node1)
+ t.start()
+ 
+ # start bootstrapping node3 and wait for streaming
+ node3 = new_node(cluster)
+ try:
+ node3.start()
+ except NodeError:
+ pass # node doesn't start as expected
+ t.join()
+ node1.start()
+ 
+ # restart node3 bootstrap with resetting bootstrap progress
+ node3.stop(signal_event=signal.SIGKILL)",RAG_TEST_01,Bootstrap Failure,A Cassandra node fails to complete bootstrap after restart and cannot rejoin the cluster.
+4,13311232,0.7209978699684143,Bootstrap completes Successfully without streaming all the data,Resolved,Normal,Duplicate,13/Jun/20 03:50,13/Jun/20 14:35,3,"Bug Summary: Bootstrap completes Successfully without streaming all the data
+Bug Description: 92 StorageService.java:1505 - Bootstrap completed! for the tokens
+{code}
+Cassandra Version: 3.11.3
+
+I am not able to reproduce this issue all the time, but it happened couple of times. Is there any  race condition/corner case, which could cause this issue?",RAG_TEST_01,Bootstrap Failure,A Cassandra node fails to complete bootstrap after restart and cannot rejoin the cluster.
+5,13333757,0.7175626754760742,"A replacement node, although completed bootstrap and joined ring according to itself, stuck in Joining state as per the peers",Triage Needed,Normal,,05/Oct/20 16:16,,1,"Bug Summary: A replacement node, although completed bootstrap and joined ring according to itself, stuck in Joining state as per the peers
+Bug Description: This issue occurred in a production 3.0.21 cluster.
+
+Here is what happened
+# We had, say, a three node Cassandra cluster with nodes A, B and C
+# C got ""terminated by cloud provider"" due to health check failure and a replacement node C' got launched.
+# C' started bootstrapping data from its neighbors
+# Network flaw: Nodes A,B were still able to communicate with terminated node C and consequently still have C as alive.
+# The replacement node C' learnt about C through gossip but was unable to communicate with C and marked C as DOWN.
+# C' completed bootstrapping successfully and itself and its peers logged this statement ""Node C' will complete replacement of C for tokens [-7686143363672898397]""",RAG_TEST_01,Bootstrap Failure,A Cassandra node fails to complete bootstrap after restart and cannot rejoin the cluster.
+1,13492093,0.7552556991577148,Authentication timed out,Resolved,Normal,Invalid,26/Oct/22 17:41,26/Oct/22 17:44,3,"Bug Summary: Authentication timed out
+Bug Description: | Cassandra 4.0.0 | CQL spec 3.4.5 | Native protocol v5]
+Use HELP for help.
+cassandra@cqlsh>{code}
+Here is the logs from node 0
+
+ 
+{code:java}
+INFO  [ScheduledTasks:1] 2022-10-26 17:39:00,090 MessagingMetrics.java:206 - HINT_RSP messages were dropped in last 5000 ms: 0 internal and 4 cross node. Mean internal dropped latency: 0 ms and Mean cross-node dropped latency: 8582 ms
+INFO  [ScheduledTasks:1] 2022-10-26 17:39:00,090 MessagingMetrics.java:206 - HINT_REQ messages were dropped in last 5000 ms: 0 internal and 2 cross node. Mean internal dropped latency: 0 ms and Mean cross-node dropped latency: 8582 ms",RAG_TEST_02,Internode Communication,Cassandra nodes experience internode communication failures and intermittent connection timeouts.
+2,13284015,0.7254321575164795,Cassandra nodes did not respond,Resolved,Normal,Not A Bug,07/Feb/20 21:18,07/Feb/20 21:25,2,"Bug Summary: Cassandra nodes did not respond
+Bug Description: h root cause""
+com.datastax.driver.core.exceptions.OperationTimedOutException: [/10.0.88.138:9042] 
+
+2020-02-06 19:35:35:907 thread=https-jsse-nio-8443-exec-97, level=ERROR, logger=o.a.c.core.ContainerBase.[Tomcat].[localhost].[/].[dispatcherServlet], , message=""Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is com.datastax.driver.core.exceptions.ReadTimeoutException: Cassandra timeout during read query at consistency LOCAL_ONE (1 responses were required but only 0 replica responded)] with root cause""
+
+nodetool status on 10.0.88.138 node gave pretty inconsistent distribution in us-east-1:-
+Datacenter: us-east
+===================
+Status=Up/Down",RAG_TEST_02,Internode Communication,Cassandra nodes experience internode communication failures and intermittent connection timeouts.
+3,13366723,0.7220692038536072,cqlsh can stuck randomly during a connect-timeout period in Kubernetes,Open,Normal,,22/Mar/21 12:44,,11,"Bug Summary: cqlsh can stuck randomly during a connect-timeout period in Kubernetes
+Bug Description: meout)
+OperationTimedOut: errors=Timed out creating connection (600 seconds), last_host=None
+{code}
+After it - it realises that the connection is closed due to shutdown and the re-connect task is finally completed:
+{code:java}
+2021-03-18 21:47:14,147 | DEBUG | Thread-2 | cluster:cassandra.cluster | 2814 | [control connection] error reconnecting
+Traceback (most recent call last):
+ File ""/usr/share/cassandra/lib/cassandra-driver-internal-only-3.11.0-bb96859b.zip/cassandra-driver-3.11.0-bb96859b/cassandra/cluster.py"", line 2794, in _reconnect
+ self._set_new_connection(self._reconnect_internal())",RAG_TEST_02,Internode Communication,Cassandra nodes experience internode communication failures and intermittent connection timeouts.
+4,13547622,0.72037672996521,Cassandra 4.0.5 nodes fails to start when replacing dead node,Triage Needed,Urgent,,16/Aug/23 19:11,,2,"Bug Summary: Cassandra 4.0.5 nodes fails to start when replacing dead node
+Bug Description: to connect
+
+io.netty.channel.ConnectTimeoutException: connection timed out: /xxx.xxx.xxx.xxx:7000
+
+    at io.netty.channel.epoll.AbstractEpollChannel$AbstractEpollUnsafe$2.run(AbstractEpollChannel.java:576)
+
+    at io.netty.util.concurrent.PromiseTask.runTask(PromiseTask.java:98)
+
+    at io.netty.util.concurrent.ScheduledFutureTask.run(ScheduledFutureTask.java:170)
+
+    at io.netty.util.concurrent.AbstractEventExecutor.safeExecute(AbstractEventExecutor.java:164)
+
+    at io.netty.util.concurrent.SingleThreadEventExecutor.runAllTasks(SingleThreadEventExecutor.java:472)
+
+    at io.netty.channel.epoll.EpollEventLoop.run(EpollEventLoop.java:384)",RAG_TEST_02,Internode Communication,Cassandra nodes experience internode communication failures and intermittent connection timeouts.
+5,13299697,0.7044089436531067,Cassandra-Stress : Performance degraded with Cassandra on Single node cluster,Resolved,Normal,Invalid,20/Apr/20 13:41,20/Apr/20 16:22,3,"Bug Summary: Cassandra-Stress : Performance degraded with Cassandra on Single node cluster
+Bug Description: alse
+  Slice: false
+  Size Distribution: Fixed:  key=34
+  Count Distribution: Fixed:  key=5
+Errors:
+  Ignore: false
+  Tries: 10
+Log:
+  No Summary: false
+  No Settings: false
+  File: null
+  Interval Millis: 1000
+  Level: NORMAL
+Mode:
+  API: JAVA_DRIVER_NATIVE
+  Connection Style: CQL_PREPARED
+  CQL Version: CQL3
+  Protocol Version: V4
+  Username: null
+  Password: null
+  Auth Provide Class: null
+  Max Pending Per Connection: 128
+  Connections Per Host: 8
+  Compression: NONE
+Node:
+  Nodes: [localhost]
+  Is White List: false
+  Datacenter: null
+Schema:
+  Keyspace: keyspace1
+  Replication Strategy: org.apache.cassandra.locator.SimpleStrategy
+  Replication Strategy Pptions: {replication_factor=1}
+  Table Compression: null",RAG_TEST_02,Internode Communication,Cassandra nodes experience internode communication failures and intermittent connection timeouts.
+1,13473827,0.6935546398162842,Secondary index building should not block compaction progress,Resolved,Normal,Fixed,27/Jul/22 16:55,03/Aug/22 18:54,2,"Bug Summary: Secondary index building should not block compaction progress
+Bug Description: acklog of compactions from that time may result in too many uncompacted sstables left to catch up.
+
+A fairly simple fix is to break 2i building out to its own threadpool w/a hot proppable param you can use to change the # of threads for that build in the extreme cases where the default of 2 is indufficient.",RAG_TEST_03,Secondary Index,Queries using a secondary index return incorrect results after SSTable compaction.
+2,13321955,0.6370335817337036,"Query SSTable Indexes lazily in token sorted runs for LCS, TWCS or RangeAwaredCompaction",Open,Normal,,11/Aug/20 07:49,,1,"Bug Summary: Query SSTable Indexes lazily in token sorted runs for LCS, TWCS or RangeAwaredCompaction
+Bug Description: Currently SASI searches all SSTable indexes that may include the query partition key and indexed term, but this will cause large IO overhead with range index query (ie. age > 18) when sstable count is huge.
+
+Proposed improvement: query sstable indexes in token-sorted-runs lazily. When the data in the first few token ranges is sufficient for limit, SASI can reduce the overhead of searching sstable indexes for the remaining ranges.",RAG_TEST_03,Secondary Index,Queries using a secondary index return incorrect results after SSTable compaction.
+3,13301339,0.6168556213378906,Make SASI query safe for concurrent compaction,Open,Normal,,27/Apr/20 16:34,,2,"Bug Summary: Make SASI query safe for concurrent compaction
+Bug Description: posed fix: Read Request should make sure all {{SSTableIndexes}} from the {{View}} can be referenced; if not, it should retry with latest {{View}}.",RAG_TEST_03,Secondary Index,Queries using a secondary index return incorrect results after SSTable compaction.
+4,13543812,0.6066912412643433,Reduce size of per-SSTable index components,Resolved,Urgent,Fixed,17/Jul/23 15:29,18/Aug/23 20:02,1,"Bug Summary: Reduce size of per-SSTable index components
+Bug Description: The current per-SSTable index components are large because the primary keys that are stored in them include the token as part of the byte comparable. The byte comparable puts the token first meaning that we get very little prefix compression from either the trie or the sorted terms store. 
+
+We can fix this by removing the token from the primary key serialization. This would allow us to get the prefix compression from the trie and the sorted terms store.",RAG_TEST_03,Secondary Index,Queries using a secondary index return incorrect results after SSTable compaction.
+5,13326261,0.6053065657615662,"Avoid ""involved in several compactions"" exception",Resolved,Normal,Duplicate,07/Sep/20 08:06,07/Sep/20 09:23,1,"Bug Summary: Avoid ""involved in several compactions"" exception
+Bug Description: When aborting compactions we check if the sstable is involved in other anticompactions by grabbing all compactions for a given sstable from ActiveCompactions, it asserts that an sstable is only involved in a single ""compaction"" here, which is wrong - it can be in several, for example a validation + a regular compaction.",RAG_TEST_03,Secondary Index,Queries using a secondary index return incorrect results after SSTable compaction.
+1,13277853,0.7718154191970825,Added Full Repair Example,Resolved,Normal,Fixed,07/Jan/20 04:02,14/Feb/20 19:24,1,"Bug Summary: Added Full Repair Example
+Bug Description: Added full repair example.
+https://github.com/apache/cassandra/pull/414",RAG_TEST_04,Repair Failure,Cassandra repair fails with tombstone-related errors and inconsistent replica data.
+2,13547055,0.7392170429229736,Transient disk failure could incur snapshot repair block forever,Open,Normal,,12/Aug/23 20:52,,12,"Bug Summary: Transient disk failure could incur snapshot repair block forever
+Bug Description: considered as a valid companion even the table, keyspace, and columnfamily does not exist on node2. This leads to a persistent inconsistency. 
+
+As to the root cause, one potential fix is to recovery from this by considering recreating the columnfamily after the failure. Or maybe other nodes would not consider the failed node as a valid companion for this columnfamily and do not consider it in afterwards activity.
+
+We propose a valid way to reproduce it in this repo: https://github.com/tonyPan123/cassandra-18748
+
+Any comments and suggestions would be appreciated.",RAG_TEST_04,Repair Failure,Cassandra repair fails with tombstone-related errors and inconsistent replica data.
+3,13357782,0.731704592704773,Data mismatch across the nodes in the cluster,Resolved,Normal,Invalid,09/Feb/21 15:23,09/Feb/21 15:30,1,"Bug Summary: Data mismatch across the nodes in the cluster
+Bug Description: Hi,
+
+ 
+
+Recently I have came across one strange issue. On an existing cluster with 12 nodes, there were new nodes launched replacing the older ones. It was ensured that only one node was being added or removed at a time until it comes to healthy state. Once the process was completed, we found some data consistency issues in the cluster. Querying a table from some nodes gave back null results which wasn't expected. Is this expected behaviour? We are running Cassandra *3.11.3* version.
+
+Though this problem was solved by running repairs, but it doesn't sound right. There wasn't any strange thing observed from the Cassandra logs (just a few timeouts spread over time which is quite normal when a cluster is running).",RAG_TEST_04,Repair Failure,Cassandra repair fails with tombstone-related errors and inconsistent replica data.
+4,13582888,0.7266408801078796,Fix gossip status after replacement,Resolved,Normal,Fixed,17/Jun/24 13:00,10/Jul/24 15:08,1,"Bug Summary: Fix gossip status after replacement
+Bug Description: Make sure gossip status is correct for replacement node.
+
+https://github.com/krummas/cassandra/commit/2ed38a6273def17e6decbb8e74826b1995800d59",RAG_TEST_04,Repair Failure,Cassandra repair fails with tombstone-related errors and inconsistent replica data.
+5,13286060,0.7257710695266724,4.0 quality testing: Repair,In Progress,Normal,,18/Feb/20 18:26,,1,"Bug Summary: 4.0 quality testing: Repair
+Bug Description: Reference [doc from NGCC|https://docs.google.com/document/d/1uhUOp7wpE9ZXNDgxoCZHejHt5SO4Qw1dArZqqsJccyQ/edit#] for context.
+
+*Shepherd: Alexander Dejanovski*
+
+We aim for 4.0 to have the first fully functioning incremental repair solution (CASSANDRA-9143)! Furthermore we aim to verify that all types of repair: (full range, sub range, incremental) function as expected as well as ensuring community tools such as Reaper work. CASSANDRA-3200 adds an experimental option to reduce the amount of data streamed during repair, we should write more tests and see how it works with big nodes.",RAG_TEST_04,Repair Failure,Cassandra repair fails with tombstone-related errors and inconsistent replica data.
+1,13556080,0.7721158266067505,Failed test: BatchTest,Triage Needed,Normal,,30/Oct/23 12:43,,1,"Bug Summary: Failed test: BatchTest
+Bug Description: [https://app.circleci.com/pipelines/github/jacek-lewandowski/cassandra/1042/workflows/5e568327-53a6-4214-aba8-23dc6ac717a2/jobs/42694/tests]
+[https://app.circleci.com/pipelines/github/jacek-lewandowski/cassandra/1324/workflows/4ab8e461-b506-4868-aeb4-fcb4ebee89e4/jobs/70028/tests]
+{{testTableWithClusteringInLoggedBatch}}
+{noformat}
+com.datastax.driver.core.exceptions.WriteTimeoutException: Cassandra timeout during BATCH write query at consistency LOCAL_ONE (1 replica were required but only 0 acknowledged the write)
+ at com.datastax.driver.core.exceptions.WriteTimeoutException.copy(WriteTimeoutException.java:85)
+ at com.datastax.driver.core.exceptions.WriteTimeoutException.copy(WriteTimeoutException.java:23)",RAG_TEST_05,Write Timeout,Write operations fail with timeout exceptions during high load on the Cassandra cluster.
+2,13440556,0.7559502124786377,Add synchronization to wait for outstanding tasks in the compaction executor and nonPeriodicTasks during CassandraDaemon setup,Open,Normal,,20/Apr/22 01:36,,8,"Bug Summary: Add synchronization to wait for outstanding tasks in the compaction executor and nonPeriodicTasks during CassandraDaemon setup
+Bug Description: lag is set, the server will suffer from some internal issues, e.g., fail to handle table read/write. Therefore, we suspect there could be some concurrency issues — some tidier tasks are not waited.
+
+To figure out the root cause of this concurrency issue, we re-examine line 564~570 within `public void invalidate(boolean expectMBean)` in the CassandraDaemon main thread:
+{code:java}
+        latencyCalculator.cancel(false);
+        compactionStrategyManager.shutdown();
+        SystemKeyspace.removeTruncationRecord(metadata.cfId);  // line 566
+
+       data.dropSSTables();                                   // line 568
+        LifecycleTransaction.waitForDeletions();               // line 569",RAG_TEST_05,Write Timeout,Write operations fail with timeout exceptions during high load on the Cassandra cluster.
+3,13345504,0.7525607347488403,Replica failure causes timeout on multi-DC write,Resolved,Normal,Fixed,11/Dec/20 11:49,26/Oct/21 17:33,1,"Bug Summary: Replica failure causes timeout on multi-DC write
+Bug Description: Inserting a mutation larger than {{max_mutation_size_in_kb}} correctly throws a write error on a single DC keyspace with RF=3:
+{noformat}
+cassandra.WriteFailure: Error from server: code=1500 [Replica(s) failed to execute write] message=""Operation failed - received 0 responses and 3 failures: UNKNOWN from /127.0.0.3:7000, UNKNOWN from /127.0.0.2:7000, UNKNOWN from /127.0.0.1:7000"" info={'consistency': 'LOCAL_ONE', 'required_responses': 1, 'received_responses': 0, 'failures': 3}
+{noformat}
+The same insert wrongly causes a timeout on a keyspace with 2 dcs (RF=3 each):
+{noformat}",RAG_TEST_05,Write Timeout,Write operations fail with timeout exceptions during high load on the Cassandra cluster.
+4,13362911,0.7479325532913208,single-threaded write workloads can spend ~70% time waiting on SEPExecutor,Open,Low,,08/Mar/21 04:48,,9,"Bug Summary: single-threaded write workloads can spend ~70% time waiting on SEPExecutor
+Bug Description: d messages, rather than helping anything._
+ ** _If & when I can find out more, I'll post it here._
+
+I will post the tracing code & traces I captured, and welcome some feedback and thoughts on these performance questions from the Cassandra dev community. Thanks all!",RAG_TEST_05,Write Timeout,Write operations fail with timeout exceptions during high load on the Cassandra cluster.
+5,13344927,0.7467881441116333,Fix flaky test incompleteCommit - org.apache.cassandra.distributed.test.CASTest,Resolved,Normal,Duplicate,08/Dec/20 21:14,19/Jan/21 08:30,1,"Bug Summary: Fix flaky test incompleteCommit - org.apache.cassandra.distributed.test.CASTest
+Bug Description: https://app.circleci.com/pipelines/github/dcapwell/cassandra/839/workflows/bac611d1-ec5a-445c-95f4-aa3a4410a0dc/jobs/4926
+
+{code}
+org.apache.cassandra.exceptions.CasWriteTimeoutException: CAS operation timed out - encountered contentions: 0
+ at org.apache.cassandra.service.StorageProxy.cas(StorageProxy.java:380)
+ at org.apache.cassandra.cql3.statements.ModificationStatement.executeWithCondition(ModificationStatement.java:486)
+ at org.apache.cassandra.cql3.statements.ModificationStatement.execute(ModificationStatement.java:454)
+ at org.apache.cassandra.distributed.impl.Coordinator.executeInternal(Coordinator.java:100)
+ at org.apache.cassandra.distributed.impl.Coordinator.lambda$executeWithResult$0(Coordinator.java:62)",RAG_TEST_05,Write Timeout,Write operations fail with timeout exceptions during high load on the Cassandra cluster.

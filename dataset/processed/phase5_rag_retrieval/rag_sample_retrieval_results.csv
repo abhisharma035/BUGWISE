@@ -1,0 +1,72 @@
+Rank,Issue id,Similarity Score,Summary,Status,Priority,Resolution,Created,Resolved,Matched Chunk Number,Retrieved Evidence
+1,13575015,0.740389347076416,Test Failure: test_bootstrap_with_reset_bootstrap_state,Open,Normal,,08/Apr/24 16:37,,2,"Bug Summary: Test Failure: test_bootstrap_with_reset_bootstrap_state
+Bug Description: = self.cluster
+ cluster.set_environment_variable('CASSANDRA_TOKEN_PREGENERATION_DISABLED', 'True')
+ cluster.set_configuration_options(values={'stream_throughput_outbound_megabits_per_sec': 1})
+ cluster.populate(2).start()
+ 
+ node1 = cluster.nodes['node1']
+ node1.stress(['write', 'n=100K', '-schema', 'replication(factor=2)'])
+ node1.flush()
+ 
+ # kill node1 in the middle of streaming to let it fail
+ t = InterruptBootstrap(node1)
+ t.start()
+ 
+ # start bootstrapping node3 and wait for streaming
+ node3 = new_node(cluster)
+ try:
+ node3.start()
+ except NodeError:
+ pass # node doesn't start as expected
+ t.join()
+ node1.start()
+ 
+ # restart node3 bootstrap with resetting bootstrap progress
+ node3.stop(signal_event=signal.SIGKILL)"
+2,13362678,0.7369880676269531,nodetool bootstrap resume returns success even if there is an error during bootstrap,Resolved,Normal,Fixed,05/Mar/21 18:50,28/Oct/22 22:45,1,"Bug Summary: nodetool bootstrap resume returns success even if there is an error during bootstrap
+Bug Description: ""nodetool bootstrap resume” prints a relevant error message if the operation fails, but it then proceeds to return a normal error code. It ignores the ProgressEventType.ERROR message that arrives before COMPLETE. This also happens when we handle failed connections. BootstrapMonitor should at least track whether or not it has seen an error, which would allow us to throw when one occurs after signaling, and therefore to inform callers.
+
+Trunk PR: [https://github.com/apache/cassandra/pull/1949]"
+3,13408974,0.7296091318130493,Fix test: bootstrap_test.py::TestBootstrap::test_bootstrap_with_reset_bootstrap_state,Resolved,Normal,Duplicate,28/Oct/21 19:11,02/Nov/21 18:17,2,"Bug Summary: Fix test: bootstrap_test.py::TestBootstrap::test_bootstrap_with_reset_bootstrap_state
+Bug Description: cassandra-dtest/bootstrap_test.py:483>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:895>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:664>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:588>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:56>]
+test_bootstrap_with_reset_bootstrap_state failed; it passed 0 out of the required 1 times.
+ <class 'ccmlib.node.TimeoutError'>
+ 28 Oct 2021 19:08:23 [node3] after 120.41/120 seconds Missing: ['127.0.0.1:7000.* is now UP'] not found in system.log:
+ Head: 
+ Tail: ...
+ [<TracebackEntry /Users/jmckenzie/src/cassandra-dtest/bootstrap_test.py:483>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:895>
+<TracebackEntry /Users/jmckenzie/src/ccm/ccmlib/node.py:664>"
+4,13311232,0.7253849506378174,Bootstrap completes Successfully without streaming all the data,Resolved,Normal,Duplicate,13/Jun/20 03:50,13/Jun/20 14:35,3,"Bug Summary: Bootstrap completes Successfully without streaming all the data
+Bug Description: 92 StorageService.java:1505 - Bootstrap completed! for the tokens
+{code}
+Cassandra Version: 3.11.3
+
+I am not able to reproduce this issue all the time, but it happened couple of times. Is there any  race condition/corner case, which could cause this issue?"
+5,13425019,0.722743809223175,Test Failure: dtest-upgrade.upgrade_tests.bootstrap_upgrade_test.TestBootstrapUpgrade.test_failed_bootstrap_wiped_node_can_join,Open,Normal,,26/Jan/22 19:18,,2,"Bug Summary: Test Failure: dtest-upgrade.upgrade_tests.bootstrap_upgrade_test.TestBootstrapUpgrade.test_failed_bootstrap_wiped_node_can_join
+Bug Description: 7fc370ee0>
+
+ def test_failed_bootstrap_wiped_node_can_join(self):
+ """"""
+ @jira_ticket CASSANDRA-9765
+ Test that if a node fails to bootstrap, it can join the cluster even if the data is wiped.
+ """"""
+ cluster = self.cluster
+ cluster.set_environment_variable('CASSANDRA_TOKEN_PREGENERATION_DISABLED', 'True')
+ cluster.populate(1)
+ cluster.set_configuration_options(values={'stream_throughput_outbound_megabits_per_sec': 1})
+ cluster.start()
+ 
+ stress_table = 'keyspace1.standard1'
+ 
+ # write some data, enough for the bootstrap to fail later on
+ node1 = cluster.nodelist()[0]
+ node1.stress(['write', 'n=100K', 'no-warmup', '-rate', 'threads=8'])
+ node1.flush()
+ 
+ session = self.patient_cql_connection(node1)"
