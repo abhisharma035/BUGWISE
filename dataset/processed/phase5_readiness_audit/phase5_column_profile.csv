@@ -1,0 +1,9 @@
+Column,Data Type,Non-Missing Values,Missing Values,Missing Percentage,Unique Values
+Summary,str,4612,0,0.0,4584
+Issue id,int64,4612,0,0.0,4612
+Status,str,4612,0,0.0,10
+Priority,str,4612,0,0.0,4
+Resolution,str,3413,1199,26.0,18
+Created,str,4612,0,0.0,4524
+Resolved,str,3413,1199,26.0,3318
+Description,str,4496,116,2.52,4479

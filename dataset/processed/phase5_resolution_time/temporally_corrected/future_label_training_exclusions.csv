@@ -1,0 +1,146 @@
+Issue id,Summary,Created_Parsed,Resolved_Parsed,Resolution_Time_Hours
+13298084,DOC - Primary range repair should be run on every datacenter,2020-04-13 17:28:00+00:00,2024-02-16 12:43:00+00:00,33691.25
+13300235,Upgrade Cassandra Java Driver to 4.6,2020-04-22 10:11:00+00:00,2024-06-04 08:20:00+00:00,36094.15
+13311188,Update Netty 4.0.44 -> 4.1.50 (fix security/performance issues),2020-06-12 18:15:00+00:00,2024-06-03 22:22:00+00:00,34852.11666666667
+13329006,Improve Ring Membership Management,2020-09-23 14:17:00+00:00,2025-02-20 13:52:00+00:00,38663.583333333336
+13329007,Refactor Local Ring Management,2020-09-23 14:19:00+00:00,2025-02-20 13:53:00+00:00,38663.566666666666
+13329010,Safe Ring Membership Protocol,2020-09-23 14:22:00+00:00,2025-02-20 13:48:00+00:00,38663.433333333334
+13329011,Add Tool to Perform Ring Membership Changes,2020-09-23 14:25:00+00:00,2025-02-20 13:53:00+00:00,38663.46666666667
+13347394,Fix architecture/storage_engine documentation format,2020-12-22 17:24:00+00:00,2024-01-04 01:34:00+00:00,26576.166666666668
+13369862,Remove dependency on sigar,2021-04-06 20:08:00+00:00,2024-01-23 13:01:00+00:00,24520.883333333335
+13397629,Add documentation to snapshot ttl etc,2021-08-26 18:17:00+00:00,2024-01-25 15:43:00+00:00,21165.433333333334
+13397826,Build with Java 17,2021-08-27 12:55:00+00:00,2024-09-16 17:58:00+00:00,26789.05
+13403576,add native_port_ssl to system_views.peers table,2021-09-27 14:29:00+00:00,2024-02-13 12:38:00+00:00,20854.15
+13407117,Dropping a column can break queries until the schema is fully propagated (TAKE 2),2021-10-18 17:05:00+00:00,2024-05-29 09:02:00+00:00,22887.95
+13408117,Refactor structure of caching metrics and expose auth cache metrics via JMX,2021-10-24 21:01:00+00:00,2024-02-08 09:56:00+00:00,20076.916666666668
+13409242,CEP-15: Cassandra Prototype,2021-10-30 09:43:00+00:00,2025-01-21 12:36:00+00:00,28298.883333333335
+13409243,CEP-15: Accord Beta,2021-10-30 09:43:00+00:00,2025-01-21 12:36:00+00:00,28298.883333333335
+13409241,CEP-15: Accord Prototype,2021-10-30 09:43:00+00:00,2025-01-21 12:35:00+00:00,28298.866666666665
+13411832,utests_system_keyspace_directory is not run in Jenkins,2021-11-15 15:33:00+00:00,2023-11-15 03:05:00+00:00,17507.533333333333
+13420672,"Pathological interaction between Cassandra and readahead, particularly on Centos 7 VMs",2022-01-04 22:01:00+00:00,2023-11-13 16:34:00+00:00,16266.55
+13424987,Improve accuracy of memtable heap usage tracking,2022-01-26 17:42:00+00:00,2024-09-10 09:23:00+00:00,22983.683333333334
+13427004,Bump java-driver dependency in Cassandra to latest 3.x series ,2022-02-07 17:36:00+00:00,2024-05-08 08:18:00+00:00,19694.7
+13434480,Drop python 3.6 support,2022-03-18 02:54:00+00:00,2023-12-20 19:32:00+00:00,15424.633333333333
+13434877,CEP-24 - Password validation/generation,2022-03-21 10:23:00+00:00,2024-07-08 21:53:00+00:00,20171.5
+13435227,sstables changing in snapshots,2022-03-23 00:55:00+00:00,2025-01-06 15:31:00+00:00,24494.6
+13435634,"WEBSITE - Homepage, Ecosystem, and Resources page updates + Case Studies and Blog fixes",2022-03-24 18:44:00+00:00,2025-01-02 08:27:00+00:00,24349.716666666667
+13436906,DOC - Fix minor typos,2022-03-31 13:48:00+00:00,2025-01-02 08:29:00+00:00,24186.683333333334
+13437159,DOC - Fix Dynamo paper links to have working urls,2022-04-01 07:39:00+00:00,2024-01-04 01:47:00+00:00,15426.133333333333
+13440806,DOC - tools/nodetool is untitled and might be affecting search results,2022-04-21 02:04:00+00:00,2025-01-02 09:15:00+00:00,23695.183333333334
+13442586,"""Total TrueDiskSpaceUsed"" computation does not include manifest and schema files",2022-04-29 21:25:00+00:00,2024-07-24 15:49:00+00:00,19602.4
+13444689,WEBSITE - August 2022 Homepage update,2022-05-12 19:26:00+00:00,2025-01-02 08:30:00+00:00,23173.066666666666
+13447158,"Text value containing ""/*"" interpreted as multiline comment in cqlsh",2022-05-27 07:22:00+00:00,2024-09-24 13:17:00+00:00,20429.916666666668
+13474272,Full repair on a keyspace with a large amount of tables causes OOM,2022-07-29 20:47:00+00:00,2024-02-08 16:02:00+00:00,13411.25
+13474335,Add Cassandra to endoflife.date,2022-07-30 12:19:00+00:00,2024-06-11 19:39:00+00:00,16375.333333333334
+13477842,DOC - Fix typo in UNLOGGED BATCH section of CQL DML page,2022-08-21 15:24:00+00:00,2025-01-02 15:32:00+00:00,20760.133333333335
+13483682,create a multiplexer job for Jenkins,2022-09-28 14:06:00+00:00,2024-04-22 21:20:00+00:00,13735.233333333334
+13490613,Jenkins: Add unit tests for trie-based memtables,2022-10-24 13:01:00+00:00,2023-11-15 03:02:00+00:00,9278.016666666666
+13494155,Add simulator tests to Jenkins,2022-11-01 19:18:00+00:00,2023-11-15 03:05:00+00:00,9079.783333333333
+13494369,Jenkins: Add java distributed tests running with vnodes ,2022-11-02 17:20:00+00:00,2023-11-15 03:04:00+00:00,9057.733333333334
+13502846,Implement concurrent quiescent checker,2022-11-16 08:15:00+00:00,2024-03-19 13:19:00+00:00,11741.066666666668
+13509877,Allow DB role names to prefix with a number,2022-12-05 13:26:00+00:00,2024-06-13 10:35:00+00:00,13341.15
+13513225,Centralize all snapshot operations to SnapshotManager and cache snapshots,2022-12-12 15:55:00+00:00,2024-12-11 02:08:00+00:00,17506.216666666667
+13514057,Single slow node dramatically reduces cluster logged batch write throughput regardless of CL,2022-12-15 14:50:00+00:00,2024-10-15 11:51:00+00:00,16077.016666666666
+13516368,Log hardware and container params during test runs to help troubleshoot intermittent failures,2023-01-03 18:55:00+00:00,2024-04-23 19:56:00+00:00,11425.016666666666
+13519654,Test Failure: cqlsh_tests.test_cqlsh_copy.TestCqlshCopy.test_bulk_round_trip_non_prepared_statements,2023-01-15 10:14:00+00:00,2024-11-19 09:50:00+00:00,16175.6
+13519773,Investigate removing PriorityQueue usage from KeyRangeConcatIterator,2023-01-16 13:03:00+00:00,2024-04-01 15:10:00+00:00,10586.116666666667
+13519790,Improve the code model around IndexContext,2023-01-16 13:58:00+00:00,2023-11-25 09:13:00+00:00,7507.25
+13522816,Test failure: org.apache.cassandra.distributed.test.accord.AccordIntegrationTest,2023-02-02 16:48:00+00:00,2024-03-28 16:37:00+00:00,10079.816666666668
+13522993,Documentation work to accomplish for C* 5.0 launch,2023-02-03 22:25:00+00:00,2025-01-02 08:34:00+00:00,16762.15
+13522998,Write docs for CEP-26 Unified Compaction Strategy (UCS),2023-02-03 22:28:00+00:00,2023-12-08 23:01:00+00:00,7392.55
+13522996,Write docs for CEP-20,2023-02-03 22:28:00+00:00,2024-02-16 09:16:00+00:00,9058.8
+13525229,Centralize all snapshot operations to SnapshotManager,2023-02-17 16:32:00+00:00,2024-06-20 08:32:00+00:00,11728.0
+13525480,Harry model and in-JVM test for partition-restricted 2i queries,2023-02-20 22:57:00+00:00,2024-03-01 22:23:00+00:00,8999.433333333332
+13526398,Test Failure: TopPartitionsTest.basicRegularTombstonesTest,2023-02-27 21:11:00+00:00,2024-06-20 19:47:00+00:00,11494.6
+13527813,Lift MessagingService.minimum_version to 40,2023-03-09 13:16:00+00:00,2023-11-06 14:47:00+00:00,5809.516666666666
+13528108,"Warn about unqualified prepared statement only if it is a select, update, delete, insert",2023-03-12 10:06:00+00:00,2024-08-08 12:41:00+00:00,12362.583333333334
+13528470,Delivery of CEP-21: Transactional Cluster Metadata,2023-03-14 16:19:00+00:00,2023-11-24 10:28:00+00:00,6114.15
+13528654,Push LocalSessions info logs to debug,2023-03-15 15:10:00+00:00,2024-03-14 15:42:00+00:00,8760.533333333333
+13532076,Test failure: org.apache.cassandra.distributed.test.RepairTest.testForcedNormalRepairWithOneNodeDown,2023-04-10 17:33:00+00:00,2025-01-16 19:56:00+00:00,15530.383333333333
+13533105,Enable Direct I/O For CommitLog Files,2023-04-18 20:23:00+00:00,2023-11-29 10:51:00+00:00,5390.466666666666
+13533587,Storage Attached Indexes (Phase 2),2023-04-21 16:42:00+00:00,2024-03-01 22:28:00+00:00,7565.766666666666
+13535528,Make JMX SSL to be configured in cassandra.yaml,2023-05-09 14:13:00+00:00,2024-11-23 09:44:00+00:00,13531.516666666666
+13538175,CEP-30 ANN Vector Search with SAI,2023-05-31 02:56:00+00:00,2023-12-21 18:04:00+00:00,4911.133333333333
+13539317,Cassandra Catalyst Program,2023-06-08 17:17:00+00:00,2023-11-29 21:26:00+00:00,4180.15
+13539672,CEP-29: NOT operator,2023-06-12 13:30:00+00:00,2024-08-30 01:18:00+00:00,10667.8
+13539828,Introduce IndexTermType to replace TypeUtils in SAI,2023-06-13 10:25:00+00:00,2023-11-18 01:03:00+00:00,3782.633333333333
+13539855,Standalone Jenkinsfile,2023-06-13 12:59:00+00:00,2024-04-04 10:02:00+00:00,7101.05
+13540070,Use trie for literal index building,2023-06-14 15:57:00+00:00,2023-12-20 15:53:00+00:00,4535.933333333333
+13540828,Simulator Java 17 support,2023-06-21 00:52:00+00:00,2023-11-16 19:47:00+00:00,3570.9166666666665
+13541767,Test failure: org.apache.cassandra.distributed.test.UpgradeSSTablesTest,2023-06-28 10:56:00+00:00,2024-03-11 07:12:00+00:00,6164.266666666666
+13543848,(Accord): C* stores table in Range which will cause ranges to be removed from Accord when DROP TABLE is performed,2023-07-17 20:58:00+00:00,2024-09-28 06:42:00+00:00,10521.733333333334
+13544725,Limit Java runtime in 5.1 to JDK 11 and 17 in scripts; add a flag to opt out of that,2023-07-24 23:42:00+00:00,2024-01-19 14:11:00+00:00,4286.483333333334
+13544759,Docs : 3.11  Versioned Docs list connectedNativeClientsByUser and connections as an available metric,2023-07-25 08:26:00+00:00,2025-01-02 15:58:00+00:00,12655.533333333333
+13545356,Test failure: org.apache.cassandra.io.DiskSpaceMetricsTest.testFlushSize-.jdk17 (from org.apache.cassandra.io.DiskSpaceMetricsTest-.jdk17),2023-07-28 22:23:00+00:00,2023-11-17 12:10:00+00:00,2677.7833333333333
+13545594,Expand CQLSSTableWriter to write SSTable-attached secondary indexes,2023-07-31 22:49:00+00:00,2024-01-22 12:16:00+00:00,4189.45
+13545743,Fix gen-doc task,2023-08-01 17:20:00+00:00,2024-01-02 20:10:00+00:00,3698.8333333333335
+13546383,Baseline Diagnostic vtables for Accord,2023-08-07 15:36:00+00:00,2024-05-28 21:55:00+00:00,7086.316666666667
+13546581,Streaming exception race creates corrupt transaction log files that prevent restart,2023-08-08 19:59:00+00:00,2024-04-25 20:18:00+00:00,6264.316666666667
+13546906,cassandra-stress in simplenative mode and prepared fails with exceptions,2023-08-11 03:40:00+00:00,2023-11-29 17:18:00+00:00,2653.633333333333
+13547359,Add an optimized default configuration to tests and make it available for new users,2023-08-15 09:41:00+00:00,2024-04-05 15:02:00+00:00,5621.35
+13547384,UnifiedCompactionTask is incorrectly setting keepOriginals,2023-08-15 13:20:00+00:00,2023-11-23 15:29:00+00:00,2402.15
+13547430,Detect token-ownership mismatch,2023-08-15 18:39:00+00:00,2024-11-05 22:11:00+00:00,10755.533333333333
+13547451,Repair triggers OOM with direct buffer memory,2023-08-15 21:17:00+00:00,2024-06-26 20:03:00+00:00,7582.766666666666
+13547569,high speculative retries on v4.1.3,2023-08-16 14:08:00+00:00,2024-08-16 18:37:00+00:00,8788.483333333334
+13547597,"Harry changes required for CEP-21 testing (NTS support, concurrent r/w improvements, and more)",2023-08-16 15:31:00+00:00,2024-01-15 09:45:00+00:00,3642.233333333333
+13548113,CEP-15: Accord - reduce command deps,2023-08-21 23:23:00+00:00,2023-12-01 19:05:00+00:00,2443.7
+13548166,Add optional task to run Sonar analysis,2023-08-22 08:45:00+00:00,2023-11-13 13:52:00+00:00,1997.1166666666666
+13548562,Optionally fail when a non-partition-restricted query is issued against a storage-attached index,2023-08-24 19:27:00+00:00,2024-01-05 10:02:00+00:00,3206.5833333333335
+13548885,Create 5.0 Landing Page,2023-08-28 21:42:00+00:00,2025-01-02 08:40:00+00:00,11818.966666666667
+13548914,rename the java doc about FlushLargestColumnFamily to flushLargestMemtable,2023-08-29 03:48:00+00:00,2025-01-02 15:50:00+00:00,11820.033333333333
+13548939,Extend compaction interfaces to provide split points at operation start,2023-08-29 07:57:00+00:00,2024-12-17 17:20:00+00:00,11433.383333333333
+13549020,(Accord): Bug fixes from CASSANDRA-18675 to better support adding keyspaces,2023-08-29 16:47:00+00:00,2024-01-10 22:00:00+00:00,3221.2166666666667
+13549157,netty-handler vulnerability: CVE-2023-4586,2023-08-30 13:34:00+00:00,2024-03-28 19:35:00+00:00,5070.016666666666
+13549203,Set right client auth for creating SSL context in mTLS optional mode,2023-08-30 23:12:00+00:00,2023-12-19 20:55:00+00:00,2661.7166666666667
+13549283,Simplify the bind marker and Term logic,2023-08-31 12:43:00+00:00,2024-01-23 13:19:00+00:00,3480.6
+13549757,Backport CASSANDRA-16418: Cleanup behaviour during node decommission caused missing replica,2023-09-06 08:22:00+00:00,2024-02-07 14:20:00+00:00,3701.9666666666667
+13550348,Catch SSLHandshakeExceptions exceptions,2023-09-12 10:36:00+00:00,2024-08-05 10:39:00+00:00,7872.05
+13550743,[Analytics] Make bulk writer resilient to cluster resize events,2023-09-14 19:33:00+00:00,2023-12-20 17:08:00+00:00,2325.5833333333335
+13550896,Allow CQL client certificate authentication to work without sending an AUTHENTICATE request,2023-09-15 21:31:00+00:00,2024-01-31 01:06:00+00:00,3291.5833333333335
+13551588,Add Jepsen's Elle to Accord and Paxos validation,2023-09-21 22:00:00+00:00,2023-11-07 18:16:00+00:00,1124.2666666666667
+13551593,Upgrade the snakeyaml library version,2023-09-21 22:55:00+00:00,2023-12-01 18:43:00+00:00,1699.8
+13551877,Modernize CQLSH datetime conversions,2023-09-25 11:26:00+00:00,2024-03-06 15:48:00+00:00,3916.366666666667
+13552455,Test failure: MessageFiltersTest.hintSerializationTest (jdk17),2023-09-29 15:09:00+00:00,2023-11-28 08:15:00+00:00,1433.1
+13552674,WEBSITE - Add Meetup Organizer Handbook and Events Approval Checklist pages,2023-10-02 20:12:00+00:00,2023-11-07 10:38:00+00:00,854.4333333333333
+13552677,WEBSITE - Update Uber case studies link,2023-10-02 20:56:00+00:00,2025-01-02 08:42:00+00:00,10979.766666666666
+13552725,Test failure: org.apache.cassandra.distributed.test.MigrationCoordinatorTest.explicitEndpointIgnore,2023-10-03 10:49:00+00:00,2023-12-22 11:11:00+00:00,1920.3666666666666
+13552791,Incremental repair never cleans up completed sessions from CoordinatorSessions.sessions,2023-10-03 20:11:00+00:00,2023-11-13 14:45:00+00:00,978.5666666666667
+13552970,KeyCacheTest is failing with sstable_preemptive_open_interval < 0,2023-10-05 06:48:00+00:00,2023-11-08 08:40:00+00:00,817.8666666666667
+13553669,cassandra-driver-core-3.11.5 vulnerability: CVE-2023-4586,2023-10-11 10:32:00+00:00,2023-12-05 15:25:00+00:00,1324.8833333333334
+13553802,TCM: Allow unknown nodes during discovery,2023-10-12 07:45:00+00:00,2024-01-15 09:47:00+00:00,2282.0333333333333
+13553843,SAI in-memory index does not include maximum term size check when adding terms,2023-10-12 10:39:00+00:00,2023-11-20 16:12:00+00:00,941.55
+13553844,Fix potential race condition in IndexViewManager during invalidation,2023-10-12 10:50:00+00:00,2023-11-20 10:09:00+00:00,935.3166666666667
+13554277,Harry-found CorruptSSTableException / RT Closer issue when reading entire partition,2023-10-16 16:53:00+00:00,2023-11-09 15:16:00+00:00,574.3833333333333
+13554475,Fix nodetool enable/disablebinary to correctly set rpc,2023-10-17 22:50:00+00:00,2023-11-29 11:34:00+00:00,1020.7333333333333
+13554638,Creating a SASI index after creating an SAI index breaks secondary index queries,2023-10-18 19:26:00+00:00,2024-01-05 10:25:00+00:00,1886.9833333333333
+13554654,SAI post-filtering reads don't update local table latency metrics,2023-10-18 21:39:00+00:00,2024-02-26 21:35:00+00:00,3143.9333333333334
+13554662,Support max SSTable size in sorted CQLSSTableWriter,2023-10-18 23:31:00+00:00,2023-11-30 09:52:00+00:00,1018.35
+13554706,Repeatable java test runs on jenkins,2023-10-19 07:18:00+00:00,2024-12-09 04:58:00+00:00,10005.666666666666
+13554778,Test failure: org.apache.cassandra.simulator.test.ShortPaxosSimulationTest.simulationTest,2023-10-19 12:08:00+00:00,2023-11-30 15:05:00+00:00,1010.95
+13554936,Unified Compaction Strategy is creating too many sstables,2023-10-20 12:21:00+00:00,2023-11-14 20:54:00+00:00,608.55
+13554989,Test failure: dtest-novnode.disk_balance_test.TestDiskBalance.test_disk_balance_stress,2023-10-20 17:51:00+00:00,2023-12-01 06:14:00+00:00,996.3833333333333
+13554990,Test failure: org.apache.cassandra.db.commitlog.CommitLogSegmentManagerCDCTest.testReplayLogic-compression.jdk17.arch=x86_64.python2.7 ,2023-10-20 17:56:00+00:00,2023-11-20 06:45:00+00:00,732.8166666666667
+13554992,Test failure: org.apache.cassandra.tools.nodetool.ClearSnapshotTest.testClearSnapshot_RemoveByName-.jdk11.arch=x86_64.python2.7,2023-10-20 18:06:00+00:00,2023-11-08 16:35:00+00:00,454.48333333333335
+13554997,Add option for MutualTlsAuthenticator to restrict the certificate validity period,2023-10-20 18:15:00+00:00,2024-03-26 00:00:00+00:00,3773.75
+13555381,Metadata Loss caused by unchecked rename column when upgrading from 2.x to 3.0.29,2023-10-24 17:14:00+00:00,2025-01-09 22:59:00+00:00,10637.75
+13555403,WEBSITE - Add 5.0 landing page + homepage/main nav update,2023-10-24 22:08:00+00:00,2025-01-02 08:43:00+00:00,10450.583333333334
+13555522,Record commit timestamp - fix data loss when dropping and recreating a column,2023-10-25 16:34:00+00:00,2024-11-27 10:38:00+00:00,9570.066666666668
+13555636,Test Failure: sstableutil_test.TestSSTableUtil,2023-10-26 09:42:00+00:00,2023-11-28 17:55:00+00:00,800.2166666666667
+13555857,StartupClusterConnectivityChecker fails on upgrade from 3.X,2023-10-27 16:46:00+00:00,2023-11-10 10:35:00+00:00,329.81666666666666
+13556237,Improve CMS handoff and configuration,2023-10-31 12:06:00+00:00,2023-11-16 16:48:00+00:00,388.7
+13556238,Test assigning the same token to multiple nodes,2023-10-31 12:07:00+00:00,2023-11-16 16:47:00+00:00,388.6666666666667
+13556240,Refactor StorageService to relocate functionality to more appropriate classes,2023-10-31 12:08:00+00:00,2023-11-16 16:46:00+00:00,388.6333333333333
+13556241,Bring PropertyFileSnitch & RackInferringSnitch into line with TCM,2023-10-31 12:09:00+00:00,2023-11-16 16:53:00+00:00,388.73333333333335
+13556243,Refactor multistep operations,2023-10-31 12:10:00+00:00,2023-11-16 16:51:00+00:00,388.68333333333334
+13556242,Add a mechanism to signal that a rejected Transformation should not be retried,2023-10-31 12:10:00+00:00,2023-11-16 16:46:00+00:00,388.6
+13556244,Use epoch based table ids by default,2023-10-31 12:11:00+00:00,2023-11-16 16:45:00+00:00,388.56666666666666
+13556245,Simplify scope-local retries using Entry.Id,2023-10-31 12:11:00+00:00,2023-11-16 16:45:00+00:00,388.56666666666666
+13556246,Remove unused GlobalPlacementDelta class,2023-10-31 12:13:00+00:00,2023-11-16 16:44:00+00:00,388.51666666666665
+13556293,Using counter column type in Accord transactions leads to Atomicity / Consistency violations,2023-10-31 18:24:00+00:00,2024-04-30 21:56:00+00:00,4371.533333333334
+13556295,Updating the column of a non-existent row in an Accord transaction results in Atomicity violation,2023-10-31 18:29:00+00:00,2024-06-25 16:48:00+00:00,5710.316666666667
+13556431,Fix SAI docs issues,2023-11-01 19:02:00+00:00,2024-02-16 12:42:00+00:00,2561.6666666666665
+13556437,Test failure: sstableutil_test.TestSSTableUtil.test_abortedcompaction,2023-11-01 19:54:00+00:00,2023-11-09 17:44:00+00:00,189.83333333333334
+13556441,Exclude jna transitive dependecy from the ohc library,2023-11-01 20:25:00+00:00,2023-11-15 09:15:00+00:00,324.8333333333333
+13556490,Harry-found silent data loss issue,2023-11-02 08:02:00+00:00,2023-11-09 15:44:00+00:00,175.7
+13556524,"SAI range query does not play together with ""IN""",2023-11-02 13:18:00+00:00,2023-11-24 16:46:00+00:00,531.4666666666667
+13556717,Unified Compaction Strategy is missing documentation,2023-11-03 15:42:00+00:00,2024-01-04 01:27:00+00:00,1473.75

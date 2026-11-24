@@ -1,0 +1,2 @@
+Audit Sample Size,Provisional Duplicate Suggestions,Provisional Related Suggestions,Provisional Not Duplicate Suggestions,Cannot Determine,High Similarity Non-Duplicate Suggestions,Low Similarity Duplicate Suggestions,Independent Ground Truth Available,Formal Precision Recall Evaluation
+100,10,55,33,2,24,4,False,False

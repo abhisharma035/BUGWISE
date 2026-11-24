@@ -1,0 +1,5 @@
+Model,MAE (Hours),Median AE (Hours),RMSE (Hours),R2 Score,Experiment
+Median Baseline,762.477,309.567,1495.769,-0.123,Original training split
+TF-IDF + Ridge Regression,760.218,282.523,1500.756,-0.131,Original training split
+Corrected Median Baseline,758.346,277.314,1508.528,-0.142,Temporally corrected split
+Corrected TF-IDF + Ridge,759.787,244.464,1523.746,-0.166,Temporally corrected split

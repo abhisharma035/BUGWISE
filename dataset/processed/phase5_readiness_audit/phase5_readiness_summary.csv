@@ -1,0 +1,15 @@
+Check,Result
+Raw dataset rows,4612
+Raw dataset columns,8
+Feature-engineered rows,4612
+Unique raw Issue IDs,4612
+Matching raw/feature Issue IDs,4612
+Duplicate raw rows,0
+Duplicate Issue IDs,0
+Non-missing priority labels,4612
+Valid positive resolution-time targets,3413
+Records marked Duplicate in Resolution,221
+Category label columns,0
+Severity label columns,0
+Assignee/developer columns,0
+Structured fix-detail columns,0

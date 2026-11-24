@@ -1,0 +1,20 @@
+Resolution,Bug Count,Percentage
+Fixed,2860,62.01
+,1199,26.0
+Duplicate,221,4.79
+Invalid,109,2.36
+Not A Problem,71,1.54
+Won't Fix,58,1.26
+Cannot Reproduce,40,0.87
+Not A Bug,9,0.2
+Done,9,0.2
+Resolved,6,0.13
+Auto Closed,6,0.13
+Won't Do,6,0.13
+Later,5,0.11
+Abandoned,4,0.09
+Workaround,3,0.07
+Information Provided,2,0.04
+Implemented,2,0.04
+Works for Me,1,0.02
+Incomplete,1,0.02

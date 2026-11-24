@@ -1,0 +1,682 @@
+Issue id,Summary,Created,Actual Resolution Time (Hours),Predicted Resolution Time (Hours),Predicted Resolution Time (Days),Absolute Error (Hours),Baseline Prediction (Hours),Ridge Prediction (Hours)
+13556747,Gossiper::hasMajorVersion3Nodes returns true when a cluster is upgrading patch version without Cassandra 3 nodes.,03/Nov/23 21:01,1627.433,342.887,14.287,1284.547,334.333,342.887
+13556762,Test Failure: org.apache.cassandra.tools.BulkLoaderTest.testBulkLoader_WithArgs2,03/Nov/23 22:38,407.317,402.663,16.778,4.653,334.333,402.663
+13556787,Check whether the startup warnings for unknown modules represent a legit problem or cosmetic issue,04/Nov/23 17:46,1894.733,709.04,29.543,1185.694,334.333,709.04
+13556904,Create / update tests to ensure commit logs and hints for all versions in MS are ingestible in 5.0,06/Nov/23 14:49,46.95,228.737,9.531,181.787,334.333,228.737
+13556950,Get Sidecar port through CassandraContext for more flexibility ,06/Nov/23 21:36,549.05,394.117,16.422,154.933,334.333,394.117
+13557090,CEP-15: (C*/Accord)  Schema based fast path reconfiguration,07/Nov/23 23:10,1053.317,633.437,26.393,419.88,334.333,633.437
+13557141,Remove sstable format 'nc' and make 5.0 'nb' and 'oa',08/Nov/23 08:27,120.067,232.068,9.67,112.002,334.333,232.068
+13557226,Primary key -> row ID lookups are broken for skipping and intersections during SAI queries,08/Nov/23 19:57,544.983,579.443,24.143,34.459,334.333,579.443
+13557312,Performance issues after Cassandra upgrade,09/Nov/23 11:53,0.067,279.013,11.626,278.947,334.333,279.013
+13557326,repair_admin summarize-pending command is throwing OpenDataException,09/Nov/23 13:09,484.617,351.296,14.637,133.32,334.333,351.296
+13557337,Nodetool 'tablestats' formatting uses inconsistent significant digits,09/Nov/23 14:08,524.0,507.583,21.149,16.417,334.333,507.583
+13557370,CEP-15: (C*) per-table transactional configuration,09/Nov/23 18:32,3028.367,770.031,32.085,2258.335,334.333,770.031
+13557385,Ensure that empty SAI column indexes do not fail on validation after full-SSTable streaming,09/Nov/23 20:23,307.067,404.209,16.842,97.142,334.333,404.209
+13557387,An SAI-specific mechanism to ensure consistency isn't violated for multi-column (i.e. AND) queries at CL > ONE,09/Nov/23 20:38,2688.467,438.795,18.283,2249.672,334.333,438.795
+13557620,DESC TYPE forgets to quote UDT's field names,12/Nov/23 17:40,3.317,516.223,21.509,512.906,334.333,516.223
+13557726,cqlsh should allow failure to import cqlshlib.serverversion,13/Nov/23 14:53,5.45,335.64,13.985,330.19,334.333,335.64
+13557750,Update default disk_access_mode to mmap_index_only,13/Nov/23 16:29,63.367,297.632,12.401,234.266,334.333,297.632
+13557806,[Analytics] Fix bulk reading when using identifiers that need quotes,14/Nov/23 00:00,569.417,174.476,7.27,394.941,334.333,174.476
+13558084,"Python DTest does not release CQL connections, which can cause containers to hang for 2 hours trying to connect to a server thats already gone",15/Nov/23 14:42,0.417,152.486,6.354,152.07,334.333,152.486
+13558085,"Python DTest does not release CQL connections, which can cause containers to hang for 2 hours trying to connect to a server thats already gone",15/Nov/23 14:45,3.433,152.486,6.354,149.053,334.333,152.486
+13558136,Vector Quickstart Documentation does not work,15/Nov/23 22:56,29.3,378.771,15.782,349.471,334.333,378.771
+13558144,[Analytics] Fix bulk writing when using identifiers that need quotes,16/Nov/23 00:33,546.433,217.394,9.058,329.039,334.333,217.394
+13558241,StorageAttachedIndexDDLTest.concurrentTruncateWithIndexBuilding is flakey,16/Nov/23 14:37,310.35,329.782,13.741,19.432,334.333,329.782
+13558428,SelectTest fails when run with SAI index,17/Nov/23 15:06,212.55,371.394,15.475,158.844,334.333,371.394
+13558721,Consider CONTAINS KEY in SAI unindexed index contexts,20/Nov/23 15:10,68.9,530.954,22.123,462.054,334.333,530.954
+13558861,Repair fuzz tests fail with paxos_variant: v2,21/Nov/23 12:23,3031.7,200.329,8.347,2831.371,334.333,200.329
+13558867,Various Accord protocol fixes and improvements to validation,21/Nov/23 12:56,0.117,415.455,17.311,415.338,334.333,415.455
+13558933,Audit table properties passed through Analytics CqlUtils,21/Nov/23 20:27,201.167,501.008,20.875,299.841,334.333,501.008
+13558985,Enhanced usage of test method names in CQLTester for better test debugging,22/Nov/23 08:08,1366.133,223.281,9.303,1142.852,334.333,223.281
+13559107,Refactor LocalLog to make intialisation more straightforward and consistent,22/Nov/23 21:03,0.05,380.167,15.84,380.117,334.333,380.167
+13559119,WEBSITE - Add Cassandra Catalyst page and blog,23/Nov/23 00:03,191.283,105.098,4.379,86.185,334.333,105.098
+13559289,Test failure: materialized_views_test.TestMaterializedViewsConsistency.test_multi_partition_consistent_reads_after_write,24/Nov/23 09:40,172.967,599.695,24.987,426.728,334.333,599.695
+13559290,Test Failure: pending_range_test.TestPendingRangeMovements.test_pending_range,24/Nov/23 09:44,102.167,324.842,13.535,222.676,334.333,324.842
+13559292,Test Failure: org.apache.cassandra.simulator.test.ShortPaxosSimulationTest.simulationTest-_jdk11,24/Nov/23 09:47,628.233,313.105,13.046,315.128,334.333,313.105
+13559294,Test failure: org.apache.cassandra.db.RepairedDataInfoTest,24/Nov/23 09:52,94.85,338.323,14.097,243.473,334.333,338.323
+13559296,Test failure: org.apache.cassandra.db.CorruptPrimaryIndexTest.bigPrimaryIndexDoesNotDetectDiskCorruption,24/Nov/23 09:53,94.85,531.008,22.125,436.158,334.333,531.008
+13559295,Test failure: org.apache.cassandra.tools.JMXCompatabilityTest,24/Nov/23 09:53,94.85,438.499,18.271,343.649,334.333,438.499
+13559297,Test failure: org.apache.cassandra.db.lifecycle.ViewTest,24/Nov/23 09:53,69.233,293.984,12.249,224.751,334.333,293.984
+13559298,Test Failure: org.apache.cassandra.distributed.upgrade.ClusterMetadataUpgradeTest.upgradeWithHintsTest-_jdk11,24/Nov/23 09:54,146.317,437.754,18.24,291.437,334.333,437.754
+13559299,Test Failure: org.apache.cassandra.distributed.upgrade.ClusterMetadataUpgradeTest.simpleUpgradeTest-_jdk11,24/Nov/23 09:55,95.467,430.886,17.954,335.419,334.333,430.886
+13559300,Test Failure: org.apache.cassandra.distributed.upgrade.MixedModeTTLOverflowUpgradeTest.testTTLOverflowDuringUpgrade-_jdk11,24/Nov/23 09:56,95.45,572.056,23.836,476.606,334.333,572.056
+13559301,Test Failure: org.apache.cassandra.distributed.upgrade.MixedModeFrom3LoggedBatchTest.testSimpleStrategy-_jdk11,24/Nov/23 09:57,170.117,434.351,18.098,264.234,334.333,434.351
+13559302,Test failure: j11_dtests_large.replace_address_test.TestReplaceAddress,24/Nov/23 10:03,126.367,322.757,13.448,196.391,334.333,322.757
+13559303,Test failure: j11_dtests_large.pending_range_test.TestPendingRangeMovements,24/Nov/23 10:04,126.333,307.06,12.794,180.727,334.333,307.06
+13559305,Test failure: j11_jvm_dtests org.apache.cassandra.distributed.test.ring.DecommissionTest#testMixedVersionBlockDecom-_jdk11,24/Nov/23 10:06,0.333,454.548,18.94,454.215,334.333,454.548
+13559307,Test failure: org.apache.cassandra.distributed.test.ClearSnapshotTest#clearSnapshotSlowTest-_jdk11,24/Nov/23 10:07,173.45,539.339,22.472,365.889,334.333,539.339
+13559308,Test failure: org.apache.cassandra.distributed.test.log.InProgressSequenceCoordinationTest.rejectSubsequentInProgressSequence,24/Nov/23 10:07,0.25,549.751,22.906,549.501,334.333,549.751
+13559309,Test failure: org.apache.cassandra.distributed.test.log.FetchLogFromPeersTest.catchupCoordinatorAheadPlacementsReadTest-_jdk11,24/Nov/23 10:08,319.133,681.118,28.38,361.984,334.333,681.118
+13559310,Test failure: org.apache.cassandra.distributed.test.log.RegisterTest#serializationVersionDisagreementTest-_jdk17,24/Nov/23 10:09,172.7,455.97,18.999,283.27,334.333,455.97
+13559311,Test Failure: org.apache.cassandra.distributed.test.ring.DecommissionTest#testMixedVersionBlockDecom-_jdk17,24/Nov/23 10:10,0.267,475.637,19.818,475.37,334.333,475.637
+13559312,Test failure: org.apache.cassandra.distributed.test.ClearSnapshotTest.clearSnapshotSlowTest-_jdk17,24/Nov/23 10:12,0.117,528.589,22.025,528.472,334.333,528.589
+13559313,Test failure: org.apache.cassandra.distributed.test.log.InProgressSequenceCoordinationTest:rejectSubsequentInProgressSequence,24/Nov/23 10:12,242.883,575.748,23.99,332.865,334.333,575.748
+13559314,Test failure: org.apache.cassandra.distributed.test.log.RegisterTest.serializationVersionDisagreementTest-_jdk17,24/Nov/23 10:13,0.05,432.682,18.028,432.632,334.333,432.682
+13559315,Test failure: org.apache.cassandra.distributed.test.ring.DecommissionTest.test*Version*,24/Nov/23 10:14,145.917,403.449,16.81,257.533,334.333,403.449
+13559316,Test failure: org.apache.cassandra.distributed.test.log.FetchLogFromPeersTest.catchupCoordinatorAheadPlacementsReadTest-_jdk17,24/Nov/23 10:15,0.083,674.013,28.084,673.93,334.333,674.013
+13559320,User documentation for CEP-21,24/Nov/23 10:20,195.467,927.385,38.641,731.918,334.333,927.385
+13559321,Remove harry-example.conf from conf/,24/Nov/23 10:39,627.383,309.533,12.897,317.85,334.333,309.533
+13559325,Histogram overflow causes client timeouts and message drops,24/Nov/23 11:45,796.5,192.441,8.018,604.059,334.333,192.441
+13559330,Remove dependency on bundled Harry jar,24/Nov/23 12:51,163.217,283.954,11.831,120.737,334.333,283.954
+13559349,Test Failure: IndexStreamingFailureTest.testAvailabilityAfterFailed*EntireFileStreaming,24/Nov/23 15:46,669.433,612.69,25.529,56.743,334.333,612.69
+13559351,In-jvm dtest RepairTest fails with storage_compatibility_mode: NONE,24/Nov/23 15:58,1791.617,350.974,14.624,1440.643,334.333,350.974
+13559352,Repeated tests (CircleCI) errors on moving logs,24/Nov/23 16:08,170.65,244.49,10.187,73.84,334.333,244.49
+13559361,Test Failure: org.apache.cassandra.distributed.test.log.FetchLogFromPeersTest.testSchema-_jdk11,24/Nov/23 18:37,253.267,581.784,24.241,328.517,334.333,581.784
+13559362,Test Failure: pushed_notifications_test.TestPushedNotifications.test_move_single_node,24/Nov/23 18:41,117.767,485.705,20.238,367.939,334.333,485.705
+13559365,Test Failure: DiskBoundaryManagerTest.updateTokensTest-_jdk17,24/Nov/23 20:20,327.433,421.793,17.575,94.36,334.333,421.793
+13559377,Test Failure: org.apache.cassandra.distributed.test.topology.DecommissionAvoidWriteTimeoutsTest,25/Nov/23 07:34,266.217,963.145,40.131,696.929,334.333,963.145
+13559378,Test Failure: org.apache.cassandra.db.compaction.writers.CompactionAwareWriterTest.test*CompactionWriter-trie,25/Nov/23 07:41,73.067,829.794,34.575,756.728,334.333,829.794
+13559379,Test Failure: cql_tracing_test.TestCqlTracing.test_tracing_simple,25/Nov/23 07:45,104.717,503.311,20.971,398.594,334.333,503.311
+13559392,Test Failure: materialized_views_test.TestMaterializedViews.test_interrupt_build_process,25/Nov/23 11:16,118.5,884.987,36.874,766.487,334.333,884.987
+13559393,Test Failure: org.apache.cassandra.simulator.test.HarrySimulatorTest.harryTest,25/Nov/23 11:21,602.633,708.777,29.532,106.143,334.333,708.777
+13559395,Test Failure: org.apache.cassandra.db.lifecycle.TrackerTest-trie_jdk11,25/Nov/23 11:28,43.65,589.629,24.568,545.979,334.333,589.629
+13559396,Test Failure: bootstrap_test.TestBootstrap.*,25/Nov/23 12:03,1554.533,621.32,25.888,933.213,334.333,621.32
+13559403,Test Failure: org.apache.cassandra.db.SystemKeyspaceMigrator41Test.testMigrateCompactionHistory,25/Nov/23 16:13,401.3,1257.302,52.388,856.002,334.333,1257.302
+13559444,Test Failure: 5.0 dtest-upgrade failing bc nodetool initiatlizecms,26/Nov/23 11:09,24.767,375.841,15.66,351.074,334.333,375.841
+13559536,commitlog_test.py::TestCommitLog::test_stop_failure_policy failed,27/Nov/23 10:17,4950.717,222.271,9.261,4728.446,334.333,222.271
+13559548,Test Failure: org.apache.cassandra.distributed.test.ReadRepairTest#readRepairRTRangeMovementTest,27/Nov/23 11:37,245.667,320.74,13.364,75.073,334.333,320.74
+13559598,Standardize tablestats formatting and data units,27/Nov/23 17:19,932.283,332.15,13.84,600.133,334.333,332.15
+13559610,Fix CQLSH Capture to save query results only and not trace details when Tracing is on,27/Nov/23 20:26,8616.6,228.708,9.529,8387.892,334.333,228.708
+13559612,harry-core-0.0.2 vulnerability: CVE-2020-13946,27/Nov/23 21:02,92.4,149.119,6.213,56.719,334.333,149.119
+13559624,Revert unnecessary read lock acquisition when reading ring version in TokenMetadata introduced in CASSANDRA-16286,27/Nov/23 23:09,1030.033,402.847,16.785,627.186,334.333,402.847
+13559663,Couldn't find table with id on deserialization,28/Nov/23 08:24,25.417,280.908,11.704,255.491,334.333,280.908
+13559702,"apt-key deprecation, replace with gpg --dearmor in the docs.",28/Nov/23 12:13,3058.767,232.023,9.668,2826.744,334.333,232.023
+13559730,Add j17|j11_dtests_repeat and j17|j11_dtests_vnode_repeat among circle jobs,28/Nov/23 15:37,0.25,266.245,11.094,265.995,334.333,266.245
+13559732,UCS min_sstable_size should not be larger than target_sstable_size lower bound,28/Nov/23 15:42,508.333,491.79,20.491,16.543,334.333,491.79
+13559801,Fix flaky test accord.utils.RandomSourceTest.testBiasedInts,28/Nov/23 23:26,906.033,353.526,14.73,552.507,334.333,353.526
+13559944,Avoid bad serializedSize when sending GOSSIP_SHUTDOWN message,29/Nov/23 16:32,15.05,198.398,8.267,183.348,334.333,198.398
+13559947,History Builder API 2.0,29/Nov/23 16:44,187.983,343.404,14.308,155.42,334.333,343.404
+13559949,Harry: Remove notion of Modification,29/Nov/23 16:51,147.6,499.887,20.829,352.287,334.333,499.887
+13559953,Add support of vector type to COPY command,29/Nov/23 17:06,1293.583,319.84,13.327,973.743,334.333,319.84
+13559958,Remove relocated prop,29/Nov/23 17:26,18.333,261.705,10.904,243.372,334.333,261.705
+13559980,local consistencies may get timeout if blocking read repair is sending the read repair mutation to other DC ,29/Nov/23 22:59,2040.25,304.685,12.695,1735.565,334.333,304.685
+13559990,Remove unused suppressions,30/Nov/23 00:43,40.733,57.239,2.385,16.506,334.333,57.239
+13560033,Test failure: org.apache.cassandra.distributed.test.ReadRepairEmptyRangeTombstonesTest-_jdk11,30/Nov/23 09:35,192.633,463.494,19.312,270.861,334.333,463.494
+13560036,Test failure: ConsistentMoveTest#moveTest-cassandra.testtag_IS_UNDEFINED,30/Nov/23 09:38,25.65,375.352,15.64,349.702,334.333,375.352
+13560037,Test failure:  ConsistentBootstrapTest#coordinatorIsBehindTest,30/Nov/23 09:39,194.117,393.435,16.393,199.318,334.333,393.435
+13560067,Investigate increased memory usage in tests with TCM,30/Nov/23 12:02,191.717,311.388,12.974,119.671,334.333,311.388
+13560082,Streaming appears to be incompatible with different storage_compatibility_mode settings,30/Nov/23 14:25,1297.4,372.69,15.529,924.71,334.333,372.69
+13560089,Test Failure: org.apache.cassandra.simulator.test.ShortPaxosSimulationTest.simulationTest,30/Nov/23 15:07,5.783,500.647,20.86,494.864,334.333,500.647
+13560174,The result of applying a metadata snapshot via ForceSnapshot should return the correct set of modified keys,01/Dec/23 08:29,3288.717,273.901,11.413,3014.816,334.333,273.901
+13560180,Update use of transition plan in PrepareReplace,01/Dec/23 08:33,3429.35,297.773,12.407,3131.577,334.333,297.773
+13560186,Flush sealed period/snapshot tables on every write,01/Dec/23 08:38,266.65,357.659,14.902,91.009,334.333,357.659
+13560194,Security vulnerabilities in Netty in cassandra netty-all-4.1.58.Final.jar ,01/Dec/23 09:49,2.117,41.235,1.718,39.119,334.333,41.235
+13560202,Security vulnerabilities in google-guava In Cassandra (CVE-2023-2976),01/Dec/23 10:14,1.617,115.97,4.832,114.353,334.333,115.97
+13560206,Security vulnerabilities in SnakeYAML In Cassandra (CVE-2022-1471),01/Dec/23 11:12,0.65,106.794,4.45,106.144,334.333,106.794
+13560211,logback-core-1.2.12.jar vulnerability: CVE-2023-6378,01/Dec/23 11:58,120.75,125.291,5.22,4.541,334.333,125.291
+13560247,Upgrade owasp to 9.0.x,01/Dec/23 16:54,451.383,270.842,11.285,180.541,334.333,270.842
+13560264,Remove unused dead code in Cassandra Analytics,01/Dec/23 18:48,95.917,249.005,10.375,153.089,334.333,249.005
+13560268,Fix SAI statement,01/Dec/23 20:38,0.533,420.611,17.525,420.078,334.333,420.611
+13560474,Preclude irrecoverable log corruption in case split-brain situation during leader election with absent seeds,04/Dec/23 13:12,2683.283,408.64,17.027,2274.643,334.333,408.64
+13560481,Reuse native transport-driven futures in Debounce,04/Dec/23 13:18,4225.633,360.675,15.028,3864.958,334.333,360.675
+13560557,Test Failure: 	SSTableCorruptionDetectionTest.testSinglePartitionIterator,04/Dec/23 23:58,830.567,430.136,17.922,400.43,334.333,430.136
+13560559,Test Failure: org.apache.cassandra.db.DiskBoundaryManagerTest.alterKeyspaceTest-cdc_jdk17_x86_64 ,05/Dec/23 00:29,63.133,350.683,14.612,287.55,334.333,350.683
+13560580,StackOverflowError on ALTER after many previous schema changes,05/Dec/23 04:01,37.183,271.167,11.299,233.984,334.333,271.167
+13560610,Test failure: CQLVectorTest fails with heap_buffers,05/Dec/23 08:17,1358.05,262.172,10.924,1095.878,334.333,262.172
+13560611,Test Failure: VectorUpdateDeleteTest fails with heap_buffers,05/Dec/23 08:20,1931.05,448.781,18.699,1482.269,334.333,448.781
+13560697,Don't NPE when initializing CFSs for local system keyspaces with UCS,05/Dec/23 19:00,46.283,418.695,17.446,372.411,334.333,418.695
+13560721,Test Failure: org.apache.cassandra.locator.PropertyFileSnitchTest.configContainsRemoteConfig-cdc_jdk17_x86_64,05/Dec/23 22:34,42.7,477.236,19.885,434.536,334.333,477.236
+13560849,SAI query timeouts can cause resource leaks,06/Dec/23 15:55,164.717,250.433,10.435,85.717,334.333,250.433
+13561067,IR may leak SSTables with pending repair when coming from streaming,07/Dec/23 23:11,3502.45,384.772,16.032,3117.678,334.333,384.772
+13561132,Fix cqlshlib cython test,08/Dec/23 11:45,147.1,241.543,10.064,94.443,334.333,241.543
+13561133,logback-core-1.2.12.jar vulnerability: CVE-2023-6481,08/Dec/23 11:49,3.133,126.962,5.29,123.828,334.333,126.962
+13561145,Vector search tests are failing on recall accuracy,08/Dec/23 12:48,2496.383,358.311,14.93,2138.072,334.333,358.311
+13561189,nodetool assassinate may cause thread serialization for that node,08/Dec/23 17:58,809.35,312.462,13.019,496.888,334.333,312.462
+13561395,ForceSnapshot transformations should not be persisted in the local log table,11/Dec/23 13:57,3212.0,348.651,14.527,2863.349,334.333,348.651
+13561398,Reimplement ClusterMetadata::writePlacementAllSettled,11/Dec/23 13:57,2516.167,291.373,12.141,2224.794,334.333,291.373
+13561394,Revisit use of sealed period lookup tables,11/Dec/23 13:57,1440.917,449.356,18.723,991.56,334.333,449.356
+13561396,"Optimisations to PlacementForRange, improve lookup on r/w path",11/Dec/23 13:57,3210.133,313.501,13.063,2896.633,334.333,313.501
+13561466,Don't allow to enable direct i/o with broken kernels,11/Dec/23 22:30,233.467,190.606,7.942,42.86,334.333,190.606
+13561555,OA format serialization/deserialization problem,12/Dec/23 14:13,66.55,249.579,10.399,183.029,334.333,249.579
+13561562,[Analytics] Flaky test: SSTableInputStreamTests#testTimeoutShouldAccountForActivityTime,12/Dec/23 16:28,23.15,366.152,15.256,343.002,334.333,366.152
+13561572,Remove write option VALIDATE_SSTABLES to enforce validation,12/Dec/23 18:10,23.75,344.416,14.351,320.666,334.333,344.416
+13561913,Refactor cqlshmain global constants,14/Dec/23 22:36,1622.1,280.497,11.687,1341.603,334.333,280.497
+13561923,A multi-line comment containing semi colon as the end of line throws error,15/Dec/23 01:18,447.7,210.015,8.751,237.685,334.333,210.015
+13562019,Fix flaky test: org.apache.cassandra.tools.BulkLoaderTest.testBulkLoader_WithArgs1-_jdk17,15/Dec/23 17:01,625.567,519.679,21.653,105.888,334.333,519.679
+13562334,Fix ClusterMetadataUpgradeHarryTest,19/Dec/23 13:37,816.433,199.388,8.308,617.045,334.333,199.388
+13562442,Merkle Tree repair errors,20/Dec/23 10:58,1009.767,263.588,10.983,746.179,334.333,263.588
+13562481,Bring Harry into OSS Cassandra tree,20/Dec/23 14:03,72.25,285.938,11.914,213.688,334.333,285.938
+13562484,Paxos repair failed when upgrading from 3.11.16 to 4.1.3,20/Dec/23 14:54,0.067,172.983,7.208,172.917,334.333,172.983
+13562496,Better handle Spark job timeouts/process killing in Analytics tests,20/Dec/23 17:20,3568.967,208.06,8.669,3360.907,334.333,208.06
+13562518,"""Query start time"" in native transport request threads should be the task enqueue time",20/Dec/23 22:29,3899.15,281.795,11.741,3617.355,334.333,281.795
+13562586,CMS: Additional nodes are not added to CMS,21/Dec/23 10:40,1316.983,224.132,9.339,1092.851,334.333,224.132
+13562587,Test failure: auth_test.TestAuthUnavailable,21/Dec/23 10:41,3980.533,381.764,15.907,3598.77,334.333,381.764
+13562594,CMS: restarting a CMS node with different ip address,21/Dec/23 11:24,770.833,253.565,10.565,517.268,334.333,253.565
+13562626,CMS: Nodes can restart with new ipaddress already defined in the cluster,21/Dec/23 15:29,3045.3,204.633,8.526,2840.667,334.333,204.633
+13562646,[Analytics] Column type mapping error for timestamp type during bulk writes,21/Dec/23 19:41,483.267,433.197,18.05,50.069,334.333,433.197
+13563035,Update cqlsh version in 5.x,27/Dec/23 14:29,1563.167,215.207,8.967,1347.96,334.333,215.207
+13563352,Upgrade Python driver to 3.29.0,02/Jan/24 12:01,413.65,175.72,7.322,237.93,334.333,175.72
+13563385,BLOG - Contributor and townhall replay posts,02/Jan/24 21:01,13.7,152.411,6.35,138.711,334.333,152.411
+13563615,Minor corrections to TCM Implementation documentation,04/Jan/24 17:14,927.667,453.666,18.903,474.001,334.333,453.666
+13563637,Fix some errors in Vector Search docs,04/Jan/24 22:57,1021.717,263.367,10.974,758.35,334.333,263.367
+13563669,Test failure: org.apache.cassandra.fuzz.ring.ClusterMetadataUpgradeHarryTest#simpleUpgradeTest,05/Jan/24 07:12,148.233,353.268,14.719,205.034,334.333,353.268
+13563730,[Analytics] Speed up integration tests,05/Jan/24 17:36,116.15,358.539,14.939,242.389,334.333,358.539
+13563946,(Accord) NPE while trying to serialize FoundKnownMap as value is null half the time but unexpected while serializing,08/Jan/24 20:01,27.9,197.387,8.224,169.487,334.333,197.387
+13564087,StorageService.getRangeToEndpointMap() MBean operation is running into NPE for LocalStrategy keysapces,09/Jan/24 17:21,1745.467,263.832,10.993,1481.635,334.333,263.832
+13564137,[Analytics] Fix bulk writer consistency level validations for blocked instances,10/Jan/24 02:50,20.233,161.075,6.711,140.842,334.333,161.075
+13564202,Release Cassandra 4.1.4,10/Jan/24 14:24,1.217,165.272,6.886,164.055,334.333,165.272
+13564253,org.apache.cassandra.tcm.ClusterMetadataService#commit does not catch up when rejected,10/Jan/24 21:49,1649.933,281.652,11.736,1368.281,334.333,281.652
+13564319,Handle MIN_TOKEN placement correctly,11/Jan/24 09:04,437.967,215.087,8.962,222.88,334.333,215.087
+13564321,Fix tcm startup ExceptionInInitializerError when upgrade from 5.0-beta1 to trunk,11/Jan/24 09:09,172.2,179.399,7.475,7.199,334.333,179.399
+13564380,Mutation.PartitionUpdateCollector#add asserts Partitioner pointers are equal but this may fail during CommitLogReplay for LocalPartitioner,11/Jan/24 17:45,186.817,395.148,16.464,208.331,334.333,395.148
+13564411,Make concurrent_index_builders configurable at runtime,11/Jan/24 19:33,325.9,335.07,13.961,9.17,334.333,335.07
+13564553,NPE in MetaStrategy.java when collecting metrics,12/Jan/24 22:48,134.633,289.599,12.067,154.965,334.333,289.599
+13564693,Improve setup and initialisation of LocalLog/LogSpec,15/Jan/24 09:30,605.35,352.835,14.701,252.515,334.333,352.835
+13564894,[Analytics] Add integration tests using in-jvm-dtest to cover blocklisted instances,16/Jan/24 17:29,28.617,270.914,11.288,242.297,334.333,270.914
+13564926,Allow setting TTL for snapshots created by Analytics bulk reader,16/Jan/24 19:01,246.033,366.78,15.283,120.747,334.333,366.78
+13565013,Fix version in run-external.sh,17/Jan/24 06:03,13.9,152.89,6.37,138.99,334.333,152.89
+13565157,Flaky Host replacement tests and shrink tests,17/Jan/24 22:35,117.583,246.292,10.262,128.709,334.333,246.292
+13565288,WEBSITE - Add Privacy Link to Feather Footer,18/Jan/24 17:00,8391.733,182.765,7.615,8208.968,334.333,182.765
+13565294,AND queries involving both static and regular columns can hide matches from Memtable-attached indexes,18/Jan/24 17:54,262.033,416.635,17.36,154.601,334.333,416.635
+13565333,Test Failure: org.apache.cassandra.simulator.test.HarrySimulatorTest,18/Jan/24 22:17,4535.85,412.627,17.193,4123.223,334.333,412.627
+13565618,NativeTransportEncryptionOptionsTest fails often in CI,22/Jan/24 08:51,6817.283,228.556,9.523,6588.727,334.333,228.556
+13565686,Update rpm and debian shell includes,22/Jan/24 16:32,403.717,120.895,5.037,282.822,334.333,120.895
+13565691,Harry overrides model,22/Jan/24 17:00,1846.2,276.651,11.527,1569.549,334.333,276.651
+13565708,Flaky Host replacement tests and shrink tests (Instance class loader is already closed),22/Jan/24 20:06,530.117,248.824,10.368,281.293,334.333,248.824
+13565827,Accord: Asynchronous reads may be unsafe,23/Jan/24 16:04,3530.1,290.579,12.107,3239.521,334.333,290.579
+13565830,"Expose core_pool_size, max_pool_size and max_tasks_queued in nodetool tpstats / system_views.thread_pools",23/Jan/24 16:16,143.083,543.927,22.664,400.844,334.333,543.927
+13565848,Fix NEWS.txt Compact Storage section,23/Jan/24 19:30,148.15,266.512,11.105,118.362,334.333,266.512
+13565939,Accord: RejectBefore must be up-to-date on joining nodes before ready to coordinate,24/Jan/24 11:10,4660.717,243.322,10.138,4417.395,334.333,243.322
+13565944,Accord: Support for dropping keyspaces and table,24/Jan/24 11:13,7016.217,603.372,25.141,6412.844,334.333,603.372
+13565947,Accord: Fast single-partition reads,24/Jan/24 11:16,838.533,252.063,10.503,586.47,334.333,252.063
+13565952,Accord: More efficient CommandsForKey with transitive dependency elision,24/Jan/24 11:27,838.75,317.962,13.248,520.788,334.333,317.962
+13565963,Accord: Command to Exclude Replicas from Durability Status Coordination,24/Jan/24 11:41,5265.167,278.394,11.6,4986.773,334.333,278.394
+13566052,[Analytics] Fix range split and use open-closed range notation consistently,25/Jan/24 01:35,138.55,186.149,7.756,47.599,334.333,186.149
+13566162,Switch memtable_allocation_type from offheap_objects to heap_buffers in test/conf/cassandra.yaml,25/Jan/24 16:33,144.017,262.19,10.925,118.173,334.333,262.19
+13566189,Test Failure: org.apache.cassandra.index.sai.cql.RandomIntersectionTest.randomIntersectionTest[Small partition restricted high high]-system_keyspace_directory_jdk17,25/Jan/24 19:01,933.15,648.145,27.006,285.005,334.333,648.145
+13566317,Incorrect return value of getMaxTasksQueued in ThreadPoolExecutorPlus,26/Jan/24 12:07,75.3,304.475,12.686,229.175,334.333,304.475
+13566349,[Analytics] Improve logging for bulk writes and on task failures,26/Jan/24 18:28,101.067,282.147,11.756,181.08,334.333,282.147
+13566410,[Analytics] Upgrade to Cassandra 4.0.12 and remove RowBufferMode and BatchSize options,27/Jan/24 19:53,95.017,512.701,21.363,417.684,334.333,512.701
+13566522,Repair causes out of memory,29/Jan/24 13:45,238.017,304.009,12.667,65.993,334.333,304.009
+13566538,Fix a few leftovers from previous versions on the java17.adoc page for 5.0+,29/Jan/24 14:59,8.867,216.38,9.016,207.513,334.333,216.38
+13566572,Analytics writer should support writing UDTs,29/Jan/24 18:59,1533.983,233.108,9.713,1300.875,334.333,233.108
+13566665,Relation and Restriction hierarchies are too complex and error prone,30/Jan/24 10:59,2334.9,248.852,10.369,2086.048,334.333,248.852
+13566761,Test Failure: org.apache.cassandra.distributed.test.RemoveNodeTest.testAbort,30/Jan/24 16:52,304.05,400.41,16.684,96.36,334.333,400.41
+13566762,Test Failure: org.apache.cassandra.fuzz.ring.ConsistentBootstrapTest.coordinatorIsBehindTest,30/Jan/24 16:55,1315.533,433.659,18.069,881.874,334.333,433.659
+13566788,Range movements involving transient replicas must safely enact changes to read and write replica sets,30/Jan/24 21:20,1907.367,290.908,12.121,1616.459,334.333,290.908
+13566887,Improve Could not perform commit after 4089/10 tries log message,31/Jan/24 12:18,1153.6,218.781,9.116,934.819,334.333,218.781
+13566910,Fix serialization version check in InProgressSequences,31/Jan/24 15:00,881.883,223.328,9.305,658.555,334.333,223.328
+13566916,Timeuuid compare is broken,31/Jan/24 15:35,0.767,236.973,9.874,236.206,334.333,236.973
+13566960,Add cli log level to circle config,31/Jan/24 22:23,39.083,199.396,8.308,160.313,334.333,199.396
+13566962,[Analytics] No longer need to synchronize on Schema.instance after Cassandra 4.0.12,31/Jan/24 22:34,0.633,207.318,8.638,206.685,334.333,207.318
+13567008,Cancel Signal when unused in Local Log,01/Feb/24 09:09,1132.667,196.136,8.172,936.53,334.333,196.136
+13567048,Accord: PreLoadContext must properly and consistently support ranges,01/Feb/24 14:06,1371.1,400.239,16.677,970.861,334.333,400.239
+13567142,fix node info NPE when ClusterMetadata is null,02/Feb/24 08:00,4016.5,212.815,8.867,3803.685,334.333,212.815
+13567439,invalid EstimatedHistogramReservoirSnapshot::getValue values due to race condition in DecayingEstimatedHistogramReservoir,05/Feb/24 15:19,5758.45,282.52,11.772,5475.93,334.333,282.52
+13567446,"Expose mode of authentication in system_views.clients, nodetool clientstats, and ClientMetrics",05/Feb/24 15:37,187.683,542.51,22.605,354.826,334.333,542.51
+13567464,Refactor SAI so the selection of the index type is not scattered to multiple places,05/Feb/24 18:34,2061.817,448.59,18.691,1613.227,334.333,448.59
+13567466,Add way for SAI to disable row to token index so internal tables may leverage SAI,05/Feb/24 19:08,527.433,337.154,14.048,190.279,334.333,337.154
+13567473,[Analytics] Use XXHash32 for digest calculation of SSTables,05/Feb/24 19:45,198.033,412.79,17.2,214.757,334.333,412.79
+13567492,WESBITE - Adding blog post,05/Feb/24 22:17,156.0,90.494,3.771,65.506,334.333,90.494
+13567648,"5.0 updates FQL format, but doesn't update version or handle reading old version files",06/Feb/24 18:25,21.3,231.215,9.634,209.915,334.333,231.215
+13567727,Link in docs to Achilles Java Driver links to malicious site,07/Feb/24 10:47,3369.05,168.034,7.001,3201.016,334.333,168.034
+13567815,Startup Validation Failures when Checking Sidecar Connectivity (Analytics),07/Feb/24 23:59,0.183,229.361,9.557,229.178,334.333,229.361
+13568047,Avoid exposing intermediate node state during startup,09/Feb/24 17:18,666.65,306.512,12.771,360.138,334.333,306.512
+13568049,ALTER ROLE WITH LOGIN=FALSE and REVOKE ROLE do not disconnect existing users,09/Feb/24 17:24,8163.3,275.136,11.464,7888.164,334.333,275.136
+13568211,invalid,12/Feb/24 17:35,189.3,135.247,5.635,54.053,334.333,135.247
+13568263,Transformation.Kind should contain an explicit integer id,13/Feb/24 07:22,577.517,296.026,12.334,281.491,334.333,296.026
+13568264,Flush metadata snapshot table on every write,13/Feb/24 07:24,577.5,224.445,9.352,353.055,334.333,224.445
+13568297,deprecate dual ports support (native_transport_port_ssl) ,13/Feb/24 12:42,26.6,291.026,12.126,264.426,334.333,291.026
+13568388,nodetool: group CMS-related commands into one command,14/Feb/24 09:28,710.083,337.252,14.052,372.832,334.333,337.252
+13568437,Rethink dumping of cluster metadata via CMSOperationsMBean,14/Feb/24 14:29,46.283,399.208,16.634,352.925,334.333,399.208
+13568446,Remove all code around native_transport_port_ssl,14/Feb/24 15:40,112.867,265.228,11.051,152.362,334.333,265.228
+13568453,Test Failure: org.apache.cassandra.distributed.test.UpgradeSSTablesTest.truncateWhileUpgrading,14/Feb/24 16:14,496.35,551.453,22.977,55.103,334.333,551.453
+13568523,IndexStatusManager needs to prioritize SUCCESS over UNKNOWN states to maximize availability,15/Feb/24 02:55,3857.8,294.144,12.256,3563.656,334.333,294.144
+13568565,Nodetool import expects directory structure,15/Feb/24 09:48,1847.133,219.82,9.159,1627.313,334.333,219.82
+13568596,Unexpected NullPointerException in ANN+WHERE when adding rows in another partition,15/Feb/24 14:24,336.267,289.533,12.064,46.734,334.333,289.533
+13568627,"(Accord) AsyncChain.flatMap does not begin the result of the flatMap, which causes AsyncLoader to hang in some cases",15/Feb/24 17:59,100.617,209.937,8.747,109.32,334.333,209.937
+13568794,Test Failure: dtest-upgrade.upgrade_tests.upgrade_through_versions_test.*,16/Feb/24 16:23,254.05,210.001,8.75,44.049,334.333,210.001
+13569015,Bug in generate.sh removal of jobs,19/Feb/24 06:31,168.367,152.225,6.343,16.142,334.333,152.225
+13569102,[Analytics] Bulk reader fails to produce a row when regular column values are null,19/Feb/24 18:53,53.417,287.255,11.969,233.839,334.333,287.255
+13569144,delete useless collection:backPressureHosts in the sendToHintedReplicas to improve write performance,20/Feb/24 06:57,50.367,262.078,10.92,211.711,334.333,262.078
+13569178,Skinny dev circle workflow,20/Feb/24 10:13,188.833,167.691,6.987,21.142,334.333,167.691
+13569240,"fix ""if"" condition for mx4j tool in cassandra-env.sh",20/Feb/24 18:40,17.233,128.152,5.34,110.918,334.333,128.152
+13569367,LIST SUPERUSERS cql command,21/Feb/24 15:03,500.983,326.962,13.623,174.021,334.333,326.962
+13569398,[Analytics] Report additional bulk analytics job stats for instrumentation,21/Feb/24 19:51,723.533,343.221,14.301,380.312,334.333,343.221
+13569422,WEBSITE - Link fix for mathematical functions on 5.0 landing page,22/Feb/24 00:14,35.317,126.32,5.263,91.004,334.333,126.32
+13569456,expired data in sstable not remove,22/Feb/24 07:14,1.3,154.397,6.433,153.097,334.333,154.397
+13569473,Fix Git repository links,22/Feb/24 09:31,29.3,139.339,5.806,110.039,334.333,139.339
+13569591,Add certificate expiry check to start up validations done in Cassandra Analytics library,23/Feb/24 06:09,304.4,165.935,6.914,138.465,334.333,165.935
+13569660,Fix concurrent access of ClientWarn causing AIOBE for SELECT WHERE IN queries with multiple coordinator-local partitions,23/Feb/24 15:23,139.8,289.65,12.069,149.85,334.333,289.65
+13569685,Clean up KeyRangeIterator classes,23/Feb/24 22:04,961.067,304.949,12.706,656.118,334.333,304.949
+13569863,Read repair through Accord needs to only route the read repair through Accord if the range is actually migrated/running on Accord,26/Feb/24 16:15,4081.033,256.796,10.7,3824.237,334.333,256.796
+13569881,Batch log doesn't write through Accord during Accord migration,26/Feb/24 19:13,4078.067,296.2,12.342,3781.867,334.333,296.2
+13569882,Hint delivery doesn't write through Accord,26/Feb/24 19:14,4078.05,297.053,12.377,3780.997,334.333,297.053
+13569883,When transitioning to Accord migration it's not safe to read immediately using Accord due to concurrent non-serial writes,26/Feb/24 19:17,6261.233,325.73,13.572,5935.503,334.333,325.73
+13569884,Non-serial reads/range reads need to be done through Accord for Accord to support async apply/commit,26/Feb/24 19:18,6283.967,310.634,12.943,5973.333,334.333,310.634
+13569886,Accord barriers need to handle racing with topology changes,26/Feb/24 19:24,4077.9,373.624,15.568,3704.276,334.333,373.624
+13569887,Non-serial reads need to handle racing with Accord topology changes,26/Feb/24 19:26,8096.15,311.474,12.978,7784.676,334.333,311.474
+13569889,Non-serial writes can race with Accord topology changes,26/Feb/24 19:28,4077.833,299.364,12.473,3778.469,334.333,299.364
+13569898,Update access of ClearSnapshotStrategy,26/Feb/24 21:07,1.783,414.055,17.252,412.271,334.333,414.055
+13569905,AccordRepairJob should be async like CassandraRepairJob,26/Feb/24 22:11,833.967,312.104,13.004,521.863,334.333,312.104
+13570019,"Cassandra 4.1.4 floods logs with ""Completed 0 uncommitted paxos instances for""",27/Feb/24 14:44,2490.517,150.192,6.258,2340.324,334.333,150.192
+13570021,Test Failure: dtest-offheap.snapshot_test.TestSnapshot.test_basic_snapshot_and_restore,27/Feb/24 14:57,2.033,233.107,9.713,231.073,334.333,233.107
+13570064,Register the measurements of the bootstrap as Dropwizard metrics,27/Feb/24 19:41,356.6,481.655,20.069,125.055,334.333,481.655
+13570184,CommitlogArchiver only has granularity to seconds for restore_point_in_time,28/Feb/24 16:00,4802.467,359.977,14.999,4442.49,334.333,359.977
+13570210,Support building with JDK17,28/Feb/24 18:57,0.45,261.298,10.887,260.848,334.333,261.298
+13570226,Hygiene updates for warnings and pytests,28/Feb/24 20:55,2052.467,185.24,7.718,1867.227,334.333,185.24
+13570357,[Analytics] Use constant reference time during bulk read process,29/Feb/24 18:24,120.717,295.398,12.308,174.681,334.333,295.398
+13570470,Enabling remote JMX fails to start,01/Mar/24 12:17,80.033,174.289,7.262,94.255,334.333,174.289
+13570529,Revert switch to approximate time in Dispatcher to avoid mixing with nanoTime() in downstream timeout calculations,01/Mar/24 22:47,143.6,302.324,12.597,158.724,334.333,302.324
+13570563,Create Trigger is not working on 4.x version cassandra,02/Mar/24 20:42,39.667,267.283,11.137,227.617,334.333,267.283
+13570719,invalid,04/Mar/24 18:11,6.233,203.413,8.476,197.18,334.333,203.413
+13570953,Minor bugs in generate.sh -d,06/Mar/24 09:07,334.067,154.186,6.424,179.881,334.333,154.186
+13570959,test_complementary_deletion_with_limit_on_partition_key_column_with_empty_partitions fails with SAI,06/Mar/24 10:05,2.65,543.78,22.657,541.13,334.333,543.78
+13571121,Fix tests to work with ULID SSTable identifiers to enable uuid_sstable_identifiers_enabled in cassandra-latest.yaml,07/Mar/24 09:28,123.4,315.129,13.13,191.729,334.333,315.129
+13571178,SAI does not index empty bytes even for types that allow empty bytes as a valid input,07/Mar/24 17:22,359.633,343.886,14.329,15.747,334.333,343.886
+13571270,Test failure: org.apache.cassandra.fuzz.ring.ConsistentBootstrapTest.coordinatorIsBehindTest,08/Mar/24 07:55,318.55,262.159,10.923,56.391,334.333,262.159
+13571435,Test Failure: configuration_test.TestConfiguration.test_change_durable_writes,11/Mar/24 07:24,79.733,274.106,11.421,194.373,334.333,274.106
+13571672,"Deprecate Python 3.7 and earlier, but allow cqlsh to run with Python 3.6+",12/Mar/24 20:50,176.0,186.155,7.756,10.155,334.333,186.155
+13571871,python dtest packages should pin versions,14/Mar/24 10:41,96.6,188.265,7.844,91.665,334.333,188.265
+13571872,TestMultiDCWriteFailures doesn't test versions past 4.0.x,14/Mar/24 10:48,4.383,192.908,8.038,188.524,334.333,192.908
+13571962,Commitlog with direct io fails test_change_durable_writes,14/Mar/24 22:23,253.233,353.036,14.71,99.803,334.333,353.036
+13571965,CEP-15 (C*) Integrate accord with repair,14/Mar/24 22:47,983.033,959.182,39.966,23.852,334.333,959.182
+13572028,Fix cqlsh_tests/test_cqlsh.py,15/Mar/24 11:43,5.633,151.132,6.297,145.499,334.333,151.132
+13572043,system_views.settings incorrectly handle array types,15/Mar/24 12:12,97.9,167.852,6.994,69.952,334.333,167.852
+13572133,Do not go to disk to get HintsStore.getTotalFileSize,16/Mar/24 20:30,209.083,518.935,21.622,309.851,334.333,518.935
+13572264,Fix type issues and provide tests for type compatibility between 4.1 and 5.0,18/Mar/24 16:07,738.967,197.681,8.237,541.286,334.333,197.681
+13572394,The repository 'https://debian.cassandra.apache.org 311x Release' does not have a Release file.,19/Mar/24 10:50,3.4,183.223,7.634,179.823,334.333,183.223
+13572704,Simplify metadata log implementation using custom partitioner,20/Mar/24 14:26,521.717,309.825,12.909,211.892,334.333,309.825
+13572742,Add support for providing nvdDatafeedUrl to OWASP,20/Mar/24 22:00,46.883,357.04,14.877,310.156,334.333,357.04
+13572802,if max_hints_size_per_host < max_hints_file_size then it will write hints after max_hints_size_per_host is reached,21/Mar/24 09:42,99.9,372.449,15.519,272.549,334.333,372.449
+13572825,enrich system_views.pending_hints with hints sizes,21/Mar/24 12:57,477.75,278.876,11.62,198.874,334.333,278.876
+13572982,Ensure snitches always defer to ClusterMetadata,22/Mar/24 16:11,6455.333,284.571,11.857,6170.763,334.333,284.571
+13573007,Guardrail to warn clients about possible transient incorrect responses for filtering queries against multiple mutable columns,22/Mar/24 18:59,290.833,325.916,13.58,35.082,334.333,325.916
+13573011,decommissioned nodes show as UNREACHABLE in describecluster afterward,22/Mar/24 19:16,1.967,300.973,12.541,299.007,334.333,300.973
+13573367,Optionally fail writes when SAI refuses to index a term value exceeding a configured maximum size,26/Mar/24 16:36,527.967,377.576,15.732,150.391,334.333,377.576
+13573371,Optimize I/O during table scans,26/Mar/24 17:18,1057.233,293.744,12.239,763.489,334.333,293.744
+13573374,Hints not stored after node goes down for the second time,26/Mar/24 17:30,232.383,195.858,8.161,36.525,334.333,195.858
+13573432,Add properties for redirecting build-resolve to mirrors,26/Mar/24 21:34,19.417,212.234,8.843,192.818,334.333,212.234
+13573436,ResultRetriever should batch clusterings/rows during SAI post-filtering reads,26/Mar/24 23:27,5445.267,355.543,14.814,5089.723,334.333,355.543
+13573536,support legacy [plain_text_auth] section in credentials file removed unintentionally,27/Mar/24 13:55,1147.917,348.366,14.515,799.55,334.333,348.366
+13573668,PropertyFileSnitchTest overwrites test/conf/cassandra-topology.properties,28/Mar/24 10:41,147.283,203.744,8.489,56.461,334.333,203.744
+13573768,(Accord) Cassandra bootstrap no longer using the range txn and instead uses the sync point empty txn for reads,28/Mar/24 21:56,91.4,243.421,10.143,152.021,334.333,243.421
+13573878,Test failure: org.apache.cassandra.tcm.DiscoverySimulationTest,29/Mar/24 16:52,6332.167,331.439,13.81,6000.727,334.333,331.439
+13573908,[Analytics] Fix bulk reads of multiple tables that potentially have the same data file name,29/Mar/24 22:41,68.517,185.464,7.728,116.948,334.333,185.464
+13574074,"Getting tons of msgs ""Failed to get peer certificates for peer /x.x.x.x:45796"" when require_client_auth is set to false",31/Mar/24 22:34,89.483,479.245,19.969,389.762,334.333,479.245
+13574349,[Analytics] Refactor Cassandra bridge,02/Apr/24 20:18,3.15,262.45,10.935,259.3,334.333,262.45
+13574350,When jvm-dtest is shutting down an instance TCM retries block the shutdown causing the test to fail,02/Apr/24 20:20,377.767,228.381,9.516,149.386,334.333,228.381
+13574493,Use Transformation.Kind.id in local and distributed log tables,03/Apr/24 15:37,206.917,269.321,11.222,62.404,334.333,269.321
+13574497,Raise priority of TCM internode messages during critical operations,03/Apr/24 16:14,782.983,358.04,14.918,424.944,334.333,358.04
+13574506,[Analytics] Migrate remaining integration tests to the single dtest cluster per class model,03/Apr/24 17:27,0.683,388.146,16.173,387.463,334.333,388.146
+13574650,Optionally avoid hint transfer during decommission - port from 5.0,04/Apr/24 15:07,101.483,340.165,14.174,238.681,334.333,340.165
+13574671,Optionally enable TLS in the server and client for Analytics testing,04/Apr/24 17:37,99.95,315.562,13.148,215.612,334.333,315.562
+13574672,Typo in Cassandra Testing Webpage,04/Apr/24 17:49,1.933,251.231,10.468,249.297,334.333,251.231
+13574674,[Analytics] Use a classloader to isolate in-jvm dtest classes in integration test,04/Apr/24 17:51,5.467,247.107,10.296,241.64,334.333,247.107
+13574692,Latency regression on 4.1 comparing to 4.0,04/Apr/24 18:38,164.017,152.77,6.365,11.246,334.333,152.77
+13574705,Allow operators to disable the execution of triggers,04/Apr/24 21:38,275.75,304.583,12.691,28.833,334.333,304.583
+13574821,Unbounded queues in native transport requests lead to node instability,05/Apr/24 20:11,1333.417,208.614,8.692,1124.803,334.333,208.614
+13574824,Running with default configuration OOMs under light load,05/Apr/24 21:07,720.4,316.042,13.168,404.358,334.333,316.042
+13574949,Honour previous parameter defaults between builds in Jenkinsfile,08/Apr/24 07:15,148.2,271.01,11.292,122.81,334.333,271.01
+13574977,Unicode Code Points incorrectly sized in protocol response,08/Apr/24 11:20,7691.2,202.151,8.423,7489.049,334.333,202.151
+13575014,Test Failure: test_assassinate_valid_node,08/Apr/24 16:35,235.917,194.387,8.099,41.529,334.333,194.387
+13575038,Vector search should be able to restrict on clustering keys when filtering isn't required,08/Apr/24 22:08,48.35,341.372,14.224,293.022,334.333,341.372
+13575167,Add format_bytes and format_time functions,09/Apr/24 11:56,6957.4,269.421,11.226,6687.979,334.333,269.421
+13575360,Test failure: rebuild_test.TestRebuild.test_resumable_rebuild,10/Apr/24 14:35,1708.283,299.359,12.473,1408.924,334.333,299.359
+13575385,Test failure: org.apache.cassandra.cql3.validation.operations.DropRecreateAndRestoreTest.testCreateWithIdRestore,10/Apr/24 16:42,6.0,510.656,21.277,504.656,334.333,510.656
+13575401,CCM nodes share the same environment variable map breaking upgrade tests,10/Apr/24 19:53,140.483,245.134,10.214,104.651,334.333,245.134
+13575465,Website - Download section - Update / remove EOL dates,11/Apr/24 11:17,2402.983,275.881,11.495,2127.102,334.333,275.881
+13575556,"ShallowIndexedEntry scenario: the same IndexInfo is read multiple times, per every read row",11/Apr/24 20:18,595.217,456.868,19.036,138.349,334.333,456.868
+13575729,Standalone jenkinsfile first round bug fixes,13/Apr/24 13:59,307.7,484.346,20.181,176.646,334.333,484.346
+13575907,prepare_release.sh should check for mvn,15/Apr/24 17:00,19.083,206.963,8.623,187.88,334.333,206.963
+13576091,[Analytics] Support bulk write via S3,16/Apr/24 18:30,148.267,349.69,14.57,201.423,334.333,349.69
+13576162,SIGSEGV on Cassandra v4.1.4,17/Apr/24 07:52,461.867,125.636,5.235,336.231,334.333,125.636
+13576202,JSON encoded timestamp value does not always match non-JSON encoded value,17/Apr/24 10:53,132.65,190.3,7.929,57.65,334.333,190.3
+13576268,Minimize the heap consumption when registering metrics,17/Apr/24 20:31,312.033,287.734,11.989,24.3,334.333,287.734
+13576406,Avoid ConcurrentModificationException when removing metrics from CassandraMetricsRegistry,18/Apr/24 16:23,288.5,279.125,11.63,9.375,334.333,279.125
+13576420,Test failure: org.apache.cassandra.db.ImportTest flakiness,18/Apr/24 18:30,326.9,403.268,16.803,76.368,334.333,403.268
+13576569,"Queries are not visible to the ""system_views.queries"" virtual table at the coordinator level",19/Apr/24 20:07,287.717,341.796,14.242,54.079,334.333,341.796
+13576592,Concurrent equivalent schema updates lead to unresolved disagreement,20/Apr/24 01:11,260.883,420.411,17.517,159.527,334.333,420.411
+13576763,Add nodetool command to unregister LEFT nodes,22/Apr/24 13:19,263.95,217.321,9.055,46.629,334.333,217.321
+13576949,[Analytics] Consume new Sidecar client API to stream SSTables,23/Apr/24 17:00,2.867,277.664,11.569,274.797,334.333,277.664
+13576992,Glossary labeled as DataStax glossary,24/Apr/24 00:36,2028.017,162.852,6.785,1865.165,334.333,162.852
+13577077,Remove leftover period column from system.metadata_snapshots,24/Apr/24 14:26,17.133,250.744,10.448,233.611,334.333,250.744
+13577118,Improve migration to incremental repair,24/Apr/24 19:54,4893.283,418.192,17.425,4475.092,334.333,418.192
+13577266,MarshalException when migrate data from 2.2.19 to 3.11.17,25/Apr/24 19:55,1.333,257.552,10.731,256.219,334.333,257.552
+13577353,Expand CREATE TABLE CQL on a coordinating node before submitting to CMS,26/Apr/24 11:56,650.85,294.468,12.27,356.382,334.333,294.468
+13577684,Remove unused config params for out of range token requests,30/Apr/24 08:01,383.4,246.083,10.253,137.317,334.333,246.083
+13577713,Resolve the oldest hints just from descriptors and current writer if available,30/Apr/24 11:28,58.433,193.472,8.061,135.039,334.333,193.472
+13577752,Test failure: test_change_durable_writes,30/Apr/24 13:51,6077.967,319.742,13.323,5758.225,334.333,319.742
+13577763,Test Failure: jvm-dtest-upgrade failing on ClassNotFoundException IsolatedExecutor,30/Apr/24 14:56,6115.667,313.672,13.07,5801.995,334.333,313.672
+13577822,Add support for BETWEEN operator,01/May/24 07:17,872.733,509.495,21.229,363.239,334.333,509.495
+13577844,Accord: NPE in RangeDeps.forEach,01/May/24 15:53,0.317,208.683,8.695,208.366,334.333,208.683
+13577858,Fix building debian packages,01/May/24 18:47,19.05,127.336,5.306,108.286,334.333,127.336
+13577868,Compaction double reads every chunk,01/May/24 21:42,188.75,238.513,9.938,49.763,334.333,238.513
+13577907,flaky IntersectFilteringQueryTest,02/May/24 09:13,9.583,245.746,10.239,236.163,334.333,245.746
+13577956,Add ClusterMetadata.metadataIdentifier to GossipDigestSyn messages,02/May/24 14:37,17.8,271.809,11.325,254.009,334.333,271.809
+13577959,Add java version to prepare_release.sh human check step,02/May/24 14:58,2.55,268.327,11.18,265.777,334.333,268.327
+13578039,Merge pre-existing schema with the system defined one during upgrade,03/May/24 08:23,70.733,271.487,11.312,200.754,334.333,271.487
+13578084,Integrate with the latest sidecar client,03/May/24 16:18,0.917,240.061,10.003,239.144,334.333,240.061
+13578094,Paxos may re-distribute stale commits that predate a collectable tombstone,03/May/24 17:13,932.4,345.25,14.385,587.15,334.333,345.25
+13578112,Accord: Need to simulate Cassandra Journal in Accord BurnTest to detect issues earlier before they are seen in Cassandra,03/May/24 21:35,283.483,347.15,14.465,63.666,334.333,347.15
+13578114,Enforce contract for internal metrics naming,03/May/24 21:52,116.167,491.982,20.499,375.815,334.333,491.982
+13578343,Refactor ColumnCondition post CASSANDRA-19341,06/May/24 20:43,1907.733,276.439,11.518,1631.294,334.333,276.439
+13578507,Test failure: gossip_test.TestGossip::test_2dc_parallel_startup,07/May/24 20:48,1050.483,320.781,13.366,729.703,334.333,320.781
+13578508,Test failure: org.apache.cassandra.distributed.test.ClearSnapshotTest.clearSnapshotSlowTest-_jdk17,07/May/24 20:52,1053.5,587.172,24.465,466.328,334.333,587.172
+13578668,[Analytics] NullPointerException when reading static column with null values,08/May/24 23:53,44.4,239.707,9.988,195.307,334.333,239.707
+13578759,Correct testing instructions on the website,09/May/24 14:16,1.517,214.624,8.943,213.108,334.333,214.624
+13578775,Upgrade from 4.1.4 to 5.0 crashes with CorruptSSTableException,09/May/24 16:31,0.2,246.832,10.285,246.632,334.333,246.832
+13578860,wrap tracing logs in isTraceEnabled across the codebase,10/May/24 10:22,484.45,199.624,8.318,284.826,334.333,199.624
+13578951,[Analytics] Improve test coverage for downed instances,11/May/24 13:50,28.767,425.403,17.725,396.636,334.333,425.403
+13579341,Fix CCM for Cassandra 5.0 and add arg to the command line which let the user explicitly select JVM,15/May/24 08:50,119.75,176.387,7.349,56.637,334.333,176.387
+13579539,LWT conditions behavior on collections is inconsistent,16/May/24 14:27,1005.283,309.121,12.88,696.162,334.333,309.121
+13579659,Enhance documentation on storage engine with leading summary,17/May/24 12:43,5522.95,378.868,15.786,5144.082,334.333,378.868
+13579705,Accord barriers/inclusive sync points cause failures in BurnTest,17/May/24 19:18,333.267,217.478,9.062,115.789,334.333,217.478
+13579713,IndexOutOfBoundsException while serializing CommandsForKey,17/May/24 20:47,1.55,237.255,9.886,235.705,334.333,237.255
+13579718,deterministic token allocation combined with slow gossip propogation can lead to data loss,17/May/24 22:27,0.417,317.668,13.236,317.251,334.333,317.668
+13579748,Mismatch of number of args of String.format() in three classes,18/May/24 12:47,45.217,401.53,16.73,356.313,334.333,401.53
+13579864,Flaky test: StartupChecksTest#testKernelBug1057843Check() on Non-Linux OS,20/May/24 14:48,3.15,190.416,7.934,187.266,334.333,190.416
+13579883,add absurdfarce's gpg key to project's KEYS file,20/May/24 22:28,0.067,75.811,3.159,75.744,334.333,75.811
+13579913,CCM wrongly interprets CASSANDRA_USE_JDK11 for Cassandra 4.x,21/May/24 06:57,76.033,172.431,7.185,96.398,334.333,172.431
+13579987,idealCLWriteLatency metric reports the worst response time instead of the time when ideal CL is satisfied,21/May/24 14:27,2213.7,247.017,10.292,1966.683,334.333,247.017
+13580122,Revisit disabling chronicle analytics,22/May/24 13:57,484.267,166.969,6.957,317.297,334.333,166.969
+13580178,Test failure: replace_address_test.py::TestReplaceAddress::test_restart_failed_replace,23/May/24 00:35,372.8,183.202,7.633,189.598,334.333,183.202
+13580397,trunk fails to start,24/May/24 18:43,1516.367,204.943,8.539,1311.423,334.333,204.943
+13580558,Accord Journal Determinism: PreAccept replay stability ,27/May/24 12:58,96.917,420.009,17.5,323.093,334.333,420.009
+13580742,update deps in netbeans project file (2024-05),28/May/24 21:01,12.233,170.589,7.108,158.356,334.333,170.589
+13580767,SIGSEGV originating in Paxos V2 Scheduled Task,29/May/24 01:04,808.55,222.234,9.26,586.316,334.333,222.234
+13580933,Audit Log entries are missing identity for mTLS connections,29/May/24 21:11,288.433,225.269,9.386,63.165,334.333,225.269
+13581036,Add documentation about logging on the website,30/May/24 14:51,6.15,300.87,12.536,294.72,334.333,300.87
+13581062,Nodetool tablestats: add keyspace space used,30/May/24 18:50,3124.833,626.57,26.107,2498.263,334.333,626.57
+13581196,CEP-15: (Accord) Bootstrap's LocalOnly txn can not be recreated from SerializerSupport,31/May/24 17:36,410.45,335.921,13.997,74.529,334.333,335.921
+13581197,Avoid streams in the common case for UpdateTransaction creation,31/May/24 17:53,478.65,367.588,15.316,111.062,334.333,367.588
+13581292,Stream processing for StorageProxy::updateCoordinatorWriteLatencyTableMetric,02/Jun/24 16:25,90.483,644.235,26.843,553.751,334.333,644.235
+13581452,Add per type max size guardrails,03/Jun/24 22:07,6214.383,422.568,17.607,5791.815,334.333,422.568
+13581578,Stream processing for SimpleRestriction::bindAndGetClusteringElements,04/Jun/24 20:53,42.633,375.352,15.64,332.718,334.333,375.352
+13581592,Debian repository is missing 3.11.17 package,05/Jun/24 02:33,11.35,84.052,3.502,72.702,334.333,84.052
+13581647,Custom SSLFactory for jmx,05/Jun/24 11:58,3907.8,354.223,14.759,3553.577,334.333,354.223
+13581683,Investigate dtest timeouts after CASSANDRA-19534,05/Jun/24 16:29,141.533,190.107,7.921,48.573,334.333,190.107
+13581710,nodetool Docs missing titles,05/Jun/24 20:00,5052.783,496.826,20.701,4555.957,334.333,496.826
+13581722,Add auto_hints_cleanup_enabled to web documentation,05/Jun/24 21:50,1051.667,306.161,12.757,745.506,334.333,306.161
+13581827,ApplyThenWaitUntilApplied supplies wrong epoch for executeAtEpoch,06/Jun/24 16:51,793.767,227.654,9.486,566.113,334.333,227.654
+13581837,SAI support for BETWEEN operator,06/Jun/24 19:07,2182.05,442.76,18.448,1739.29,334.333,442.76
+13581959,ClassCastException on selection with where clause from system.local_metadata_log,07/Jun/24 14:06,120.45,247.058,10.294,126.608,334.333,247.058
+13581985,Relax slow_query_log_timeout for MultiNodeSAITest,07/Jun/24 18:44,93.6,297.78,12.407,204.18,334.333,297.78
+13582113,Make Accord timestamps strictly monotonic,10/Jun/24 08:48,673.233,388.743,16.198,284.49,334.333,388.743
+13582147,Accord Journal Simulation: Add instrumentation for Semaphore,10/Jun/24 14:18,1048.2,540.166,22.507,508.034,334.333,540.166
+13582268,Test failure: materialized_views_test.py::TestMaterializedViews::test_rename_column_atomicity,11/Jun/24 13:46,189.333,231.481,9.645,42.148,334.333,231.481
+13582575,Test failure: largecolumn_test.TestLargeColumn,13/Jun/24 15:49,2715.733,230.509,9.605,2485.225,334.333,230.509
+13582620,UnsupportedOperationException is thrown when no space for LCS,14/Jun/24 00:30,451.7,165.952,6.915,285.748,334.333,165.952
+13582688,Reconfigure CMS after move/bootstrap/replacement,14/Jun/24 11:33,427.517,245.31,10.221,182.206,334.333,245.31
+13582805,Remove sid from bullseye docker images,16/Jun/24 14:41,457.85,315.638,13.152,142.212,334.333,315.638
+13582885,Always repair the full range when repairing system_cluster_metadata,17/Jun/24 12:54,554.2,317.203,13.217,236.997,334.333,317.203
+13582886,Avoid ClassCastException when verifying tables with reversed partitioner,17/Jun/24 12:57,554.167,258.425,10.768,295.742,334.333,258.425
+13582887,Ignore repair requests for system_cluster_metadata,17/Jun/24 12:59,554.133,274.357,11.432,279.776,334.333,274.357
+13582889,Disallow denylisting keys in system_cluster_metadata,17/Jun/24 13:00,554.133,207.426,8.643,346.707,334.333,207.426
+13582888,Fix gossip status after replacement,17/Jun/24 13:00,554.133,168.35,7.015,385.783,334.333,168.35
+13582898,Use table-specific partitioners during Paxos repair,17/Jun/24 13:42,553.383,287.703,11.988,265.681,334.333,287.703
+13582968,[Analytics] Invalid mapping when timestamp is used as a partition key during bulk writes,17/Jun/24 23:43,70.033,317.136,13.214,247.102,334.333,317.136
+13583063,CEP-15 (C*): Don't run incremental repairs for accord only repairs,18/Jun/24 15:19,3.0,384.413,16.017,381.413,334.333,384.413
+13583095,CEP-15: (Accord) SyncPoint timeouts become a Exhausted rather than a Timeout and doesn’t get retried,18/Jun/24 20:30,3.0,218.683,9.112,215.683,334.333,218.683
+13583098,"CEP-15: (Accord) When nodes are removed from a cluster, need to update topology tracking to avoid being blocked",18/Jun/24 20:54,311.4,461.636,19.235,150.236,334.333,461.636
+13583292,Accord Journal: Periodic Commit Log Mode,20/Jun/24 10:04,0.033,258.423,10.768,258.39,334.333,258.423
+13583976,[Analytics] Bulk writer fails validation stage when writing to a cluster using RandomPartitioner,26/Jun/24 22:27,24.4,376.632,15.693,352.232,334.333,376.632
+13584033,Improve debug around paused and disabled compaction,27/Jun/24 10:16,6.617,276.252,11.51,269.635,334.333,276.252
+13584214,Cannot correctly create keyspace statement with replication during schemaChange,28/Jun/24 21:36,81.55,423.722,17.655,342.172,334.333,423.722
+13584389,Batchlog and hint replay have timestamps replaced by Accord,01/Jul/24 15:51,1057.417,353.103,14.713,704.313,334.333,353.103
+13584393,Accord migration mode FULL always runs with interop,01/Jul/24 17:19,1055.85,316.653,13.194,739.197,334.333,316.653
+13584409,Update dependency-check library to version 10.0.0,01/Jul/24 19:53,2.7,248.079,10.337,245.379,334.333,248.079
+13584410,Move bcprov-jdk18on-1.76.jar to build deps,01/Jul/24 19:59,35.55,176.699,7.362,141.149,334.333,176.699
+13584519,Accord migration and interop correctness,02/Jul/24 14:59,1034.283,346.149,14.423,688.134,334.333,346.149
+13584565,Update CQLSH website documentation to remove Python 2.7 reference,03/Jul/24 02:51,206.533,205.547,8.564,0.986,334.333,205.547
+13584596,Invalid schema.cql created by snapshot after dropping more than one field,03/Jul/24 09:40,167.833,338.865,14.119,171.032,334.333,338.865
+13584673,[Analytics] Refactor Analytics to move standalone code into common module with minimal dependencies,03/Jul/24 21:18,216.683,318.098,13.254,101.415,334.333,318.098
+13584727,ALTER USER | ROLE IF EXISTS creates a user / role if it does not exist,04/Jul/24 11:58,123.65,171.765,7.157,48.115,334.333,171.765
+13584786,IllegalStateException when query on table having static columns during the Cassandra cluster upgrade from 3.11.4 to 4.0.11,05/Jul/24 03:57,116.15,198.861,8.286,82.711,334.333,198.861
+13584815,Debian packaging fails after openjdk-8* and java8* removed from bullseye,05/Jul/24 11:39,4.65,132.884,5.537,128.234,334.333,132.884
+13584821,Not getting responses with concurrent stream IDs in native protocol v5,05/Jul/24 12:16,117.4,198.69,8.279,81.29,334.333,198.69
+13584857,Coordinator read latency metrics are inflated for some queries,05/Jul/24 17:26,111.067,354.248,14.76,243.181,334.333,354.248
+13584981,Accord Journal / Determinism: Store intermediate Command states in the log,08/Jul/24 09:50,1007.983,211.348,8.806,796.635,334.333,211.348
+13585027, Accord Journal / Determinism: Load Command states from the log,08/Jul/24 14:23,881.483,211.046,8.794,670.438,334.333,211.046
+13585035,Accord: CommandsForKey should self-prune,08/Jul/24 15:39,763.833,403.461,16.811,360.373,334.333,403.461
+13585050,"CEP-15 (Accord): When starting a transaction in a table where Accord is not enabled, should fail fast rather than fail with lack of ranges",08/Jul/24 17:23,364.15,303.244,12.635,60.906,334.333,303.244
+13585338,"When JVM dtest is shutting down, if a new epoch is being committed the node is unable to shut down",10/Jul/24 15:59,194.4,174.648,7.277,19.752,334.333,174.648
+13585352,Implement dictionary lookup for CassandraPasswordValidator,10/Jul/24 18:57,111.217,463.975,19.332,352.759,334.333,463.975
+13585512,Fix storage_compatibility_mode and startup_checks documentation,11/Jul/24 23:01,89.267,520.011,21.667,430.745,334.333,520.011
+13585515,nodetool assassinate of a CMS voting member should be allowed and should remove it from the CMS group,12/Jul/24 00:18,1134.45,209.17,8.715,925.28,334.333,209.17
+13585516,CEP-15: (Accord) sequence EpochReady.coordinating to allow syncComplete to be learned from newer epochs,12/Jul/24 00:19,1871.1,295.488,12.312,1575.612,334.333,295.488
+13585634,NodeTool gcstats should have JSON / YAML output option,12/Jul/24 16:40,1970.283,249.92,10.413,1720.364,334.333,249.92
+13585742,[Analytics] Deprecate option SIDECAR_INSTANCES and replace with SIDECAR_CONTACT_POINTS,13/Jul/24 20:51,79.883,897.678,37.403,817.795,334.333,897.678
+13585887,Update Docs page for 3rd Party Plugins ,16/Jul/24 00:13,4786.8,286.364,11.932,4500.436,334.333,286.364
+13586047,[Analytics] Bump Cassandra Sidecar version to fix build issue,16/Jul/24 21:31,0.833,181.469,7.561,180.636,334.333,181.469
+13586165,[Analytics] Split out BufferingInputStream stats into separate interface,17/Jul/24 17:10,4.333,391.05,16.294,386.716,334.333,391.05
+13586264,direct IO support is always evaluated to false upon the very first start of a node,18/Jul/24 12:53,419.35,160.733,6.697,258.617,334.333,160.733
+13586271,Illegal access warning logs visible on bin/tools invocations,18/Jul/24 13:52,121.133,222.596,9.275,101.463,334.333,222.596
+13586285,UDT rejects UDT literals when the column is clustering and reverse order,18/Jul/24 16:28,2661.433,303.54,12.647,2357.894,334.333,303.54
+13586286,Host replacements no longer fully populate system.peers table,18/Jul/24 16:47,308.633,192.905,8.038,115.729,334.333,192.905
+13586288,In-jvm dtest to detect InstanceClassLoaderLeaks,18/Jul/24 17:12,1468.2,335.217,13.967,1132.983,334.333,335.217
+13586341,Possible memory leak in BTree.FastBuilder ,19/Jul/24 07:48,1425.667,201.593,8.4,1224.073,334.333,201.593
+13586524,Remove centos7 (and use vault mirror for ant-junit rpm download),22/Jul/24 11:28,6.767,160.494,6.687,153.727,334.333,160.494
+13586554,Simplify and deduplicate Harry ModelChecker,22/Jul/24 16:10,687.567,449.046,18.71,238.521,334.333,449.046
+13586556,Add an ability to reconstruct arbitrary epoch state from the log to TCM,22/Jul/24 16:12,857.583,287.276,11.97,570.308,334.333,287.276
+13586558,"[Analytics] Remove other uses of Apache Commons Lang for hashcodes, equality and random string generation",22/Jul/24 16:29,4.167,282.211,11.759,278.044,334.333,282.211
+13586561,Allow configuring log format for Audit Logs,22/Jul/24 17:52,52.2,257.484,10.729,205.284,334.333,257.484
+13586594,[Analytics] Split the Cassandra type logic out from CassandraBridge so it can be utilized without the Spark dependency.,22/Jul/24 23:57,89.483,283.999,11.833,194.516,334.333,283.999
+13586695,NPE on Directory access during Memtable flush fails ShortPaxosSimulationTest,23/Jul/24 15:41,375.833,334.146,13.923,41.688,334.333,334.146
+13586838,Update Drivers subproject internal docs,24/Jul/24 18:43,710.517,388.117,16.172,322.399,334.333,388.117
+13586840,Add .asf.yml and GH to ML connections,24/Jul/24 18:44,357.35,209.575,8.732,147.775,334.333,209.575
+13586850,Enhance CQLSSTableWriter to notify clients on sstable production,24/Jul/24 22:14,2904.833,330.591,13.775,2574.243,334.333,330.591
+13586968,Harry Simulation test halts the JVM when errors are detected which loose all history in CI,25/Jul/24 17:27,4.683,142.109,5.921,137.426,334.333,142.109
+13587050,Flakey test org.apache.cassandra.distributed.test.TransientRangeMovement2Test#testMoveForward,26/Jul/24 17:41,278.067,348.826,14.534,70.759,334.333,348.826
+13587051,Flakey test upgrade_tests.upgrade_through_versions_test.TestProtoV3Upgrade_AllVersions_EndsAt_Trunk_HEAD#test_rolling_upgrade,26/Jul/24 17:44,157.3,378.17,15.757,220.87,334.333,378.17
+13587219,Accord: ExclusiveSyncPoints should execute on all intersecting epochs,29/Jul/24 15:25,3066.15,292.815,12.201,2773.335,334.333,292.815
+13587251,[Analytics] Stream sstable eagerly when bulk writing to allow reclaiming local disk space,29/Jul/24 21:29,218.567,341.996,14.25,123.429,334.333,341.996
+13587348,[Analytics] Improve the core bulk reader test system to match actual and expected rows by concatenating the partition keys with the serialized hex string instead of utf-8 string,30/Jul/24 14:51,88.017,324.293,13.512,236.276,334.333,324.293
+13587394,Gossiper (micro) optmizations,31/Jul/24 03:03,7.583,225.846,9.41,218.263,334.333,225.846
+13587468,Deprecate and ignore use_deterministic_table_id,31/Jul/24 16:52,4.7,363.262,15.136,358.562,334.333,363.262
+13587475,Add snapshot repo aliasing to build.properties.default and build-resolver.xml,31/Jul/24 17:27,1130.633,246.187,10.258,884.446,334.333,246.187
+13587574,Backwards compatibility for CASSANDRA-19534,01/Aug/24 13:11,4511.517,312.199,13.008,4199.318,334.333,312.199
+13587644,We should throw exception when commitlog 's DiskAccessMode is direct but direct io is not support,02/Aug/24 02:37,340.617,168.304,7.013,172.313,334.333,168.304
+13587695,timeout on  upgrade_tests/upgrade_through_versions_test.py::TestProtoV3Upgrade_AllVersions_RandomPartitioner_EndsAt_Trunk_HEAD::test_parallel_upgrade,02/Aug/24 10:07,119.433,483.336,20.139,363.903,334.333,483.336
+13587928,[Analytics] Decouple Cassandra types from Spark types so Cassandra types can be used independently from Spark,05/Aug/24 19:53,888.033,352.935,14.706,535.098,334.333,352.935
+13588093,nodetoolResult failed in Cassandra Dtest before cluster upgrade but succeed after cluster upgrade,07/Aug/24 06:37,1.0,300.281,12.512,299.281,334.333,300.281
+13588193,Minor improvements in Cassandra shutdown and startup logs,07/Aug/24 19:31,110.15,249.119,10.38,138.969,334.333,249.119
+13588311,Cassandra 4.1.5 on RedHat repo is no longer available and only version 4.1~alpha1-1 is available,08/Aug/24 15:40,6.517,89.619,3.734,83.102,334.333,89.619
+13588323,Fix tests extending FuzzTestBase when running test-compression profile,08/Aug/24 18:27,18.083,222.389,9.266,204.306,334.333,222.389
+13588341,Prevent double closing SSTable writer,09/Aug/24 00:29,22.333,219.808,9.159,197.475,334.333,219.808
+13588374,Family of org.apache.cassandra.repair tests fail on accord.utils.Property$PropertyError: Property error detected,09/Aug/24 08:40,4.45,267.261,11.136,262.811,334.333,267.261
+13588456,Investigate timeouts in tests extending RandomIntersectionTester,10/Aug/24 08:27,154.667,685.871,28.578,531.204,334.333,685.871
+13588561,Cassandra 4.1.5 - Curl timeout on receiving metadata for RedHat repo,12/Aug/24 06:52,3943.733,73.808,3.075,3869.925,334.333,73.808
+13588582,Accord: Improve burn test stability,12/Aug/24 09:58,2735.583,281.611,11.734,2453.972,334.333,281.611
+13588618,[Analytics] Add job_timeout_seconds writer option,12/Aug/24 16:07,52.05,212.778,8.866,160.728,334.333,212.778
+13588645,Use default commitlog settings in test YAMLs,12/Aug/24 20:13,68.283,282.97,11.79,214.687,334.333,282.97
+13588768,"Improve CQLTester to make it trivial to run the tests with different configs, and to add randomness to the test",13/Aug/24 21:32,173.25,218.971,9.124,45.721,334.333,218.971
+13588770,CEP-15: C* - Early repair failures hang nodetool,13/Aug/24 22:22,838.483,297.032,12.376,541.451,334.333,297.032
+13588875,Memtable allocation type unslabbed_heap_buffers_logged will cause an assertion error for TrieMemtables and SegmentedTrieMemtables,14/Aug/24 17:47,4.117,511.459,21.311,507.343,334.333,511.459
+13589007,[Analytics] Fix NPE when writing UDT values,15/Aug/24 19:08,125.433,274.398,11.433,148.964,334.333,274.398
+13589124,Add a table to inspect the current state of a txn,16/Aug/24 16:56,455.717,283.287,11.804,172.429,334.333,283.287
+13589364,Update Cassandra home page to include ASF events perma-link,19/Aug/24 20:55,107.9,243.093,10.129,135.193,334.333,243.093
+13589480,Memtable configs don't have defaults for each format supported,20/Aug/24 16:28,2.333,304.992,12.708,302.659,334.333,304.992
+13589487,[Analytics] Consistency level check incorrectly passes when majority of the replica set is unavailable for write,20/Aug/24 17:06,241.1,208.321,8.68,32.779,334.333,208.321
+13589547,Handle existing tables with non-expected table ids,21/Aug/24 06:18,168.467,305.676,12.736,137.209,334.333,305.676
+13589548,Allow looking up local tables in nodetool getendpoints,21/Aug/24 06:22,168.4,277.143,11.548,108.743,334.333,277.143
+13589635,"Create a fuzz test that randomizes topology changes, cluster actions, and CQL operations",21/Aug/24 17:03,336.85,451.296,18.804,114.446,334.333,451.296
+13589638,Test Failure: org.apache.cassandra.fuzz.ring.ConsistentBootstrapTest.coordinatorIsBehindTest,21/Aug/24 18:02,1391.25,512.226,21.343,879.024,334.333,512.226
+13589639,Test Failure: org.apache.cassandra.tcm.sequences.ProgressBarrierTest.testProgressBarrier,21/Aug/24 18:05,20.733,349.357,14.557,328.624,334.333,349.357
+13589742,Make JIRA ticket names in commit messages to be links ,22/Aug/24 11:38,21.233,303.756,12.656,282.523,334.333,303.756
+13589798,txns that update a static row when the desired row doesn't exist leads to an error,22/Aug/24 17:30,176.583,243.963,10.165,67.38,334.333,243.963
+13589804,Add a concept for retrying messages,22/Aug/24 17:51,175.55,321.796,13.408,146.246,334.333,321.796
+13589819,CommandsForRanges does not support slice which cause over returned data being sent,22/Aug/24 20:54,23.433,236.035,9.835,212.601,334.333,236.035
+13589989,"gocql: Update testdata/pki certificates as they expire on September 16, 2024",26/Aug/24 00:52,592.083,232.539,9.689,359.545,334.333,232.539
+13590042,Add extra compaction junit,26/Aug/24 11:28,1410.85,287.608,11.984,1123.242,334.333,287.608
+13590089,Switch to infinite loop executor instead of a while-loop thread,26/Aug/24 20:33,13.233,150.757,6.282,137.524,334.333,150.757
+13590092,"Fix CompacctionAccordIteratorTest, switch Journal to streaming serialization",26/Aug/24 20:37,89.183,391.078,16.295,301.895,334.333,391.078
+13590093,Fix Journal segment allocation/switch race condition,26/Aug/24 20:49,329.317,303.024,12.626,26.293,334.333,303.024
+13590095,Fix a problem with static segments being opened with an empty offset after switch unless active segments offset file was closed,26/Aug/24 20:56,329.2,224.069,9.336,105.131,334.333,224.069
+13590096,Fix NPE in InformDurableSerializers,26/Aug/24 21:00,2342.617,306.698,12.779,2035.919,334.333,306.698
+13590146,Implement command and CFK reloading for Accord BurnTest ,27/Aug/24 09:32,2330.083,442.935,18.456,1887.148,334.333,442.935
+13590152,Accord: DefaultProgressLog,27/Aug/24 12:04,2373.483,444.814,18.534,1928.669,334.333,444.814
+13590155,Add size to the segment index for safer journal reads,27/Aug/24 12:12,69.967,416.704,17.363,346.737,334.333,416.704
+13590157,Handle losing CMS status while committing a transformation,27/Aug/24 12:26,193.25,266.354,11.098,73.104,334.333,266.354
+13590190,[Analytics] Removes checks for blocked instances from bulk-write path,27/Aug/24 17:51,218.55,352.005,14.667,133.455,334.333,352.005
+13590370,CFK Serializer buffer underflow,28/Aug/24 19:13,2296.4,345.196,14.383,1951.204,334.333,345.196
+13590371,SSTable-Backed Accord Journal Segment,28/Aug/24 19:16,455.9,397.316,16.555,58.584,334.333,397.316
+13590460,Accord Journal Compaction / Purging,29/Aug/24 13:05,2278.55,592.73,24.697,1685.82,334.333,592.73
+13590465,Filtering on clustering columns in reversed order with BETWEEN return invalid results,29/Aug/24 14:06,149.933,347.695,14.487,197.762,334.333,347.695
+13590540,"With enableTracing set to true, the unset() method of a BoundStatement for a map type field failed during execution",30/Aug/24 08:32,0.65,277.86,11.578,277.21,334.333,277.86
+13590579,Test Failure: org.apache.cassandra.distributed.test.tcmCMSPlacementAfterMoveTest.testMoveToCMS,30/Aug/24 15:07,2637.967,547.838,22.827,2090.128,334.333,547.838
+13590717,Feature for fomat for json/yaml in gcstats,02/Sep/24 09:31,2259.067,248.492,10.354,2010.575,334.333,248.492
+13590903,Indexing a frozen collection that is the clustering key and reversed is rejected,03/Sep/24 18:04,477.433,449.396,18.725,28.037,334.333,449.396
+13590911,type system contains check for duration does not work for hidden types,03/Sep/24 19:28,1198.467,391.811,16.325,806.656,334.333,391.811
+13591003,Update OWASP dependency checker to version 10.0.4,04/Sep/24 12:10,1.733,219.742,9.156,218.009,334.333,219.742
+13591007,ant artifacts creates -src.tar.gz with .build/docker/*.sh scripts not having execution flag set,04/Sep/24 12:34,43.9,183.143,7.631,139.243,334.333,183.143
+13591202,Correct out-of-date metrics and configuration documentation for SAI,05/Sep/24 17:42,338.25,410.824,17.118,72.574,334.333,410.824
+13591219,Make the compression cache configurable to reduce heap pressure for large SSTables,05/Sep/24 20:37,66.617,346.739,14.447,280.122,334.333,346.739
+13591222,[Analytics] Refactor TokenRangeMapping to use proper types instead of Strings,05/Sep/24 21:43,30.433,404.456,16.852,374.022,334.333,404.456
+13591337,Add guardrail for enabling usage of VectorType,06/Sep/24 18:20,4.017,403.37,16.807,399.353,334.333,403.37
+13591469,Deprecate use of gossip state for paxos electorate verification,09/Sep/24 08:51,218.15,331.386,13.808,113.236,334.333,331.386
+13591525,Fix incorrect nodetool suggestion when gossip mode is running,09/Sep/24 16:59,75.283,174.466,7.269,99.183,334.333,174.466
+13591649,memtable configuration is order-dependent,10/Sep/24 12:14,18.65,234.641,9.777,215.991,334.333,234.641
+13591652,Add jeetkundoug's gig key to project's KEYS file,10/Sep/24 13:24,0.267,90.194,3.758,89.927,334.333,90.194
+13591691,[Analytics] Add writer option COORDINATED_WRITE_CONFIG to define coordinated write to multiple Cassandra clusters,10/Sep/24 19:36,32.467,418.453,17.436,385.987,334.333,418.453
+13591711,[Analytics] Support data partitioning for multiple clusters coordinated write,11/Sep/24 01:09,183.4,273.267,11.386,89.867,334.333,273.267
+13591842,Removed MemtableSizeTest test re-appeared after a merge,11/Sep/24 17:24,13.917,226.959,9.457,213.042,334.333,226.959
+13591890,"Enhance the Native Protocols page by replacing the plain text with an interactive, section-based navigation",12/Sep/24 07:25,3975.267,379.29,15.804,3595.976,334.333,379.29
+13591915,Retain keyspace params after upgrade,12/Sep/24 10:53,259.967,267.132,11.13,7.165,334.333,267.132
+13591993,CEP-15 (C*): Read accord repair cfk keys from sstable index.,12/Sep/24 22:33,282.45,535.376,22.307,252.926,334.333,535.376
+13592066,Allow nodes to change IP address while upgrading to TCM,13/Sep/24 12:07,234.75,310.81,12.95,76.06,334.333,310.81
+13592129,[Analytics] Add transport extension for coordinated write,13/Sep/24 22:09,117.767,458.386,19.099,340.62,334.333,458.386
+13592210,should show error when altering table with Non-frozen UDTs with nested non-frozen collections,16/Sep/24 06:28,63.117,248.049,10.335,184.933,334.333,248.049
+13592292,CEP-15 (C*) increase message timeouts for range barrier messages,16/Sep/24 19:54,3.267,374.356,15.598,371.09,334.333,374.356
+13592377,[Analytics] Deprecate old compression cache and move to using cache of CompressionMetadata,17/Sep/24 17:11,5.7,334.992,13.958,329.292,334.333,334.992
+13592380,cassandra docs should default to 5.0,17/Sep/24 17:42,1670.617,276.219,11.509,1394.398,334.333,276.219
+13592523,[Analytics] Support aggregated consistency validation for multiple clusters,18/Sep/24 20:39,154.2,392.233,16.343,238.033,334.333,392.233
+13592525,NPE in AffectedRangesImpl#intersects when other has different keyspaces than local,18/Sep/24 21:27,42.95,340.698,14.196,297.748,334.333,340.698
+13592577,Equality check for Paxos.Electorate should not depend on collection types,19/Sep/24 09:05,1042.083,267.727,11.155,774.356,334.333,267.727
+13592755,Failed test: replica_side_filtering_test.TestSecondaryIndexes test_complementary_deletion_with_limit_on_clustering_key_column,20/Sep/24 16:56,82.65,540.418,22.517,457.768,334.333,540.418
+13592756,Add sstabledump option to display only tombstones,20/Sep/24 17:03,135.0,347.841,14.493,212.841,334.333,347.841
+13592783,CEP-15 (C*) - misc accord perf improvements,20/Sep/24 23:17,89.7,558.511,23.271,468.811,334.333,558.511
+13592854,Pooled BTree.FastBuilder keeps references to data after reset,22/Sep/24 12:52,0.55,411.827,17.159,411.277,334.333,411.827
+13592908,Allow CMS reconfiguration to work around DOWN nodes,23/Sep/24 07:02,95.75,227.039,9.46,131.289,334.333,227.039
+13592970,Reverse cursor and iteration support for Trie based memtables,23/Sep/24 16:13,92.183,417.889,17.412,325.706,334.333,417.889
+13592979,"Allow configuration parameters for IAuthorizer, INetworkAuthorizer, and IRoleManager",23/Sep/24 17:06,378.933,463.883,19.328,84.95,334.333,463.883
+13592985,CEP-42: Constraints Framework,23/Sep/24 18:49,3111.117,780.814,32.534,2330.303,334.333,780.814
+13593109,Relation#toRestriction() may not handle ReversedType properly,24/Sep/24 15:47,247.067,329.748,13.739,82.681,334.333,329.748
+13593132,Non-serial single partition reads on Accord,24/Sep/24 20:06,644.383,284.646,11.86,359.738,334.333,284.646
+13593203,Change MaxConflicts to use a BTree under the hood,25/Sep/24 12:17,78.65,324.161,13.507,245.511,334.333,324.161
+13593218,Explicitly set locale to Locale.US,25/Sep/24 13:58,810.233,228.297,9.512,581.937,334.333,228.297
+13593230,TableParams.Serializer does not set allowAutoSnapshots nor incrementalBackups ,25/Sep/24 15:07,21.783,258.05,10.752,236.267,334.333,258.05
+13593242,Accord should not block partition restricted Index queries,25/Sep/24 17:11,623.333,605.036,25.21,18.297,334.333,605.036
+13593495,CommitLogArchiver in CommitLog should be final (19448 follow-up),27/Sep/24 09:38,2.65,195.93,8.164,193.28,334.333,195.93
+13593552,CEP-44: Kafka integration for Cassandra CDC using Sidecar,27/Sep/24 20:47,1683.383,373.626,15.568,1309.758,334.333,373.626
+13593582,CI running intensive tests in non-large dtest-upgrade runs,28/Sep/24 14:55,53.267,303.673,12.653,250.407,334.333,303.673
+13593612,CREATE TABLE LIKE for copying  Basic Table definition,29/Sep/24 03:55,2597.833,757.574,31.566,1840.259,334.333,757.574
+13593616, CREATE TABLE LIKE with  INDEX / ALL option,29/Sep/24 05:12,3609.433,516.701,21.529,3092.732,334.333,516.701
+13593617,CREATE TABLE LIKE for table with UDT,29/Sep/24 05:13,2772.917,413.306,17.221,2359.611,334.333,413.306
+13593736,"Accord: Refine epoch quorum intersections, sync points, conflict relations and outcome inference",30/Sep/24 13:16,1556.283,400.734,16.697,1155.55,334.333,400.734
+13593753,Partition-restricted index and queries that use strict replica filtering can use SinglePartitionReadCommand,30/Sep/24 15:48,269.217,491.547,20.481,222.33,334.333,491.547
+13593773,Support Restart node in Accord,30/Sep/24 18:40,3.8,370.135,15.422,366.335,334.333,370.135
+13593870,Introduce metadata serialization version V4,01/Oct/24 09:41,1.0,256.161,10.673,255.161,334.333,256.161
+13593907,Nodetool cms reconfigure reports success when the operation fails due to streaming issues,01/Oct/24 15:07,747.583,274.874,11.453,472.709,334.333,274.874
+13593940,TCM tries to use a distributed log even if processor is set to Atomic,01/Oct/24 18:06,3042.583,314.118,13.088,2728.465,334.333,314.118
+13593943,TopologyMixupTestBase does not fix replication factor for Keyspaces after reaching rf=3,01/Oct/24 19:08,555.617,424.642,17.693,130.975,334.333,424.642
+13594189,Accord: Share DurableBefore between CommandStores,03/Oct/24 15:19,1482.233,385.944,16.081,1096.29,334.333,385.944
+13594344,Remove SparkSQL dependency from CassandraBridge so that it can be used independent from Spark,04/Oct/24 17:02,312.0,463.64,19.318,151.64,334.333,463.64
+13594346,[Analytics] Fix invalid prefix char produced by BundleNameGenerator,04/Oct/24 17:06,10.883,274.789,11.45,263.906,334.333,274.789
+13594462,Gossip issue with gossip-only nodes (fat clients) leads to missing DC/Rack/Host ID endpoint state,07/Oct/24 04:11,1027.917,144.249,6.01,883.668,334.333,144.249
+13594487,Enables IAuthenticator's to return own AuthenticateMessage,07/Oct/24 09:49,98.8,302.125,12.589,203.325,334.333,302.125
+13594633,Prepared statements cache computation improvements,08/Oct/24 11:40,645.45,307.833,12.826,337.617,334.333,307.833
+13594823,Extended TTL digest generation creates false digest mismatches during upgrades,09/Oct/24 19:13,46.117,476.304,19.846,430.187,334.333,476.304
+13594828,Unit test org.apache.cassandra.tools.TopPartitionsTest#testServiceTopPartitionsSingleTable is still flaky,09/Oct/24 21:33,19.733,313.143,13.048,293.409,334.333,313.143
+13594880,"During TCM upgrade, retain all properties of existing system tables",10/Oct/24 08:41,287.85,307.985,12.833,20.135,334.333,307.985
+13594970,[Analytics] Extends DataTransferApi and add TwoPhaseImportCoordinator for coordinated write,10/Oct/24 20:42,625.683,466.363,19.432,159.32,334.333,466.363
+13595099,ShortPaxosSimulationTest failure on seed 0x23a7663eab53fc38,11/Oct/24 16:14,256.7,409.234,17.051,152.534,334.333,409.234
+13595208,debian bash completion for nodetool/cqlsh is not working,12/Oct/24 23:57,56.667,386.745,16.114,330.078,334.333,386.745
+13595676,Add latest test config for dynamic_remote batchlog_endpoint_strategy and new auth parameterizedClass maps,16/Oct/24 12:02,70.783,374.494,15.604,303.71,334.333,374.494
+13596252,"Discard hints based on write time, not timeout time",21/Oct/24 18:28,2209.833,332.108,13.838,1877.725,334.333,332.108
+13596271,nt compactionhistory should have a -H option,22/Oct/24 00:50,89.483,116.493,4.854,27.009,334.333,116.493
+13596322,Bump the correct metric when doing progress barrier retries,22/Oct/24 12:01,312.883,222.363,9.265,90.521,334.333,222.363
+13596367,"Accord metrics are isolated which cause existing coordination metrics to be empty, should also populate there as well",22/Oct/24 18:37,22.083,422.232,17.593,400.149,334.333,422.232
+13596463,Accord/Fix CASTest: Make it possible for AtomicProcessor to respond to Fetch requests,23/Oct/24 10:50,1004.85,197.184,8.216,807.666,334.333,197.184
+13596508,Accord should block currently unsafe operations,23/Oct/24 16:55,25.133,464.437,19.352,439.304,334.333,464.437
+13596601,Suppress CVE-2024-45772 lucene-core-9.7.0.jar,24/Oct/24 12:56,118.85,127.053,5.294,8.203,334.333,127.053
+13596631,Expression#isSatisfiedBy() support for post-filtering IN clauses in SAI boolean queries,24/Oct/24 16:57,455.95,532.668,22.194,76.718,334.333,532.668
+13596635,Integrate SAI's index state and query performance metrics w/ nodetool tablestats,24/Oct/24 17:17,2041.567,506.346,21.098,1535.221,334.333,506.346
+13596762,Accord Deps tests have incorrect range semantics,25/Oct/24 17:33,6.817,376.085,15.67,369.269,334.333,376.085
+13596766,nodetool docs are broken for 5.0,25/Oct/24 17:55,1653.25,347.768,14.49,1305.482,334.333,347.768
+13596768,Post 2024 User Survey results,25/Oct/24 18:00,97.233,261.586,10.899,164.353,334.333,261.586
+13596778,Shutdown message doesn't have generation check causing normal node considered shutdown by other nodes in cluster,25/Oct/24 22:18,732.6,251.53,10.48,481.07,334.333,251.53
+13596995,Consider reintroducing RestrictionSet#iterator() optimization around multi-column restrictions,28/Oct/24 22:19,21.583,318.081,13.253,296.497,334.333,318.081
+13597110,When snapshotting the recreate CQL does not count UDTs from reverse clustering columns,29/Oct/24 16:26,184.7,447.622,18.651,262.922,334.333,447.622
+13597223,"Investigate how to ban usages of ""var"" in production code.",30/Oct/24 14:16,25.433,303.089,12.629,277.656,334.333,303.089
+13597362,Don’t finish ongoing decommission and move operations during startup,31/Oct/24 14:46,94.283,302.607,12.609,208.323,334.333,302.607
+13597391,Update Jacoco dependency for JDK21 support,31/Oct/24 18:59,0.15,472.673,19.695,472.523,334.333,472.673
+13597399,Table-level priority feature,31/Oct/24 21:30,1612.55,372.788,15.533,1239.762,334.333,372.788
+13597403,Incremental Repair robust token-split algorithm,31/Oct/24 21:33,1612.667,330.556,13.773,1282.11,334.333,330.556
+13597553,Timeout in config is not respected,04/Nov/24 02:00,22.117,254.309,10.596,232.193,334.333,254.309
+13597616,User types and vectors as clustering keys in descending order are not supported but ascending are,04/Nov/24 12:42,49.167,296.1,12.338,246.933,334.333,296.1
+13597673,Size of CQL messages is not limited in V5 protocol logic,04/Nov/24 21:10,1670.917,405.901,16.913,1265.015,334.333,405.901
+13597675,Get Harry working on top of Accord and fix various issues found by TopologyMixupTestBase,04/Nov/24 21:20,45.683,284.904,11.871,239.221,334.333,284.904
+13597735,Flaky PstmtPersistenceTest,05/Nov/24 09:10,243.35,259.772,10.824,16.422,334.333,259.772
+13597747,Accord: Use ExclusiveSyncPoints to join a new topology,05/Nov/24 10:40,694.883,366.82,15.284,328.063,334.333,366.82
+13597800,Backport CASSANDRA-17812: Rate-limit new client connection auth setup to avoid overwhelming bcrypt,05/Nov/24 16:39,29.55,219.257,9.136,189.707,334.333,219.257
+13597830,Streamline the serialized format for index status gossip messages,05/Nov/24 19:45,385.583,244.19,10.175,141.394,334.333,244.19
+13597961,TCM's Retry.Deadline#retryIndefinitely is dangerous if used with RemoteProcessor as the deadline does not impact message retries,06/Nov/24 19:05,820.383,285.266,11.886,535.118,334.333,285.266
+13597966,Miscellaneous migration test fixes,06/Nov/24 19:44,2.317,411.3,17.137,408.983,334.333,411.3
+13598047,Implement missing virtual tables for Accord debugging,07/Nov/24 11:40,149.433,344.384,14.349,194.95,334.333,344.384
+13598134,Accord's ConfigService lock is held over large areas which cause deadlocks and performance issues,07/Nov/24 23:21,116.683,320.659,13.361,203.976,334.333,320.659
+13598139,[Analytics] Expose detailed bulk write failure message for better insight,07/Nov/24 23:54,192.65,357.162,14.882,164.512,334.333,357.162
+13598199,Add flag to avoid invalidating key cache on file deletion,08/Nov/24 12:50,792.917,270.949,11.29,521.968,334.333,270.949
+13598220,Improve Accord Work Queueing (and misc perf improvements),08/Nov/24 15:38,617.917,520.24,21.677,97.677,334.333,520.24
+13598236,Optionally prevent tombstone purging during repair validation merkle tree calculation,08/Nov/24 18:36,241.833,430.367,17.932,188.534,334.333,430.367
+13598311, Log client address when detecting unknown exception in client networking,10/Nov/24 10:46,25.7,392.691,16.362,366.991,334.333,392.691
+13598480,AbstractCommitLogService#lastSyncedAt initialized with currentTimeMillis() but later compared and updated with System.nanoTime() ,12/Nov/24 13:12,70.0,497.989,20.75,427.989,334.333,497.989
+13598479,AbstractCommitLogService#lastSyncedAt initialized with currentTimeMillis() but later compared and updated with System.nanoTime() ,12/Nov/24 13:12,2.067,446.247,18.594,444.18,334.333,446.247
+13598660,Update RMI object marshalling restrictions,13/Nov/24 18:41,2010.033,236.357,9.848,1773.676,334.333,236.357
+13598662,prepare_release should not perform prechecks if only building packages,13/Nov/24 19:32,2.767,263.229,10.968,260.462,334.333,263.229
+13598797,[Analytics] Add integration tests for multiple types during bulk writes,14/Nov/24 17:13,12.6,512.855,21.369,500.255,334.333,512.855
+13598812,"Harry 2.0, Make it easier to reuse generators, make Harry more extensible and accord-proof, refactor Harry's major subsystems",14/Nov/24 19:07,306.333,579.608,24.15,273.275,334.333,579.608
+13598910,WaitQueue.Signal.awaitUninterruptibly() may stuck forever if the invoking thread is interrupted,15/Nov/24 11:33,1924.583,383.232,15.968,1541.351,334.333,383.232
+13599146,"Fix Accord SAI tests, Accord double apply, and add missing interop range reads",18/Nov/24 15:40,672.167,367.861,15.328,304.306,334.333,367.861
+13599164,Tighten up permissions on system keyspaces,18/Nov/24 18:30,1887.933,315.529,13.147,1572.405,334.333,315.529
+13599241,SSTableScanner can be vastly simplified for compaction,19/Nov/24 10:48,358.3,411.059,17.127,52.759,334.333,411.059
+13599384,jackson-databind2.13.2.2 still exists in apache-cassandra-5.0.2,20/Nov/24 13:25,0.133,89.737,3.739,89.604,334.333,89.737
+13599387,snakeyaml1.26 still exists in apache-cassandra-5.0.2,20/Nov/24 13:37,0.05,96.84,4.035,96.79,334.333,96.84
+13599411,Accord: Fix AbstractKeys.without (and CoordinateEphemeralRead execution in future epoch),20/Nov/24 15:21,45.117,478.897,19.954,433.781,334.333,478.897
+13599450,Query construction is broken for SAI indexes on reversed types with fixed-length encodings,20/Nov/24 22:55,454.3,677.803,28.242,223.503,334.333,677.803
+13599457,Disable repair on system_traces.* tables by default,21/Nov/24 01:59,1144.933,256.399,10.683,888.535,334.333,256.399
+13599569,Support simple length functions for blob and string,21/Nov/24 15:36,1483.6,481.234,20.051,1002.366,334.333,481.234
+13599587,Remove v30 and v3X from trunk in-JVM upgrade tests,21/Nov/24 19:52,1199.833,308.24,12.843,891.593,334.333,308.24
+13599696,Sort output in nodetool status,22/Nov/24 11:28,623.183,350.681,14.612,272.502,334.333,350.681
+13599701,Accord: Key txn recovery should witness range txns,22/Nov/24 12:01,101.45,482.242,20.093,380.792,334.333,482.242
+13599752,IndexOutOfBoundsException when accessing partition where the column was deleted,22/Nov/24 22:34,1107.267,486.891,20.287,620.375,334.333,486.891
+13600028,Add Guardrail for CREATE TABLE LIKE,26/Nov/24 09:51,337.817,499.627,20.818,161.81,334.333,499.627
+13600048,Integrate AccordJournal into BurnTest,26/Nov/24 13:52,141.8,394.719,16.447,252.919,334.333,394.719
+13600049,Accord: Fix unit tests and improve burn test stability,26/Nov/24 14:03,187.5,300.345,12.514,112.845,334.333,300.345
+13600053,Implement field saving/loading in AccordJournal,26/Nov/24 14:23,1007.6,326.664,13.611,680.936,334.333,326.664
+13600054,Migrate in memory journal to CommandChange logic shared with AccordJournal,26/Nov/24 14:39,1007.333,475.864,19.828,531.47,334.333,475.864
+13600137,Avoid prepared statement invalidation race when committing schema changes,27/Nov/24 07:41,337.533,257.847,10.744,79.686,334.333,257.847
+13600373,Add doc for CREATE TABLE LIKE ,29/Nov/24 09:02,1145.967,726.247,30.26,419.72,334.333,726.247
+13600406,Preclude InMemoryJournal from saving Unitialized commands; remove invalidated commands in postExecute,29/Nov/24 12:29,71.217,401.455,16.727,330.238,334.333,401.455
+13600411,Accord: Sorted arrays test sometimes falls into infinite re-generate loop,29/Nov/24 13:12,70.533,357.802,14.908,287.269,334.333,357.802
+13600421,Fix restartWithEpochChanges test; make CMS nodes first gossip with CMS nodes,29/Nov/24 15:33,112.133,345.684,14.403,233.55,334.333,345.684
+13600909,Fix RequestFailureReason.READ_TOO_MANY_INDEXES in trunk ,04/Dec/24 17:21,27.3,370.595,15.441,343.295,334.333,370.595
+13600920,"Accord simulation test failing with ""ClassNotFoundException: WARN  [AccordExecutor[1,0]""",04/Dec/24 19:03,4.733,434.776,18.116,430.043,334.333,434.776
+13601179,Support audit logging for JMX operations,06/Dec/24 18:29,646.817,343.079,14.295,303.737,334.333,343.079
+13601189,Restore optimization in MultiCBuilder around building one clustering,06/Dec/24 20:44,102.4,370.224,15.426,267.824,334.333,370.224
+13601285,Add metric and tracing event for scanned purgeable tombstones,08/Dec/24 13:02,1208.267,762.591,31.775,445.675,334.333,762.591
+13601312,Flatten AutoRepair table parameters,09/Dec/24 04:43,710.217,340.424,14.184,369.792,334.333,340.424
+13601346,Assertion errors on CheckForAbort / QueryCancellationChecker on multiple calls of applyToPartition,09/Dec/24 09:29,961.633,503.837,20.993,457.796,334.333,503.837
+13601374,Don't skip paxos repair on topology change,09/Dec/24 13:07,44.1,250.094,10.421,205.994,334.333,250.094
+13601616,Check if MetaStrategy tables need to be repaired,11/Dec/24 00:21,666.583,262.652,10.944,403.931,334.333,262.652
+13601636,Remove `REPEATED_TESTS` env var from repeated tests script,11/Dec/24 06:26,278.167,286.295,11.929,8.128,334.333,286.295
+13601864,"Fix topology replay during bootstrap and startup, decouple Accord from TCM",12/Dec/24 15:27,789.0,475.375,19.807,313.625,334.333,475.375
+13601865,"Move away from IndexedBijections, switch to pure Bijections in most places in Harry 2.0",12/Dec/24 15:29,125.317,414.737,17.281,289.42,334.333,414.737
+13602091,"Migrate route index from commands table to journal, and drop the commands table",13/Dec/24 21:21,842.75,493.28,20.553,349.47,334.333,493.28
+13602285,Ensure downgrade from 5.1 to 4.x is possible,16/Dec/24 15:03,26.583,400.024,16.668,373.441,334.333,400.024
+13602296,Check presence of a snapshot in a case-insensitive manner on macOS platform to prevent hardlinking failures,16/Dec/24 17:19,15.967,268.4,11.183,252.433,334.333,268.4
+13602468,Test failure: compaction_test.py::TestCompaction::test_compaction_throughput ,17/Dec/24 17:10,889.55,297.304,12.388,592.246,334.333,297.304
+13602554,nodetool listsnapshots initiates two jmx calls unnecessarily,18/Dec/24 10:52,699.083,312.671,13.028,386.413,334.333,312.671
+13602579,Create snapshot manifest upon loading where it does not exist or enrich it,18/Dec/24 13:26,696.517,306.433,12.768,390.083,334.333,306.433
+13602610,"Enable filtering on keyspace, table and snapshot name in nodetool listsnapshots",18/Dec/24 20:03,689.9,606.187,25.258,83.713,334.333,606.187
+13602728,Refactor the ast package to enable harry model based testing,19/Dec/24 17:37,600.6,320.585,13.358,280.015,334.333,320.585
+13602744,"To improve accord interoperability test coverage, need to extend the harry model domain to handle more possible CQL states",19/Dec/24 20:14,1302.167,771.627,32.151,530.54,334.333,771.627
+13602792,Timing info for each test split in Jenkinsfile,20/Dec/24 07:49,394.517,252.421,10.518,142.096,334.333,252.421
+13602940,Virtual table to query partition keys in a table,21/Dec/24 16:11,1099.667,855.627,35.651,244.04,334.333,855.627
+13603012,Avoid memory allocation in NativeCell.valueSize() and NativeClustering.dataSize(),23/Dec/24 09:58,299.05,414.402,17.267,115.352,334.333,414.402
+13603075,DELETE partition IF static column is rejected,23/Dec/24 23:05,360.917,453.346,18.889,92.429,334.333,453.346
+13603283,Update storage-engine.adoc - minor spelling fix in documentation,27/Dec/24 12:31,98.267,295.63,12.318,197.364,334.333,295.63
+13603284,replacing existing images in documentation with better look and resolution,27/Dec/24 12:40,1413.217,366.761,15.282,1046.456,334.333,366.761
+13603361,"Accord: Fix various bugs, improve burn test reliability",29/Dec/24 12:11,11.767,719.783,29.991,708.016,334.333,719.783
+13603378,Accord: Remove TimestampsForKey,29/Dec/24 20:41,163.433,1388.946,57.873,1225.513,334.333,1388.946
+13603491,cqlsh autocompletion for role names/user names is broken,31/Dec/24 17:53,832.217,199.224,8.301,632.993,334.333,199.224

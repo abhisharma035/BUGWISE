@@ -1,0 +1,11 @@
+Metric,Value
+Reports with non-empty Summary,4612.0
+Reports with non-empty Description,4496.0
+Reports with usable combined text,4612.0
+Reports with empty combined text,0.0
+Mean Summary length (characters),62.4
+Median Summary length (characters),59.0
+Mean Description length (characters),1414.71
+Median Description length (characters),528.0
+Descriptions exceeding 10000 characters,47.0
+Repeated normalized combined texts,10.0

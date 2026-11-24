@@ -1,0 +1,9 @@
+Feature,Feasibility,Available Evidence,Limitation
+Bug Resolution-Time Prediction,Feasible,Created and Resolved timestamps,Only resolved bugs with valid positive durations can provide historical targets. Open bugs are censored.
+Duplicate Bug Detection,Feasible with limitations,"Summary, Description and Duplicate resolution labels",No explicit duplicate-pair links. Semantic similarity and manual validation will be needed.
+Historical Bug Retrieval using RAG,Feasible with limitations,"Summary, Description, Status and Resolution","Can retrieve similar reports and outcomes, but structured fix instructions and commit messages are not available in the original schema."
+SHAP Explainability,Feasible,Existing priority prediction model and TF-IDF/features,"Explanations will describe model behavior and associations, not causal reasons."
+Feedback and Drift Monitoring,Feasible with new application data,Existing issue features and model predictions,Real user corrections and future data snapshots must be collected.
+Bug Category Classification,Requires labelled data,Bug summary and description text,No explicit category target labels in the original dataset.
+Bug Severity Classification,Requires labelled data,Bug summary and description text,No explicit severity target labels in the original dataset.
+Individual Developer Recommendation,Requires assignment data,Bug text and rule-based team suggestions,No historical developer/assignee information.

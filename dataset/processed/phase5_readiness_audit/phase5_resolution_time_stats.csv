@@ -1,0 +1,10 @@
+Metric,Value
+Valid positive resolution-time records,3413.0
+Mean resolution time (hours),1695.6316192987597
+Median resolution time (hours),312.23333333333335
+25th percentile (hours),53.016666666666666
+75th percentile (hours),1381.4666666666667
+Maximum resolution time (hours),38663.583333333336
+Zero or negative duration records,0.0
+Created date parse errors,0.0
+Resolved date parse errors,0.0

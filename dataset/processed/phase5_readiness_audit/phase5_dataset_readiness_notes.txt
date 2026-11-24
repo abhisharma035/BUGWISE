@@ -1,0 +1,47 @@
+BUGWISE - PHASE 5.1 DATASET READINESS AUDIT
+
+RAW DATASET
+Rows: 4612
+Columns: 8
+
+FEATURE-ENGINEERED DATASET
+Rows: 4612
+Columns: 34
+
+ISSUE ID CONSISTENCY
+Raw unique IDs: 4612
+Feature unique IDs: 4612
+Matching IDs: 4612
+Missing feature IDs: 0
+Extra feature IDs: 0
+
+DATA QUALITY
+Duplicate rows: 0
+Duplicate Issue IDs: 0
+
+TARGET AVAILABILITY
+Priority labels: 4612
+Priority classes: 4
+Valid positive resolution-time records: 3413
+Duplicate resolution labels: 221
+
+MISSING TARGET INFORMATION
+Category columns: []
+Severity columns: []
+Assignee/developer columns: []
+Duplicate relationship columns: []
+Structured fix-detail columns: []
+
+IMPORTANT LIMITATIONS
+1. Priority labels are imbalanced.
+2. Resolution-time prediction must exclude unresolved and invalid-duration records.
+3. Duplicate resolution labels do not identify the original duplicate issue.
+4. Category and severity labels are not available in the original schema.
+5. Historical developer assignments are not available.
+6. Resolution categories are not equivalent to detailed technical fix instructions.
+7. Text from historical issues must be checked for information leakage
+   before it is used for prediction.
+
+CONCLUSION
+The dataset supports additional NLP and ML experiments, but some tasks
+require new labelled data, human review, or additional application data.

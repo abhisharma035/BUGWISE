@@ -1,0 +1,10 @@
+Target or Feature,Candidate Columns,Available,Observation
+Priority classification,Priority,Yes,Existing target labels are available. Class imbalance must be considered.
+Resolution-time prediction,"Created, Resolved",Yes,Historical duration can be calculated for records with valid positive durations.
+Bug category classification,None found,No,No explicit category labels were identified in the original schema.
+Bug severity classification,None found,No,No explicit severity labels were identified in the original schema.
+Individual developer recommendation,None found,No,No historical assignee/developer field was identified.
+Supervised duplicate-pair detection,None found,No,"Resolution contains 221 Duplicate labels, but no explicit original-duplicate issue link was identified."
+Historical fix-text retrieval,None found,Limited,"The Resolution field gives an outcome category, not a structured technical fix description or commit message."
+Historical bug-text retrieval,"Summary, Description, Resolution",Yes,Can retrieve similar historical bug reports and display their recorded resolution category.
+Feedback and drift monitoring,No feedback-history fields found,Requires new data,Can be implemented through application-level feedback logging and future data monitoring.

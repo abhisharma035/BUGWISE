@@ -1,0 +1,4 @@
+Similarity Category,Cannot determine,Duplicate,Not duplicate,Related but distinct
+High Similarity - Review,2,6,10,12
+Low Similarity - Review,0,0,7,13
+Moderate Similarity - Review,0,4,16,30
