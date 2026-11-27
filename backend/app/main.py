@@ -13,6 +13,10 @@ from app.api.routes.rag import router as rag_router
 
 from contextlib import asynccontextmanager
 
+from app.api.routes.bug_analyses import router as bug_analyses_router
+
+from app.db.database import connect_to_mongodb, close_mongodb
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -38,10 +42,18 @@ from app.rag.rag_generation_service import (
     BugWiseRAGGenerationService
 )
 
+from app.db.collections import initialize_database
+
+from app.api.routes.bug_reports import router as bug_reports_router
+
+from app.api.routes.feedback import router as feedback_router
+
+from app.api.routes.unified_analysis import router as unified_analysis_router
 
 # ============================================================
 # APPLICATION LIFESPAN
 # ============================================================
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -59,7 +71,6 @@ async def lifespan(app: FastAPI):
 
     # Make the model loader accessible to API routes.
     app.state.model_loader = model_loader
-
     app.state.model_status = model_status
 
     # Build the verified historical duplicate-search index once.
@@ -69,7 +80,6 @@ async def lifespan(app: FastAPI):
 
     # Initialize the historical RAG retrieval service.
     print("\nInitializing BugWise RAG retrieval...")
-
     app.state.rag_service = BugWiseRAGService()
 
     # Initialize the local LLM generation service.
@@ -82,16 +92,39 @@ async def lifespan(app: FastAPI):
         )
     )
 
+    # --------------------------------------------------------
+    # CONNECT TO MONGODB ATLAS
+    # --------------------------------------------------------
+
+    print("\nConnecting to MongoDB Atlas...")
+
+    app.state.db = await connect_to_mongodb()
+
+    print("BugWise database connected successfully!")
+
+    # Initialize database collections and indexes.
+    print("\nInitializing BugWise database collections...")
+
+    await initialize_database(app.state.db)
+
+    print("BugWise database initialization completed!")
+
     print("\nBugWise backend is ready!")
 
     # Application runs here.
-    yield
+    try:
+        yield
 
-    # --------------------------------------------------------
-    # SHUTDOWN
-    # --------------------------------------------------------
+    finally:
+        # ----------------------------------------------------
+        # SHUTDOWN
+        # ----------------------------------------------------
 
-    print("\nShutting down BugWise backend...")
+        print("\nShutting down BugWise backend...")
+
+        await close_mongodb()
+
+        print("BugWise backend shutdown complete.")
 
 
 # ============================================================
@@ -137,6 +170,10 @@ app.include_router(team_router)
 app.include_router(resolution_router)
 app.include_router(duplicate_router)
 app.include_router(rag_router)
+app.include_router(bug_reports_router)
+app.include_router(bug_analyses_router)
+app.include_router(feedback_router)
+app.include_router(unified_analysis_router)
 
 # ============================================================
 # ROOT ENDPOINT
