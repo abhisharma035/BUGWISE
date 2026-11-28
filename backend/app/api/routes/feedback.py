@@ -23,6 +23,13 @@ router = APIRouter(
 )
 
 
+def _get_db(request: Request):
+    database = getattr(request.app.state, "db", None)
+    if database is None:
+        raise HTTPException(status_code=503, detail="Database is unavailable.")
+    return database
+
+
 # --------------------------------------------------
 # SUBMIT HUMAN FEEDBACK
 # --------------------------------------------------
@@ -45,7 +52,7 @@ async def create_feedback(
             detail="Invalid bug report ID."
         )
 
-    service = FeedbackService(request.app.state.db)
+    service = FeedbackService(_get_db(request))
 
     try:
         return await service.create_feedback(
@@ -91,7 +98,7 @@ async def get_bug_feedback(
             detail="Invalid bug report ID."
         )
 
-    service = FeedbackService(request.app.state.db)
+    service = FeedbackService(_get_db(request))
 
     try:
         return await service.get_feedback_for_bug(

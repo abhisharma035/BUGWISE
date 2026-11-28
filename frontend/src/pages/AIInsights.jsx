@@ -105,7 +105,38 @@ export default function AIInsights() {
     };
 
     useEffect(() => {
-        loadReports();
+        let cancelled = false;
+        (async () => {
+            try {
+                const [bugsData, driftData, integrationsData] = await Promise.all([
+                    api.get("/api/v1/bugs/?skip=0&limit=100"),
+                    api.get("/api/v1/monitoring/drift").catch(() => null),
+                    api.get("/api/v1/integrations/status").catch(() => null),
+                ]);
+
+                if (!Array.isArray(bugsData)) {
+                    throw new Error("Unexpected response received from the backend.");
+                }
+
+                if (!cancelled) {
+                    setReports(bugsData);
+                    setDrift(driftData);
+                    setIntegrations(integrationsData);
+                    setLastUpdated(new Date());
+                    setError("");
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    setError(
+                        err.message ||
+                        "Unable to load AI insights. Check that the backend is running."
+                    );
+                }
+            } finally {
+                if (!cancelled) setLoading(false);
+            }
+        })();
+        return () => { cancelled = true; };
     }, []);
 
     const analyzedReports = useMemo(

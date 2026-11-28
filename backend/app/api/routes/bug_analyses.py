@@ -25,6 +25,13 @@ router = APIRouter(
 )
 
 
+def _get_db(request: Request):
+    database = getattr(request.app.state, "db", None)
+    if database is None:
+        raise HTTPException(status_code=503, detail="Database is unavailable.")
+    return database
+
+
 # --------------------------------------------------
 # STORE ML ANALYSIS RESULTS
 # --------------------------------------------------
@@ -47,9 +54,7 @@ async def create_bug_analysis(
             detail="Invalid bug report ID."
         )
 
-    service = BugAnalysisService(
-        request.app.state.db
-    )
+    service = BugAnalysisService(_get_db(request))
 
     result = await service.create_analysis(
         bug_report_id,
@@ -90,9 +95,7 @@ async def get_bug_analyses(
             detail="Invalid bug report ID."
         )
 
-    service = BugAnalysisService(
-        request.app.state.db
-    )
+    service = BugAnalysisService(_get_db(request))
 
     results = await service.get_analyses_for_bug(
         bug_report_id,

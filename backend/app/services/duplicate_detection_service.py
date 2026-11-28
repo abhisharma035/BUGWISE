@@ -485,9 +485,13 @@ class DuplicateDetectionService:
         # 3. CALCULATE COSINE SIMILARITY
         # ----------------------------------------------------
 
+        with self._lock:
+            feature_matrix = self.historical_feature_matrix
+            records_snapshot = self.historical_records
+
         similarity_scores = cosine_similarity(
             query_features,
-            self.historical_feature_matrix
+            feature_matrix
         )[0]
 
         # ----------------------------------------------------
@@ -512,7 +516,7 @@ class DuplicateDetectionService:
                 break
 
             record = (
-                self.historical_records.iloc[
+                records_snapshot.iloc[
                     int(position)
                 ]
             )

@@ -1,5 +1,6 @@
 import { getInitials } from "../../utils/format";
 import { clearAuthSession, getAuthUser } from "../../services/auth";
+import api from "../../services/api";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -28,9 +29,6 @@ import {
     Clock3,
     ArrowRight,
 } from "lucide-react";
-
-const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
 const pageDetails = [
     {
@@ -78,6 +76,11 @@ const pageDetails = [
         match: (path) => path === "/help",
         title: "Help & Support",
         description: "Guidance for using BugWise.",
+    },
+    {
+        match: (path) => path === "/login",
+        title: "Sign In",
+        description: "Authenticate to access your BugWise workspace and role.",
     },
 ];
 
@@ -131,6 +134,13 @@ const pageSearchItems = [
         keywords: "help guide faq support",
         icon: CircleHelp,
     },
+    {
+        title: "Sign In / Register",
+        description: "Authenticate with your BugWise account",
+        path: "/login",
+        keywords: "login signin register auth account",
+        icon: ShieldCheck,
+    },
 ];
 
 function formatTime(value) {
@@ -179,12 +189,12 @@ export default function Topbar({ onMenuClick }) {
     const description =
         currentPage?.description || "The requested page could not be found.";
 
-    // Save read notification IDs whenever the state changes.
+    // Save read notification IDs whenever the state changes (capped at 200).
     useEffect(() => {
         try {
             localStorage.setItem(
                 "bugwise_read_notifications",
-                JSON.stringify(readNotifications)
+                JSON.stringify(readNotifications.slice(-200))
             );
         } catch (error) {
             console.error("Could not save notification read state:", error);
@@ -195,21 +205,10 @@ export default function Topbar({ onMenuClick }) {
     const loadReports = async () => {
         try {
             setReportsError("");
-
-            const response = await fetch(
-                `${API_BASE_URL}/api/v1/bugs/?skip=0&limit=100`
-            );
-
-            if (!response.ok) {
-                throw new Error(`Backend returned HTTP ${response.status}`);
-            }
-
-            const data = await response.json();
-
+            const data = await api.get("/api/v1/bugs/?skip=0&limit=100");
             if (!Array.isArray(data)) {
                 throw new Error("Unexpected response from the backend.");
             }
-
             setReports(data);
         } catch (error) {
             setReportsError(
@@ -219,8 +218,22 @@ export default function Topbar({ onMenuClick }) {
     };
 
     useEffect(() => {
-        loadReports();
-    }, []);
+        let cancelled = false;
+        (async () => {
+            try {
+                const data = await api.get("/api/v1/bugs/?skip=0&limit=100");
+                if (!cancelled && Array.isArray(data)) {
+                    setReports(data);
+                    setReportsError("");
+                }
+            } catch (error) {
+                if (!cancelled) {
+                    setReportsError(error.message || "Could not load bug reports.");
+                }
+            }
+        })();
+        return () => { cancelled = true; };
+    }, [location.pathname]);
 
     // Global keyboard shortcut: Ctrl + K / Cmd + K.
     useEffect(() => {
@@ -501,7 +514,9 @@ export default function Topbar({ onMenuClick }) {
                                         const firstPage = searchResults.pages[0];
                                         const firstBug = searchResults.bugs[0];
 
-                                        if (firstPage) {
+                                        if (searchQuery.trim() && firstBug) {
+                                            openSearchResult(`/bugs/${firstBug.id}`);
+                                        } else if (firstPage) {
                                             openSearchResult(firstPage.path);
                                         } else if (firstBug) {
                                             openSearchResult(`/bugs/${firstBug.id}`);

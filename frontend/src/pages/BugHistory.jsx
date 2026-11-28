@@ -99,8 +99,38 @@ export default function BugHistory() {
     };
 
     useEffect(() => {
-        fetchReports(page);
-    }, [page, pageSize, priorityFilter, statusFilter]);
+        let cancelled = false;
+        const timer = setTimeout(async () => {
+            try {
+                const params = new URLSearchParams({
+                    skip: String(page * pageSize),
+                    limit: String(pageSize),
+                });
+                if (statusFilter !== "All") params.set("status", statusFilter);
+                if (priorityFilter !== "All") params.set("priority", priorityFilter);
+                if (searchTerm.trim()) params.set("search", searchTerm.trim());
+
+                const { data, total } = await api.getWithMeta(`/api/v1/bugs/?${params.toString()}`);
+                const items = Array.isArray(data) ? data : [];
+                if (!cancelled) {
+                    setReports(items);
+                    setTotalCount(total ?? items.length);
+                    setError("");
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    setError(err.message || "Unable to load bug reports.");
+                }
+            } finally {
+                if (!cancelled) setLoading(false);
+            }
+        }, 150);
+
+        return () => {
+            cancelled = true;
+            clearTimeout(timer);
+        };
+    }, [page, pageSize, priorityFilter, statusFilter, searchTerm]);
 
     const filteredReports = useMemo(() => {
         const search = searchTerm.trim().toLowerCase();

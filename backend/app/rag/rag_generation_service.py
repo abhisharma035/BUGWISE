@@ -223,7 +223,7 @@ Do not stop in the middle of a sentence.
         cited_ids = sorted(
             set(
                 re.findall(
-                    r"\[Issue ID:\s*(\d+)\]",
+                    r"\[Issue ID:\s*([A-Za-z0-9_-]+)\]",
                     answer,
                     flags=re.IGNORECASE
                 )

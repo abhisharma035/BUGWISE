@@ -110,25 +110,8 @@ function getAnalysisRecord(response) {
     return response || null;
 }
 
-function ExplanationPanel({ bugReportId }) {
-    const [data, setData] = useState(null);
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState("");
-
-    const explain = async () => {
-        setLoading(true);
-        setError("");
-
-        try {
-            setData(await api.get(`/api/v1/bugs/${bugReportId}/explanation`));
-        } catch (err) {
-            setError(err.message || "Could not explain this prediction.");
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const TermList = ({ title, terms, tone }) => (
+function TermList({ title, terms, tone }) {
+    return (
         <div>
             <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
                 {title}
@@ -151,6 +134,25 @@ function ExplanationPanel({ bugReportId }) {
             )}
         </div>
     );
+}
+
+function ExplanationPanel({ bugReportId }) {
+    const [data, setData] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+
+    const explain = async () => {
+        setLoading(true);
+        setError("");
+
+        try {
+            setData(await api.get(`/api/v1/bugs/${bugReportId}/explanation`));
+        } catch (err) {
+            setError(err.message || "Could not explain this prediction.");
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <SectionCard
@@ -224,7 +226,33 @@ export default function AnalysisResults() {
     };
 
     useEffect(() => {
-        loadResults();
+        let cancelled = false;
+        (async () => {
+            try {
+                const [reportResponse, analysisResponse] = await Promise.all([
+                    api.get(`/api/v1/bugs/${bugReportId}`),
+                    api.get(`/api/v1/bugs/${bugReportId}/analyses`),
+                ]);
+
+                const savedAnalysis = getAnalysisRecord(analysisResponse);
+                if (!savedAnalysis) {
+                    throw new Error("No saved AI analysis was found for this bug report.");
+                }
+
+                if (!cancelled) {
+                    setReport(reportResponse);
+                    setAnalysis(savedAnalysis);
+                    setError("");
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    setError(err.message || "Unable to load the AI analysis results.");
+                }
+            } finally {
+                if (!cancelled) setLoading(false);
+            }
+        })();
+        return () => { cancelled = true; };
     }, [bugReportId]);
 
     // Auto-poll while async background RAG generation is pending/running.

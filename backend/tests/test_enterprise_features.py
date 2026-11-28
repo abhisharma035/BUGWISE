@@ -471,5 +471,32 @@ class AuthRbacPerUserSettingsAndObservabilityTests(unittest.TestCase):
         self.assertEqual(summary["rate_limited_total"], 1)
 
 
+class LocalPersistentStoreTests(unittest.TestCase):
+    def test_persists_across_reloads_and_supports_nested_set(self):
+        import asyncio
+        import tempfile
+        from pathlib import Path
+        from app.db.local_store import LocalMongoDatabase
+
+        async def run():
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "db.json"
+                db1 = LocalMongoDatabase(path)
+                await db1.create_collection("bug_analyses")
+                res = await db1["bug_analyses"].insert_one({"rag_analysis": {"status": "pending"}})
+                await db1["bug_analyses"].update_one(
+                    {"_id": res.inserted_id},
+                    {"$set": {"rag_analysis.status": "running"}},
+                )
+
+                # Reload from disk into a fresh instance
+                db2 = LocalMongoDatabase(path)
+                loaded = await db2["bug_analyses"].find_one({"_id": res.inserted_id})
+                self.assertIsNotNone(loaded)
+                self.assertEqual(loaded["rag_analysis"]["status"], "running")
+
+        asyncio.run(run())
+
+
 if __name__ == "__main__":
     unittest.main()

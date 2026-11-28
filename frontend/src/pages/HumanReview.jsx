@@ -105,49 +105,61 @@ export default function HumanReview() {
     const priority = selectedReport?.priority_prediction;
     const team = selectedReport?.team_recommendation;
 
-    const loadFeedbackHistory = useCallback(async (bugId) => {
-        if (!bugId) {
-            setFeedbackHistory([]);
-            return;
-        }
-
-        setHistoryLoading(true);
-
-        try {
-            const response = await api.get(
-                `/api/v1/bugs/${bugId}/feedback?limit=20`
-            );
-
-            setFeedbackHistory(Array.isArray(response) ? response : []);
-        } catch (err) {
-            setFeedbackHistory([]);
-            setNotice({
-                type: "error",
-                message: `Could not load feedback history: ${err.message}`,
-            });
-        } finally {
-            setHistoryLoading(false);
-        }
-    }, []);
-
     useEffect(() => {
-        loadReports(requestedBugId);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        let cancelled = false;
+        (async () => {
+            try {
+                const response = await api.get("/api/v1/bugs/?skip=0&limit=100");
+                const allReports = Array.isArray(response)
+                    ? response
+                    : response?.items || response?.reports || [];
+                const reviewReports = allReports.filter(needsHumanReview);
+                if (!cancelled) {
+                    setReports(reviewReports);
+                    const nextId = reviewReports.some((item) => getReportId(item) === requestedBugId)
+                        ? requestedBugId
+                        : getReportId(reviewReports[0]);
+                    setSelectedId(nextId || "");
+                    setError("");
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    setError(err.message || "Unable to load bug reports.");
+                    setReports([]);
+                }
+            } finally {
+                if (!cancelled) setLoading(false);
+            }
+        })();
+        return () => { cancelled = true; };
     }, [requestedBugId]);
 
     useEffect(() => {
-        if (selectedId) {
-            loadFeedbackHistory(selectedId);
-        } else {
-            setFeedbackHistory([]);
-        }
-
-        setDecision("needs_revision");
-        setCorrectedPriority("");
-        setCorrectedTeam("");
-        setComments("");
-        setNotice(null);
-    }, [selectedId, loadFeedbackHistory]);
+        let cancelled = false;
+        (async () => {
+            if (!selectedId) {
+                if (!cancelled) setFeedbackHistory([]);
+                return;
+            }
+            try {
+                const response = await api.get(`/api/v1/bugs/${selectedId}/feedback?limit=20`);
+                if (!cancelled) {
+                    setFeedbackHistory(Array.isArray(response) ? response : []);
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    setFeedbackHistory([]);
+                    setNotice({
+                        type: "error",
+                        message: `Could not load feedback history: ${err.message}`,
+                    });
+                }
+            } finally {
+                if (!cancelled) setHistoryLoading(false);
+            }
+        })();
+        return () => { cancelled = true; };
+    }, [selectedId]);
 
     const handleSubmit = async (event) => {
         event.preventDefault();

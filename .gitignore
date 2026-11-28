@@ -15,6 +15,10 @@ __pycache__/
 node_modules/
 frontend/dist/
 
+# Local fallback DB
+backend/.local_db.json
+*.local_db.json
+
 # OS / editor
 .DS_Store
 Thumbs.db

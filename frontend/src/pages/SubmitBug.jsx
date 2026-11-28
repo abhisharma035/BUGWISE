@@ -48,6 +48,25 @@ export default function SubmitBug() {
 
         if (isSubmitting) return;
 
+        const trimmedSummary = formData.summary.trim();
+        const trimmedDescription = formData.description.trim();
+
+        if (trimmedSummary.length < 5) {
+            setNotice({
+                type: "error",
+                message: "Bug summary must be at least 5 characters (excluding spaces).",
+            });
+            return;
+        }
+
+        if (trimmedDescription.length < 10) {
+            setNotice({
+                type: "error",
+                message: "Bug description must be at least 10 characters (excluding spaces).",
+            });
+            return;
+        }
+
         setIsSubmitting(true);
         setNotice(null);
 
@@ -55,8 +74,8 @@ export default function SubmitBug() {
 
         try {
             const payload = {
-                summary: formData.summary.trim(),
-                description: formData.description.trim(),
+                summary: trimmedSummary,
+                description: trimmedDescription,
                 project_name: formData.project_name.trim() || null,
                 component: formData.component.trim() || null,
                 environment: formData.environment.trim() || null,
@@ -70,9 +89,6 @@ export default function SubmitBug() {
 
             savedReportId = report.id;
 
-            // Clear the form after successful report creation.
-            setFormData(initialForm);
-
             setNotice({
                 type: "success",
                 message: "Bug report saved successfully. Starting AI analysis...",
@@ -83,6 +99,8 @@ export default function SubmitBug() {
             const analysis = await api.post(
                 `/api/v1/bugs/${report.id}/analyze?top_k=5&async_rag=true`
             );
+
+            setFormData(initialForm);
 
             // STEP 3: Navigate to the analysis results page.
             navigate(`/analysis/${report.id}`, {

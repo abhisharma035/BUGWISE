@@ -187,25 +187,21 @@ export default function Settings() {
 
                 if (cancelled) return;
 
-                setProfile({
-                    ...defaultProfile,
-                    ...data.profile,
-                });
+                const mergedProfile = { ...defaultProfile, ...data.profile };
+                const mergedNotifications = { ...defaultNotifications, ...data.notifications };
+                const mergedAi = { ...defaultAiPreferences, ...data.aiPreferences };
+                const mergedWorkspace = { ...defaultWorkspacePreferences, ...data.workspacePreferences };
 
-                setNotifications({
-                    ...defaultNotifications,
-                    ...data.notifications,
-                });
+                setProfile(mergedProfile);
+                setNotifications(mergedNotifications);
+                setAiPreferences(mergedAi);
+                setWorkspacePreferences(mergedWorkspace);
 
-                setAiPreferences({
-                    ...defaultAiPreferences,
-                    ...data.aiPreferences,
-                });
-
-                setWorkspacePreferences({
-                    ...defaultWorkspacePreferences,
-                    ...data.workspacePreferences,
-                });
+                localStorage.setItem("bugwise_profile", JSON.stringify(mergedProfile));
+                localStorage.setItem("bugwise_notification_preferences", JSON.stringify(mergedNotifications));
+                localStorage.setItem("bugwise_ai_preferences", JSON.stringify(mergedAi));
+                localStorage.setItem("bugwise_workspace_preferences", JSON.stringify(mergedWorkspace));
+                window.dispatchEvent(new Event("bugwise-settings-change"));
 
             } catch (error) {
                 if (!cancelled) {
@@ -328,6 +324,7 @@ export default function Settings() {
             // Keep BugWise in Dark Mode.
             document.documentElement.dataset.theme = "dark";
             document.documentElement.style.colorScheme = "dark";
+            window.dispatchEvent(new Event("bugwise-settings-change"));
 
             setSaved(true);
 

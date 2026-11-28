@@ -105,7 +105,23 @@ export default function Dashboard() {
     };
 
     useEffect(() => {
-        fetchDashboard();
+        let cancelled = false;
+        (async () => {
+            try {
+                const data = await api.get("/api/v1/bugs/?skip=0&limit=100");
+                if (!cancelled) {
+                    setReports(Array.isArray(data) ? data : []);
+                    setError("");
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    setError(err.message || "Unable to load dashboard information.");
+                }
+            } finally {
+                if (!cancelled) setLoading(false);
+            }
+        })();
+        return () => { cancelled = true; };
     }, []);
 
     const statistics = useMemo(() => {
@@ -115,7 +131,7 @@ export default function Dashboard() {
                 (report) => report.status === "Submitted"
             ).length,
             underReview: reports.filter(
-                (report) => report.status === "Under Review"
+                (report) => report.status === "In Progress" || report.status === "Triaged"
             ).length,
             resolved: reports.filter(
                 (report) => report.status === "Resolved"

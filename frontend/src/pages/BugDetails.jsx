@@ -51,8 +51,29 @@ export default function BugDetails() {
     }, [bugReportId]);
 
     useEffect(() => {
-        loadReport();
-    }, [loadReport]);
+        let cancelled = false;
+        (async () => {
+            try {
+                const response = await api.get(`/api/v1/bugs/${bugReportId}`);
+                const data = response?.data ?? response;
+                if (!cancelled) {
+                    setReport(data?.report ?? data);
+                    setError("");
+                }
+            } catch (err) {
+                if (!cancelled) {
+                    setError(
+                        err.message ||
+                        "Unable to retrieve this bug report. Please try again."
+                    );
+                    setReport(null);
+                }
+            } finally {
+                if (!cancelled) setLoading(false);
+            }
+        })();
+        return () => { cancelled = true; };
+    }, [bugReportId]);
 
     const [actionState, setActionState] = useState({ busy: false, message: "", error: "" });
 

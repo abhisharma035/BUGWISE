@@ -90,11 +90,10 @@ async def lifespan(app: FastAPI):
     print("========================================")
 
     # Load all trained models into memory.
-    model_status = await run_in_threadpool(model_loader.load_all)
+    await run_in_threadpool(model_loader.load_all)
 
     # Make the model loader accessible to API routes.
     app.state.model_loader = model_loader
-    app.state.model_status = model_status
 
     # Build the verified historical duplicate-search index once.
     app.state.duplicate_service = await run_in_threadpool(

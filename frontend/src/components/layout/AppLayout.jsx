@@ -1,11 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Sidebar from "./Sidebar";
 import Topbar from "./Topbar";
 import { getWorkspacePreferences } from "../../services/auth";
 
 export default function AppLayout({ children }) {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-    const { compact } = getWorkspacePreferences();
+    const [compact, setCompact] = useState(() => getWorkspacePreferences().compact);
+
+    useEffect(() => {
+        const sync = () => setCompact(getWorkspacePreferences().compact);
+        window.addEventListener("bugwise-settings-change", sync);
+        return () => window.removeEventListener("bugwise-settings-change", sync);
+    }, []);
 
     const closeSidebar = () => setIsSidebarOpen(false);
 
