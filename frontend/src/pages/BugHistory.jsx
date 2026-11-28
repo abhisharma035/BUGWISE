@@ -1,3 +1,4 @@
+import { getPriority } from "../utils/format";
 
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -34,7 +35,7 @@ function PriorityBadge({ priority }) {
 function StatusBadge({ status }) {
     const styles = {
         Submitted: "bg-blue-500/15 text-blue-400",
-        "Under Review": "bg-amber-500/15 text-amber-400",
+        "In Progress": "bg-amber-500/15 text-amber-400", Triaged: "bg-indigo-500/15 text-indigo-300", Duplicate: "bg-slate-500/15 text-slate-300",
         Resolved: "bg-emerald-500/15 text-emerald-400"
     };
 
@@ -98,7 +99,7 @@ export default function BugHistory() {
 
             const matchesPriority =
                 priorityFilter === "All" ||
-                report.priority === priorityFilter;
+                getPriority(report) === priorityFilter;
 
             const matchesStatus =
                 statusFilter === "All" ||
@@ -115,7 +116,7 @@ export default function BugHistory() {
     };
 
     const underReviewCount = reports.filter(
-        (report) => report.status === "Under Review"
+        (report) => report.status === "In Progress"
     ).length;
 
     const resolvedCount = reports.filter(
@@ -165,7 +166,7 @@ export default function BugHistory() {
                 </div>
 
                 <div className="rounded-2xl border border-slate-700 bg-[#111c2e] p-5">
-                    <p className="text-sm text-slate-400">Under Review</p>
+                    <p className="text-sm text-slate-400">In Progress</p>
                     <h2 className="mt-2 text-3xl font-bold text-amber-400">
                         {underReviewCount}
                     </h2>
@@ -223,7 +224,7 @@ export default function BugHistory() {
                         >
                             <option value="All">All Statuses</option>
                             <option value="Submitted">Submitted</option>
-                            <option value="Under Review">Under Review</option>
+                            <option value="Triaged">Triaged</option><option value="In Progress">In Progress</option><option value="Duplicate">Duplicate</option>
                             <option value="Resolved">Resolved</option>
                         </select>
 
@@ -330,7 +331,7 @@ export default function BugHistory() {
                                         </td>
 
                                         <td className="px-5 py-4">
-                                            <PriorityBadge priority={report.priority} />
+                                            <PriorityBadge priority={getPriority(report)} />
                                         </td>
 
                                         <td className="px-5 py-4">

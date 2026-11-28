@@ -101,6 +101,27 @@ class FeedbackService:
 
         document["_id"] = result.inserted_id
 
+        # Record the review outcome on the bug report so that
+        # reviewed items leave the human-review queue.
+        review_status = (
+            "Needs Revision"
+            if feedback.decision == "needs_revision"
+            else "Reviewed"
+        )
+
+        update_fields = {
+            "review_status": review_status,
+            "updated_at": document["created_at"]
+        }
+
+        if feedback.corrected_team:
+            update_fields["assigned_team"] = feedback.corrected_team
+
+        await self.bug_collection.update_one(
+            {"_id": bug_id},
+            {"$set": update_fields}
+        )
+
         return self.serialize_feedback(document)
 
     async def get_feedback_for_bug(

@@ -8,7 +8,8 @@ async def initialize_database(db):
     required_collections = [
         "bug_reports",
         "bug_analyses",
-        "feedback"
+        "feedback",
+        "workspace_settings"
     ]
 
     # Find collections that already exist.

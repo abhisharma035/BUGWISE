@@ -11,13 +11,23 @@ from app.rag.rag_service import BugWiseRAGService
 
 from app.api.routes.rag import router as rag_router
 
+from app.api.routes.settings import router as settings_router
+
+from app.api.routes.explanation import router as explanation_router
+
+from app.core.config import get_cors_origins, get_ollama_model
+
+from app.core.security import require_api_key
+
+from starlette.concurrency import run_in_threadpool
+
 from contextlib import asynccontextmanager
 
 from app.api.routes.bug_analyses import router as bug_analyses_router
 
 from app.db.database import connect_to_mongodb, close_mongodb
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.ml.model_loader import model_loader
@@ -67,28 +77,29 @@ async def lifespan(app: FastAPI):
     print("========================================")
 
     # Load all trained models into memory.
-    model_status = model_loader.load_all()
+    model_status = await run_in_threadpool(model_loader.load_all)
 
     # Make the model loader accessible to API routes.
     app.state.model_loader = model_loader
     app.state.model_status = model_status
 
     # Build the verified historical duplicate-search index once.
-    app.state.duplicate_service = DuplicateDetectionService(
+    app.state.duplicate_service = await run_in_threadpool(
+        DuplicateDetectionService,
         model_loader.duplicate_model
     )
 
     # Initialize the historical RAG retrieval service.
     print("\nInitializing BugWise RAG retrieval...")
-    app.state.rag_service = BugWiseRAGService()
+    app.state.rag_service = await run_in_threadpool(BugWiseRAGService)
 
     # Initialize the local LLM generation service.
     print("\nInitializing BugWise RAG generation...")
 
-    app.state.rag_generation_service = (
-        BugWiseRAGGenerationService(
+    app.state.rag_generation_service = await run_in_threadpool(
+        lambda: BugWiseRAGGenerationService(
             rag_service=app.state.rag_service,
-            model_name="llama3.2:3b"
+            model_name=get_ollama_model()
         )
     )
 
@@ -148,30 +159,33 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=get_cors_origins(),
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "OPTIONS"],
+    allow_headers=["Content-Type", "X-API-Key"],
+    expose_headers=["X-Total-Count"],
 )
 
 # ============================================================
 # REGISTER API ROUTES
 # ============================================================
 
-app.include_router(priority_router)
-app.include_router(team_router)
-app.include_router(resolution_router)
-app.include_router(duplicate_router)
-app.include_router(rag_router)
-app.include_router(bug_reports_router)
-app.include_router(bug_analyses_router)
-app.include_router(feedback_router)
-app.include_router(unified_analysis_router)
+protected = [Depends(require_api_key)]
+
+for _router in (
+    priority_router,
+    team_router,
+    resolution_router,
+    duplicate_router,
+    rag_router,
+    bug_reports_router,
+    bug_analyses_router,
+    feedback_router,
+    unified_analysis_router,
+    explanation_router,
+    settings_router,
+):
+    app.include_router(_router, dependencies=protected)
 
 # ============================================================
 # ROOT ENDPOINT

@@ -214,7 +214,8 @@ class ModelLoader:
             "feature_matrix",
             "index_records",
             "historical_cutoff",
-            "thresholds"
+            "thresholds",
+            "maximum_candidates"
         }
 
         if not isinstance(duplicate_model, dict):

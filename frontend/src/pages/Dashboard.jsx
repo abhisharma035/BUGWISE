@@ -7,7 +7,6 @@ import {
     ClipboardList,
     Clock3,
     CheckCircle2,
-    ShieldAlert,
     ArrowRight,
     ArrowUpRight,
     Sparkles,
@@ -15,7 +14,6 @@ import {
     AlertCircle,
     RefreshCw,
     LoaderCircle,
-    Users,
 } from "lucide-react";
 
 import PageHeader from "../components/common/PageHeader";

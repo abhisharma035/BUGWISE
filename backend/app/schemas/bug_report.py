@@ -1,8 +1,25 @@
 
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+
+
+BugStatus = Literal[
+    "Submitted",
+    "Triaged",
+    "In Progress",
+    "Resolved",
+    "Duplicate",
+]
+
+ALLOWED_STATUSES = (
+    "Submitted",
+    "Triaged",
+    "In Progress",
+    "Resolved",
+    "Duplicate",
+)
 
 
 class BugReportCreate(BaseModel):
@@ -41,6 +58,23 @@ class BugReportCreate(BaseModel):
     )
 
 
+class BugReportUpdate(BaseModel):
+    """Fields that can be changed after a bug report is created."""
+
+    model_config = ConfigDict(
+        str_strip_whitespace=True,
+        extra="forbid"
+    )
+
+    status: BugStatus | None = None
+
+    assigned_team: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=120
+    )
+
+
 class BugReportResponse(BaseModel):
     """Structure returned when retrieving a bug report."""
 
@@ -52,6 +86,11 @@ class BugReportResponse(BaseModel):
     environment: str | None = None
     status: str
     created_at: datetime
+
+    # Lifecycle / review metadata.
+    assigned_team: str | None = None
+    review_status: str | None = None
+    updated_at: datetime | None = None
 
     # Latest saved AI analysis, if one exists.
     has_analysis: bool = False

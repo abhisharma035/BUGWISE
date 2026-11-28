@@ -1,4 +1,5 @@
 
+import { useCallback, useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 
 import {
@@ -11,78 +12,166 @@ import {
     FileText,
     Sparkles,
     AlertCircle,
-    Clock3
+    Clock3,
+    RefreshCw,
+    LoaderCircle,
 } from "lucide-react";
 
 import PageHeader from "../components/common/PageHeader";
-
-const SAMPLE_BUG_ID = "6b09fba60bb7f2a38d46393d";
-
-// Details from the previously submitted BugWise report.
-const sampleBug = {
-    summary: "Application crashes when submitting login form",
-
-    description:
-        "The application crashes after entering valid login credentials and clicking the submit button. The issue occurs consistently.",
-
-    project: "BugWise",
-    component: "Authentication",
-    environment: "Windows 11, Chrome browser",
-
-    status: "Submitted",
-    createdAt: "27 November 2026"
-};
+import { api } from "../services/api";
+import { BUG_STATUSES } from "../utils/format";
 
 export default function BugDetails() {
     const { bugReportId } = useParams();
 
-    const report =
-        bugReportId === SAMPLE_BUG_ID ? sampleBug : null;
+    const [report, setReport] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-    if (!report) {
+    const loadReport = useCallback(async () => {
+        try {
+            setLoading(true);
+            setError("");
+
+            const response = await api.get(`/api/v1/bugs/${bugReportId}`);
+            const data = response?.data ?? response;
+
+            setReport(data?.report ?? data);
+        } catch (err) {
+            console.error("Failed to load bug report:", err);
+
+            setError(
+                err.message ||
+                "Unable to retrieve this bug report. Please try again."
+            );
+            setReport(null);
+        } finally {
+            setLoading(false);
+        }
+    }, [bugReportId]);
+
+    useEffect(() => {
+        loadReport();
+    }, [loadReport]);
+
+    const [actionState, setActionState] = useState({ busy: false, message: "", error: "" });
+
+    const updateStatus = async (nextStatus) => {
+        setActionState({ busy: true, message: "", error: "" });
+
+        try {
+            const updated = await api.patch(`/api/v1/bugs/${bugReportId}`, {
+                status: nextStatus,
+            });
+
+            setReport(updated);
+            setActionState({ busy: false, message: `Status changed to ${nextStatus}.`, error: "" });
+        } catch (err) {
+            setActionState({ busy: false, message: "", error: err.message });
+        }
+    };
+
+    const analyzeNow = async () => {
+        setActionState({ busy: true, message: "", error: "" });
+
+        try {
+            await api.post(`/api/v1/bugs/${bugReportId}/analyze?top_k=5`);
+            await loadReport();
+            setActionState({ busy: false, message: "AI analysis completed.", error: "" });
+        } catch (err) {
+            setActionState({ busy: false, message: "", error: err.message });
+        }
+    };
+
+    const formatDate = (value) => {
+        if (!value) return "Not available";
+
+        const date = new Date(value);
+
+        if (Number.isNaN(date.getTime())) return "Not available";
+
+        return date.toLocaleString();
+    };
+
+    const statusStyles = {
+        Submitted: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+        Triaged: "bg-indigo-500/10 text-indigo-300 border-indigo-500/20",
+        "In Progress": "bg-amber-500/10 text-amber-400 border-amber-500/20",
+        Resolved: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+        Duplicate: "bg-slate-500/10 text-slate-400 border-slate-500/20",
+    };
+
+    if (loading) {
         return (
             <div className="space-y-6">
+                <PageHeader
+                    title="Bug Details"
+                    description="Retrieving the selected bug report."
+                    eyebrow="BUGWISE WORKSPACE"
+                />
 
+                <div className="bw-card flex flex-col items-center justify-center gap-3 py-16">
+                    <LoaderCircle className="animate-spin text-blue-400" size={32} />
+                    <p className="text-sm text-slate-400">Loading bug report...</p>
+                </div>
+            </div>
+        );
+    }
+
+    if (error || !report) {
+        return (
+            <div className="space-y-6">
                 <PageHeader
                     title="Bug Details"
                     description="View information about a submitted software issue."
                     eyebrow="BUGWISE WORKSPACE"
                 />
 
-                <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-
+                <div className="bw-card p-8 text-center">
                     <AlertCircle
                         size={40}
-                        className="mx-auto mb-4 text-slate-400"
+                        className="mx-auto mb-4 text-red-400"
                     />
 
-                    <h2 className="text-lg font-bold text-slate-800">
-                        Preview record details unavailable
+                    <h2 className="text-lg font-bold text-white">
+                        Unable to load bug report
                     </h2>
 
-                    <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
-                        This is an illustrative record from the Bug History
-                        preview. Its full details will be retrieved from
-                        MongoDB through FastAPI in Phase 8.
+                    <p className="mx-auto mt-2 max-w-md text-sm text-slate-400">
+                        {error || "The requested bug report could not be found."}
                     </p>
 
-                    <Link
-                        to="/bugs"
-                        className="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700"
-                    >
-                        <ArrowLeft size={17} />
-                        Back to Bug History
-                    </Link>
+                    <div className="mt-6 flex justify-center gap-3">
+                        <button
+                            onClick={loadReport}
+                            className="bw-button-primary inline-flex items-center gap-2"
+                        >
+                            <RefreshCw size={16} />
+                            Retry
+                        </button>
 
+                        <Link
+                            to="/bugs"
+                            className="bw-button-secondary inline-flex items-center gap-2"
+                        >
+                            <ArrowLeft size={16} />
+                            Bug History
+                        </Link>
+                    </div>
                 </div>
             </div>
         );
     }
 
+    const summary = report.summary || "Untitled bug report";
+    const description = report.description || "No description provided.";
+    const project = report.project_name || "Not specified";
+    const component = report.component || "Not specified";
+    const environment = report.environment || "Not specified";
+    const status = report.status || "Unknown";
+
     return (
         <div className="space-y-7">
-
-            {/* Page heading */}
             <PageHeader
                 title="Bug Details"
                 description="Review the submitted bug report and its technical information."
@@ -90,193 +179,200 @@ export default function BugDetails() {
                 action={
                     <Link
                         to="/bugs"
-                        className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                        className="bw-button-secondary inline-flex items-center gap-2"
                     >
-                        <ArrowLeft size={17} />
+                        <ArrowLeft size={16} />
                         Back to History
                     </Link>
                 }
             />
 
-            {/* Preview notice */}
-            <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
-
-                <AlertCircle
-                    size={20}
-                    className="mt-0.5 shrink-0 text-blue-600"
-                />
-
-                <p className="text-sm leading-6 text-blue-700">
-                    Displaying the previously submitted BugWise report.
-                    Dynamic report retrieval will be implemented in Phase 8.
-                </p>
-
-            </div>
-
-            {/* Main report card */}
-            <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-                <div className="flex flex-col justify-between gap-4 border-b border-slate-100 p-6 sm:flex-row sm:items-start">
-
+            {/* Main report */}
+            <section className="bw-card overflow-hidden">
+                <div className="flex flex-col justify-between gap-4 border-b border-slate-700/60 p-6 sm:flex-row sm:items-start">
                     <div className="flex items-start gap-4">
-
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
                             <Bug size={24} />
                         </div>
 
-                        <div>
-                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        <div className="min-w-0">
+                            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                                 Bug Report
                             </p>
 
-                            <h2 className="mt-2 text-xl font-bold text-slate-900">
-                                {report.summary}
+                            <h2 className="mt-2 text-xl font-bold text-white">
+                                {summary}
                             </h2>
 
                             <p className="mt-2 break-all text-xs text-slate-500">
-                                ID: {bugReportId}
+                                Report ID: {report.id || bugReportId}
                             </p>
                         </div>
-
                     </div>
 
-                    <span className="w-fit rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
-                        {report.status}
+                    <span
+                        className={`w-fit rounded-full border px-3 py-1.5 text-xs font-semibold ${statusStyles[status] ||
+                            "border-slate-600 bg-slate-700/30 text-slate-300"
+                            }`}
+                    >
+                        {status}
                     </span>
-
                 </div>
 
                 {/* Report information */}
-                <div className="grid grid-cols-1 gap-5 p-6 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-6 p-6 sm:grid-cols-2">
+                    <InfoItem
+                        icon={FolderKanban}
+                        label="Project"
+                        value={project}
+                    />
 
-                    <div className="flex items-start gap-3">
-                        <FolderKanban size={19} className="mt-0.5 text-slate-400" />
+                    <InfoItem
+                        icon={Layers}
+                        label="Affected Component"
+                        value={component}
+                    />
 
-                        <div>
-                            <p className="text-xs text-slate-500">Project</p>
-                            <p className="mt-1 text-sm font-semibold text-slate-800">
-                                {report.project}
-                            </p>
-                        </div>
-                    </div>
+                    <InfoItem
+                        icon={Monitor}
+                        label="Environment"
+                        value={environment}
+                    />
 
-                    <div className="flex items-start gap-3">
-                        <Layers size={19} className="mt-0.5 text-slate-400" />
-
-                        <div>
-                            <p className="text-xs text-slate-500">Affected Component</p>
-                            <p className="mt-1 text-sm font-semibold text-slate-800">
-                                {report.component}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                        <Monitor size={19} className="mt-0.5 text-slate-400" />
-
-                        <div>
-                            <p className="text-xs text-slate-500">Environment</p>
-                            <p className="mt-1 text-sm font-semibold text-slate-800">
-                                {report.environment}
-                            </p>
-                        </div>
-                    </div>
-
-                    <div className="flex items-start gap-3">
-                        <CalendarDays size={19} className="mt-0.5 text-slate-400" />
-
-                        <div>
-                            <p className="text-xs text-slate-500">Created Date</p>
-                            <p className="mt-1 text-sm font-semibold text-slate-800">
-                                {report.createdAt}
-                            </p>
-                        </div>
-                    </div>
-
+                    <InfoItem
+                        icon={CalendarDays}
+                        label="Created Date"
+                        value={formatDate(report.created_at)}
+                    />
                 </div>
-
             </section>
 
-            {/* Bug description */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-
+            {/* Description */}
+            <section className="bw-card p-6">
                 <div className="flex items-center gap-3">
-
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
                         <FileText size={20} />
                     </div>
 
-                    <h2 className="font-bold text-slate-900">
-                        Bug Description
-                    </h2>
-
+                    <h2 className="font-bold text-white">Bug Description</h2>
                 </div>
 
-                <p className="mt-5 text-sm leading-7 text-slate-600">
-                    {report.description}
+                <p className="mt-5 whitespace-pre-wrap text-sm leading-7 text-slate-300">
+                    {description}
                 </p>
-
             </section>
 
-            {/* Current status */}
-            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-
+            {/* Status */}
+            <section className="bw-card p-6">
                 <div className="flex items-center gap-3">
-                    <Clock3 size={21} className="text-amber-600" />
-
-                    <h2 className="font-bold text-slate-900">
-                        Current Report Status
-                    </h2>
+                    <Clock3 size={21} className="text-amber-400" />
+                    <h2 className="font-bold text-white">Current Report Status</h2>
                 </div>
 
-                <div className="mt-4 flex items-center gap-3 rounded-xl bg-blue-50 p-4">
-                    <span className="h-2.5 w-2.5 rounded-full bg-blue-600" />
+                <div className="mt-4 flex items-center gap-3 rounded-xl border border-slate-700 bg-slate-800/50 p-4">
+                    <span className="h-2.5 w-2.5 rounded-full bg-blue-400" />
 
                     <div>
-                        <p className="text-sm font-semibold text-blue-900">
-                            {report.status}
-                        </p>
-
-                        <p className="mt-1 text-xs text-blue-700">
-                            This report has been submitted and is available for analysis.
+                        <p className="text-sm font-semibold text-white">{status}</p>
+                        <p className="mt-1 text-xs text-slate-400">
+                            Current status retrieved from the bug report record.
                         </p>
                     </div>
                 </div>
 
+                <div className="mt-4 flex flex-wrap items-center gap-3">
+                    <label htmlFor="bug-status" className="text-sm text-slate-400">
+                        Change status
+                    </label>
+
+                    <select
+                        id="bug-status"
+                        value={status}
+                        disabled={actionState.busy}
+                        onChange={(event) => updateStatus(event.target.value)}
+                        className="bw-input w-auto"
+                    >
+                        {BUG_STATUSES.map((option) => (
+                            <option key={option} value={option}>{option}</option>
+                        ))}
+                    </select>
+
+                    {report.assigned_team && (
+                        <span className="text-xs text-slate-400">
+                            Assigned team: <strong className="text-slate-200">{report.assigned_team}</strong>
+                        </span>
+                    )}
+
+                    {report.review_status && (
+                        <span className="text-xs text-slate-400">
+                            Review: <strong className="text-slate-200">{report.review_status}</strong>
+                        </span>
+                    )}
+                </div>
+
+                {actionState.message && (
+                    <p role="status" className="mt-3 text-sm text-emerald-300">{actionState.message}</p>
+                )}
+                {actionState.error && (
+                    <p role="alert" className="mt-3 text-sm text-rose-300">{actionState.error}</p>
+                )}
             </section>
 
-            {/* AI analysis action */}
-            <section className="rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 p-6">
-
+            {/* AI Analysis */}
+            <section className="rounded-2xl border border-blue-500/30 bg-gradient-to-r from-blue-950/50 to-indigo-950/40 p-6">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-
                     <div>
                         <div className="flex items-center gap-2">
-                            <Sparkles size={20} className="text-blue-600" />
+                            <Sparkles size={20} className="text-blue-400" />
 
-                            <h2 className="font-bold text-slate-900">
+                            <h2 className="font-bold text-white">
                                 Intelligent Bug Analysis
                             </h2>
                         </div>
 
-                        <p className="mt-2 text-sm leading-6 text-slate-600">
-                            View priority prediction, team recommendation,
-                            duplicate detection and historical debugging insights.
+                        <p className="mt-2 text-sm leading-6 text-slate-400">
+                            View priority prediction, team recommendation, duplicate
+                            detection, resolution estimates and historical debugging
+                            insights for this report.
                         </p>
                     </div>
 
-                    <Link
-                        to={`/analysis/${bugReportId}`}
-                        className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-700"
-                    >
-                        View AI Analysis
-                        <Sparkles size={17} />
-                    </Link>
-
+                    {report.has_analysis ? (
+                        <Link
+                            to={`/analysis/${bugReportId}`}
+                            className="bw-button-primary inline-flex shrink-0 items-center justify-center gap-2"
+                        >
+                            View AI Analysis
+                            <Sparkles size={17} />
+                        </Link>
+                    ) : (
+                        <button
+                            type="button"
+                            onClick={analyzeNow}
+                            disabled={actionState.busy}
+                            className="bw-button-primary inline-flex shrink-0 items-center justify-center gap-2"
+                        >
+                            {actionState.busy ? "Analyzing..." : "Analyze now"}
+                            <Sparkles size={17} />
+                        </button>
+                    )}
                 </div>
-
             </section>
+        </div>
+    );
+}
 
+function InfoItem({ icon: Icon, label, value }) {
+    return (
+        <div className="flex items-start gap-3">
+            <Icon size={19} className="mt-0.5 shrink-0 text-slate-400" />
+
+            <div className="min-w-0">
+                <p className="text-xs text-slate-500">{label}</p>
+                <p className="mt-1 break-words text-sm font-semibold text-slate-200">
+                    {value}
+                </p>
+            </div>
         </div>
     );
 }

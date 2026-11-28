@@ -19,6 +19,7 @@ import {
 
 import PageHeader from "../components/common/PageHeader";
 import api from "../services/api";
+import { formatNumber, formatPercent } from "../utils/format";
 
 function SectionCard({ icon: Icon, title, action, children }) {
     return (
@@ -86,26 +87,6 @@ function PriorityBadge({ priority }) {
     );
 }
 
-function formatNumber(value, digits = 2) {
-    if (value === null || value === undefined || value === "") {
-        return "N/A";
-    }
-
-    const number = Number(value);
-
-    return Number.isFinite(number)
-        ? number.toFixed(digits)
-        : String(value);
-}
-
-function formatPercent(value) {
-    if (value === null || value === undefined) {
-        return "N/A";
-    }
-
-    return `${(Number(value) * 100).toFixed(2)}%`;
-}
-
 function formatDate(value) {
     if (!value) return "N/A";
 
@@ -126,6 +107,82 @@ function getAnalysisRecord(response) {
     }
 
     return response || null;
+}
+
+function ExplanationPanel({ bugReportId }) {
+    const [data, setData] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState("");
+
+    const explain = async () => {
+        setLoading(true);
+        setError("");
+
+        try {
+            setData(await api.get(`/api/v1/bugs/${bugReportId}/explanation`));
+        } catch (err) {
+            setError(err.message || "Could not explain this prediction.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const TermList = ({ title, terms, tone }) => (
+        <div>
+            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">
+                {title}
+            </h4>
+
+            {terms.length === 0 ? (
+                <p className="text-xs text-slate-500">None found.</p>
+            ) : (
+                <ul className="space-y-1.5">
+                    {terms.map((item) => (
+                        <li
+                            key={item.term}
+                            className="flex items-center justify-between rounded-lg border border-slate-700/60 px-3 py-1.5 text-sm"
+                        >
+                            <span className="text-slate-200">{item.term}</span>
+                            <span className={tone}>{formatNumber(item.contribution, 3)}</span>
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </div>
+    );
+
+    return (
+        <SectionCard
+            icon={FileSearch}
+            title="Why this priority?"
+            action={
+                <button
+                    type="button"
+                    onClick={explain}
+                    disabled={loading}
+                    className="bw-button-secondary"
+                >
+                    {loading ? "Explaining..." : data ? "Refresh" : "Explain prediction"}
+                </button>
+            }
+        >
+            {error && <p className="text-sm text-rose-300">{error}</p>}
+
+            {!data && !error && (
+                <p className="text-sm text-slate-400">
+                    See which words in the report pushed the model toward its predicted priority.
+                </p>
+            )}
+
+            {data && (
+                <div className="grid gap-5 md:grid-cols-2">
+                    <TermList title="Supports prediction" terms={data.supporting_terms || []} tone="text-emerald-300" />
+                    <TermList title="Argues against" terms={data.opposing_terms || []} tone="text-rose-300" />
+                    <p className="text-xs text-slate-500 md:col-span-2">{data.note}</p>
+                </div>
+            )}
+        </SectionCard>
+    );
 }
 
 export default function AnalysisResults() {
@@ -397,9 +454,7 @@ export default function AnalysisResults() {
 
                     <div className="text-right">
                         <p className="text-2xl font-bold text-slate-100">
-                            {formatNumber(
-                                priority.predicted_class_score * 100
-                            )}%
+                            {formatPercent(priority.predicted_class_score, 1)}
                         </p>
 
                         <p className="text-xs text-slate-500">
@@ -783,6 +838,8 @@ export default function AnalysisResults() {
                 </p>
             </div>
 
+            <ExplanationPanel bugReportId={bugReportId} />
+
             {/* Bottom actions */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
                 <Link
@@ -794,7 +851,7 @@ export default function AnalysisResults() {
                 </Link>
 
                 <Link
-                    to="/review"
+                    to={`/review?bug=${bugReportId}`}
                     className="bw-button-primary"
                 >
                     Go to Human Review

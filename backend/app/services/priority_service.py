@@ -82,7 +82,7 @@ def predict_priority(summary, description, priority_model):
     }
 
     # Highest model score for the selected prediction.
-    predicted_score = max(class_scores.values())
+    predicted_score = class_scores[str(predicted_priority)]
 
     # --------------------------------------------------------
     # 5. PREPARE RESPONSE

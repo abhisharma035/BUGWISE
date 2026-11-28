@@ -9,6 +9,7 @@ from the trained Phase 3 priority model.
 import logging
 
 from fastapi import APIRouter, HTTPException, Request
+from starlette.concurrency import run_in_threadpool
 
 from app.schemas.priority import (
     PriorityPredictionRequest,
@@ -84,10 +85,11 @@ async def predict_bug_priority(
 
     try:
 
-        result = predict_priority(
-            summary=payload.summary,
-            description=payload.description,
-            priority_model=loader.priority_model
+        result = await run_in_threadpool(
+            predict_priority,
+            payload.summary,
+            payload.description,
+            loader.priority_model
         )
 
         # ----------------------------------------------------

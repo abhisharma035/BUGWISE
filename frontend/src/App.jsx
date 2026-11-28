@@ -1,9 +1,6 @@
 
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-} from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import AppLayout from "./components/layout/AppLayout";
 
@@ -19,6 +16,15 @@ import HelpSupport from "./pages/HelpSupport";
 import NotFound from "./pages/NotFound";
 
 function App() {
+  useEffect(() => {
+    // Keep BugWise permanently in Dark Mode.
+    document.documentElement.dataset.theme = "dark";
+    document.documentElement.style.colorScheme = "dark";
+
+    // Remove the old saved theme preference.
+    localStorage.removeItem("bugwise_theme");
+  }, []);
+
   return (
     <BrowserRouter>
       <AppLayout>

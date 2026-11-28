@@ -1,14 +1,47 @@
-
 const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+    import.meta.env?.VITE_API_BASE_URL || "http://127.0.0.1:8000";
 
-export async function apiRequest(endpoint, options = {}) {
+const API_KEY = import.meta.env?.VITE_API_KEY || "";
+
+/** Turn a FastAPI error body (string, {detail}, or 422 list) into text. */
+export function extractErrorMessage(data) {
+    if (typeof data === "string") {
+        return data || "API request failed.";
+    }
+
+    if (data && typeof data === "object") {
+        const detail = data.detail ?? data.message;
+
+        if (Array.isArray(detail)) {
+            return detail
+                .map((item) => {
+                    const field = Array.isArray(item?.loc)
+                        ? item.loc.filter((part) => part !== "body").join(".")
+                        : "";
+                    const text = item?.msg || "Invalid value";
+                    return field ? `${field}: ${text}` : text;
+                })
+                .join("; ");
+        }
+
+        if (typeof detail === "string" && detail) {
+            return detail;
+        }
+    }
+
+    return "API request failed.";
+}
+
+export async function apiRequestWithMeta(endpoint, options = {}) {
+    const headers = {
+        "Content-Type": "application/json",
+        ...(API_KEY ? { "X-API-Key": API_KEY } : {}),
+        ...options.headers,
+    };
+
     const response = await fetch(`${API_BASE_URL}${endpoint}`, {
         ...options,
-        headers: {
-            "Content-Type": "application/json",
-            ...options.headers,
-        },
+        headers,
     });
 
     const contentType = response.headers.get("content-type");
@@ -17,14 +50,20 @@ export async function apiRequest(endpoint, options = {}) {
         : await response.text();
 
     if (!response.ok) {
-        const message =
-            typeof data === "object" && data !== null
-                ? data.detail || data.message || "API request failed."
-                : data || "API request failed.";
-
-        throw new Error(message);
+        throw new Error(extractErrorMessage(data));
     }
 
+    const totalHeader = response.headers.get("X-Total-Count");
+    const total = totalHeader === null ? null : Number(totalHeader);
+
+    return {
+        data,
+        total: Number.isFinite(total) ? total : null,
+    };
+}
+
+export async function apiRequest(endpoint, options = {}) {
+    const { data } = await apiRequestWithMeta(endpoint, options);
     return data;
 }
 
@@ -32,15 +71,24 @@ export const api = {
     get: (endpoint) =>
         apiRequest(endpoint),
 
+    getWithMeta: (endpoint) =>
+        apiRequestWithMeta(endpoint),
+
     post: (endpoint, body) =>
         apiRequest(endpoint, {
             method: "POST",
-            body: JSON.stringify(body),
+            body: body === undefined ? undefined : JSON.stringify(body),
         }),
 
     put: (endpoint, body) =>
         apiRequest(endpoint, {
             method: "PUT",
+            body: JSON.stringify(body),
+        }),
+
+    patch: (endpoint, body) =>
+        apiRequest(endpoint, {
+            method: "PATCH",
             body: JSON.stringify(body),
         }),
 
