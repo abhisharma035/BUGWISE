@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
     FilePlus2,
@@ -10,9 +10,12 @@ import {
     Info,
     CheckCircle2,
     FileText,
+    AlertCircle,
+    LoaderCircle,
 } from "lucide-react";
 
 import PageHeader from "../components/common/PageHeader";
+import api from "../services/api";
 
 const initialForm = {
     summary: "",
@@ -23,8 +26,11 @@ const initialForm = {
 };
 
 export default function SubmitBug() {
+    const navigate = useNavigate();
+
     const [formData, setFormData] = useState(initialForm);
-    const [notice, setNotice] = useState("");
+    const [notice, setNotice] = useState(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
 
     const handleChange = (event) => {
         const { name, value } = event.target;
@@ -34,28 +40,80 @@ export default function SubmitBug() {
             [name]: value,
         }));
 
-        setNotice("");
+        setNotice(null);
     };
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
-        // Frontend validation only.
-        // Actual FastAPI submission will be connected in Phase 8.
-        setNotice(
-            "Your form is valid. Backend submission will be connected in Phase 8."
-        );
+        if (isSubmitting) return;
+
+        setIsSubmitting(true);
+        setNotice(null);
+
+        let savedReportId = null;
+
+        try {
+            const payload = {
+                summary: formData.summary.trim(),
+                description: formData.description.trim(),
+                project_name: formData.project_name.trim() || null,
+                component: formData.component.trim() || null,
+                environment: formData.environment.trim() || null,
+            };
+
+            // STEP 1: Save the bug report in MongoDB.
+            const report = await api.post(
+                "/api/v1/bugs/",
+                payload
+            );
+
+            savedReportId = report.id;
+
+            // Clear the form after successful report creation.
+            setFormData(initialForm);
+
+            setNotice({
+                type: "success",
+                message: "Bug report saved successfully. Starting AI analysis...",
+                id: report.id,
+            });
+
+            // STEP 2: Run the existing unified AI analysis.
+            const analysis = await api.post(
+                `/api/v1/bugs/${report.id}/analyze?top_k=5`
+            );
+
+            // STEP 3: Navigate to the analysis results page.
+            navigate(`/analysis/${report.id}`, {
+                state: {
+                    analysis,
+                },
+            });
+
+        } catch (error) {
+            setNotice({
+                type: "error",
+                message: savedReportId
+                    ? `Bug report was saved, but AI analysis failed: ${error.message}. You can retry the analysis later.`
+                    : error.message || "Unable to submit the bug report. Please try again.",
+                id: savedReportId,
+            });
+        } finally {
+            setIsSubmitting(false);
+        }
     };
 
     const handleReset = () => {
+        if (isSubmitting) return;
+
         setFormData(initialForm);
-        setNotice("");
+        setNotice(null);
     };
 
     return (
-        <div className="space-y-7">
+        <div className="space-y-7 animate-fade-up">
 
-            {/* Page heading */}
             <PageHeader
                 title="Submit Bug Report"
                 description="Provide details about the software issue. BugWise will use this information for intelligent bug analysis."
@@ -63,7 +121,7 @@ export default function SubmitBug() {
                 action={
                     <Link
                         to="/bugs"
-                        className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                        className="bw-button-secondary"
                     >
                         <ArrowLeft size={17} />
                         Back to Bug History
@@ -72,55 +130,60 @@ export default function SubmitBug() {
             />
 
             {/* Information banner */}
-            <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
+            <div className="flex items-start gap-3 rounded-xl border border-blue-500/30 bg-blue-500/10 p-4">
 
-                <Info className="mt-0.5 shrink-0 text-blue-600" size={20} />
+                <Info
+                    className="mt-0.5 shrink-0 text-blue-400"
+                    size={20}
+                />
 
                 <div>
-                    <p className="text-sm font-semibold text-blue-900">
+                    <p className="text-sm font-semibold text-blue-300">
                         Before submitting
                     </p>
 
-                    <p className="mt-1 text-sm leading-6 text-blue-700">
-                        Provide a clear summary and detailed description of the
-                        problem. Accurate information helps BugWise generate
-                        more useful analysis results.
+                    <p className="mt-1 text-sm leading-6 text-slate-300">
+                        Provide a clear summary and detailed description.
+                        Accurate information helps BugWise generate useful
+                        analysis results.
                     </p>
                 </div>
 
             </div>
 
             {/* Main form */}
-            <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="bw-card overflow-hidden">
 
-                {/* Form header */}
-                <div className="flex items-center gap-3 border-b border-slate-100 p-6">
+                <div className="flex items-center gap-3 border-b border-slate-700/70 p-6">
 
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
                         <FilePlus2 size={22} />
                     </div>
 
                     <div>
-                        <h2 className="font-bold text-slate-900">
+                        <h2 className="font-bold text-slate-100">
                             Bug Information
                         </h2>
 
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-slate-400">
                             Fields marked with * are required.
                         </p>
                     </div>
 
                 </div>
 
-                <form onSubmit={handleSubmit} className="space-y-7 p-6">
+                <form
+                    onSubmit={handleSubmit}
+                    className="space-y-7 p-6"
+                >
 
-                    {/* Summary */}
+                    {/* Bug Summary */}
                     <div>
                         <label
                             htmlFor="summary"
-                            className="mb-2 block text-sm font-semibold text-slate-700"
+                            className="mb-2 block text-sm font-semibold text-slate-200"
                         >
-                            Bug Summary <span className="text-rose-500">*</span>
+                            Bug Summary <span className="text-rose-400">*</span>
                         </label>
 
                         <input
@@ -133,21 +196,21 @@ export default function SubmitBug() {
                             value={formData.summary}
                             onChange={handleChange}
                             placeholder="Example: Application crashes during login"
-                            className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                            className="bw-input"
                         />
 
-                        <p className="mt-2 text-xs text-slate-400">
+                        <p className="mt-2 text-xs text-slate-500">
                             {formData.summary.length}/500 characters
                         </p>
                     </div>
 
-                    {/* Description */}
+                    {/* Bug Description */}
                     <div>
                         <label
                             htmlFor="description"
-                            className="mb-2 block text-sm font-semibold text-slate-700"
+                            className="mb-2 block text-sm font-semibold text-slate-200"
                         >
-                            Bug Description <span className="text-rose-500">*</span>
+                            Bug Description <span className="text-rose-400">*</span>
                         </label>
 
                         <textarea
@@ -160,10 +223,10 @@ export default function SubmitBug() {
                             value={formData.description}
                             onChange={handleChange}
                             placeholder="Describe the issue, steps to reproduce it, expected behavior and actual behavior..."
-                            className="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                            className="bw-input resize-y"
                         />
 
-                        <p className="mt-2 text-xs text-slate-400">
+                        <p className="mt-2 text-xs text-slate-500">
                             {formData.description.length}/20000 characters
                         </p>
                     </div>
@@ -174,7 +237,7 @@ export default function SubmitBug() {
                         <div>
                             <label
                                 htmlFor="project_name"
-                                className="mb-2 block text-sm font-semibold text-slate-700"
+                                className="mb-2 block text-sm font-semibold text-slate-200"
                             >
                                 Project Name
                             </label>
@@ -187,14 +250,14 @@ export default function SubmitBug() {
                                 value={formData.project_name}
                                 onChange={handleChange}
                                 placeholder="Example: BugWise"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                                className="bw-input"
                             />
                         </div>
 
                         <div>
                             <label
                                 htmlFor="component"
-                                className="mb-2 block text-sm font-semibold text-slate-700"
+                                className="mb-2 block text-sm font-semibold text-slate-200"
                             >
                                 Affected Component
                             </label>
@@ -207,7 +270,7 @@ export default function SubmitBug() {
                                 value={formData.component}
                                 onChange={handleChange}
                                 placeholder="Example: Authentication"
-                                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                                className="bw-input"
                             />
                         </div>
 
@@ -217,7 +280,7 @@ export default function SubmitBug() {
                     <div>
                         <label
                             htmlFor="environment"
-                            className="mb-2 block text-sm font-semibold text-slate-700"
+                            className="mb-2 block text-sm font-semibold text-slate-200"
                         >
                             Environment
                         </label>
@@ -230,39 +293,74 @@ export default function SubmitBug() {
                             value={formData.environment}
                             onChange={handleChange}
                             placeholder="Example: Windows 11, Chrome browser, React 19"
-                            className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-50"
+                            className="bw-input"
                         />
 
-                        <p className="mt-2 text-xs text-slate-400">
+                        <p className="mt-2 text-xs text-slate-500">
                             Specify the operating system, browser, software version
                             or other relevant environment details.
                         </p>
                     </div>
 
-                    {/* Success/validation notice */}
+                    {/* Success and error messages */}
                     {notice && (
                         <div
-                            role="status"
-                            className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4"
+                            role={notice.type === "error" ? "alert" : "status"}
+                            className={`flex items-start gap-3 rounded-xl border p-4 ${notice.type === "success"
+                                    ? "border-emerald-500/30 bg-emerald-500/10"
+                                    : "border-rose-500/30 bg-rose-500/10"
+                                }`}
                         >
-                            <CheckCircle2
-                                size={20}
-                                className="mt-0.5 shrink-0 text-emerald-600"
-                            />
 
-                            <p className="text-sm leading-6 text-emerald-800">
-                                {notice}
-                            </p>
+                            {notice.type === "success" ? (
+                                <CheckCircle2
+                                    size={20}
+                                    className="mt-0.5 shrink-0 text-emerald-400"
+                                />
+                            ) : (
+                                <AlertCircle
+                                    size={20}
+                                    className="mt-0.5 shrink-0 text-rose-400"
+                                />
+                            )}
+
+                            <div className="text-sm leading-6">
+
+                                <p className={
+                                    notice.type === "success"
+                                        ? "text-emerald-300"
+                                        : "text-rose-300"
+                                }>
+                                    {notice.message}
+                                </p>
+
+                                {notice.id && (
+                                    <p className="mt-2 break-all text-xs text-slate-300">
+                                        Report ID: {notice.id}
+                                    </p>
+                                )}
+
+                                {notice.id && (
+                                    <Link
+                                        to={`/bugs/${notice.id}`}
+                                        className="mt-2 inline-block font-semibold text-blue-400 hover:text-blue-300"
+                                    >
+                                        View submitted report →
+                                    </Link>
+                                )}
+
+                            </div>
                         </div>
                     )}
 
                     {/* Form actions */}
-                    <div className="flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-6 sm:flex-row">
+                    <div className="flex flex-col-reverse justify-end gap-3 border-t border-slate-700/70 pt-6 sm:flex-row">
 
                         <button
                             type="button"
                             onClick={handleReset}
-                            className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
+                            disabled={isSubmitting}
+                            className="bw-button-secondary"
                         >
                             <RotateCcw size={17} />
                             Clear Form
@@ -270,10 +368,25 @@ export default function SubmitBug() {
 
                         <button
                             type="submit"
-                            className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700"
+                            disabled={isSubmitting}
+                            className="bw-button-primary"
                         >
-                            <Send size={17} />
-                            Submit Bug Report
+
+                            {isSubmitting ? (
+                                <>
+                                    <LoaderCircle
+                                        size={17}
+                                        className="animate-spin"
+                                    />
+                                    Saving and analyzing...
+                                </>
+                            ) : (
+                                <>
+                                    <Send size={17} />
+                                    Submit Bug Report
+                                </>
+                            )}
+
                         </button>
 
                     </div>
@@ -281,21 +394,24 @@ export default function SubmitBug() {
                 </form>
             </div>
 
-            {/* Submission guidance */}
-            <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-white p-5">
+            {/* Workflow information */}
+            <div className="flex items-start gap-3 rounded-xl border border-slate-700 bg-slate-800/40 p-5">
 
-                <FileText size={21} className="mt-0.5 shrink-0 text-slate-500" />
+                <FileText
+                    size={21}
+                    className="mt-0.5 shrink-0 text-slate-400"
+                />
 
                 <div>
-                    <h3 className="text-sm font-semibold text-slate-800">
+                    <h3 className="text-sm font-semibold text-slate-200">
                         What happens next?
                     </h3>
 
-                    <p className="mt-1 text-sm leading-6 text-slate-500">
-                        Once backend integration is completed, your report will
-                        be stored in MongoDB and can be analyzed by BugWise's
-                        priority prediction, team recommendation, duplicate
-                        detection, resolution estimation and RAG services.
+                    <p className="mt-1 text-sm leading-6 text-slate-400">
+                        BugWise first saves your report in MongoDB and then
+                        automatically runs priority prediction, team
+                        recommendation, duplicate detection, resolution-time
+                        estimation and RAG analysis.
                     </p>
                 </div>
 

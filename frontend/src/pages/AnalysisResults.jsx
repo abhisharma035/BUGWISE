@@ -1,5 +1,6 @@
 
-import { useParams, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
 
 import {
     ArrowLeft,
@@ -9,100 +10,26 @@ import {
     Clock3,
     Copy,
     FileSearch,
-    CheckCircle2,
     AlertTriangle,
-    ArrowUpRight,
-    FileText
+    CheckCircle2,
+    LoaderCircle,
+    RefreshCw,
+    FileText,
 } from "lucide-react";
 
 import PageHeader from "../components/common/PageHeader";
+import api from "../services/api";
 
-// Preview data based on the previously tested unified API response.
-// This will be replaced by live API data during Phase 8.
-
-const preview = {
-    priority: {
-        predicted: "Normal",
-        score: 0.3316,
-        scores: {
-            High: 0.1773,
-            Low: 0.2479,
-            Normal: 0.3316,
-            Urgent: 0.2432
-        }
-    },
-
-    team: {
-        recommended: "Manual Triage",
-        primary: "Security Team",
-        secondary: "Performance & Reliability Team",
-        confidence: "Low",
-        confidenceIndex: 25.58,
-        humanApproval: true,
-        reason: "Insufficient technical keyword evidence to recommend a specific team."
-    },
-
-    resolution: {
-        days: 12.38,
-        hours: 297.05,
-        personalized: false
-    },
-
-    duplicates: [
-        {
-            id: "13385169",
-            summary: "Spring boot application and AWS Cassandra DB connectivity issue",
-            score: 0.1523
-        },
-        {
-            id: "13526116",
-            summary: "Create 2023 Google Season of Documentation proposal",
-            score: 0.1500
-        },
-        {
-            id: "13537333",
-            summary: "Make cassandra-stress able to read all credentials from a file",
-            score: 0.1413
-        },
-        {
-            id: "13475271",
-            summary: "Cassandra 3.11.13 has CVE issues",
-            score: 0.1341
-        },
-        {
-            id: "13420672",
-            summary: "Pathological interaction between Cassandra and readahead",
-            score: 0.1311
-        }
-    ],
-
-    rag: {
-        model: "llama3.2:3b",
-        retrieved: 5,
-        citations: [
-            "13531269",
-            "13477354",
-            "13588171"
-        ],
-        citationStatus: "PASS",
-        findings:
-            "Historical reports discuss authentication logging, SSL validation and password authentication behavior. They offer possible investigation directions, but do not establish the root cause of the submitted login crash.",
-        limitations:
-            "Citation validation confirms that cited issue IDs belong to the retrieved sources. It does not independently verify every factual claim."
-    }
-};
-
-function SectionCard({ icon: Icon, title, children, action }) {
+function SectionCard({ icon: Icon, title, action, children }) {
     return (
-        <section className="rounded-2xl border border-slate-200 bg-white shadow-sm">
-
-            <div className="flex items-center justify-between gap-3 border-b border-slate-100 p-5">
+        <section className="bw-card overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-700/70 p-5">
                 <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
                         <Icon size={20} />
                     </div>
 
-                    <h2 className="font-bold text-slate-900">
+                    <h2 className="font-bold text-slate-100">
                         {title}
                     </h2>
                 </div>
@@ -110,70 +37,231 @@ function SectionCard({ icon: Icon, title, children, action }) {
                 {action}
             </div>
 
-            <div className="p-5">
+            <div className="space-y-5 p-5">
                 {children}
             </div>
-
         </section>
     );
 }
 
-function MetricCard({ icon: Icon, title, value, subtitle, color }) {
+function MetricCard({ icon: Icon, title, value, subtitle }) {
     return (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-
-            <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-slate-500">
+        <div className="bw-card p-5">
+            <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-medium text-slate-400">
                     {title}
                 </p>
 
-                <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${color}`}>
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/15 text-blue-400">
                     <Icon size={20} />
                 </div>
             </div>
 
-            <h3 className="mt-4 text-2xl font-bold text-slate-900">
+            <h3 className="mt-4 break-words text-2xl font-bold text-slate-100">
                 {value}
             </h3>
 
             <p className="mt-1 text-xs text-slate-500">
                 {subtitle}
             </p>
-
         </div>
     );
 }
 
 function PriorityBadge({ priority }) {
     const styles = {
-        Urgent: "bg-rose-100 text-rose-700",
-        High: "bg-orange-100 text-orange-700",
-        Normal: "bg-blue-100 text-blue-700",
-        Low: "bg-slate-100 text-slate-600"
+        Urgent: "border-rose-500/30 bg-rose-500/10 text-rose-300",
+        High: "border-orange-500/30 bg-orange-500/10 text-orange-300",
+        Normal: "border-blue-500/30 bg-blue-500/10 text-blue-300",
+        Low: "border-slate-500/30 bg-slate-500/10 text-slate-300",
     };
 
     return (
-        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${styles[priority] || styles.Normal}`}>
-            {priority}
+        <span
+            className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${styles[priority] || styles.Normal
+                }`}
+        >
+            {priority || "Unavailable"}
         </span>
     );
+}
+
+function formatNumber(value, digits = 2) {
+    if (value === null || value === undefined || value === "") {
+        return "N/A";
+    }
+
+    const number = Number(value);
+
+    return Number.isFinite(number)
+        ? number.toFixed(digits)
+        : String(value);
+}
+
+function formatPercent(value) {
+    if (value === null || value === undefined) {
+        return "N/A";
+    }
+
+    return `${(Number(value) * 100).toFixed(2)}%`;
+}
+
+function formatDate(value) {
+    if (!value) return "N/A";
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+        ? String(value)
+        : date.toLocaleString();
+}
+
+function getAnalysisRecord(response) {
+    if (Array.isArray(response)) {
+        return response[0] || null;
+    }
+
+    if (Array.isArray(response?.analyses)) {
+        return response.analyses[0] || null;
+    }
+
+    return response || null;
 }
 
 export default function AnalysisResults() {
     const { bugReportId } = useParams();
 
-    return (
-        <div className="space-y-7">
+    const [report, setReport] = useState(null);
+    const [analysis, setAnalysis] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-            {/* Page heading */}
+    const loadResults = async () => {
+        setLoading(true);
+        setError("");
+
+        try {
+            const [reportResponse, analysisResponse] = await Promise.all([
+                api.get(`/api/v1/bugs/${bugReportId}`),
+                api.get(`/api/v1/bugs/${bugReportId}/analyses`),
+            ]);
+
+            const savedAnalysis = getAnalysisRecord(analysisResponse);
+
+            if (!savedAnalysis) {
+                throw new Error(
+                    "No saved AI analysis was found for this bug report."
+                );
+            }
+
+            setReport(reportResponse);
+            setAnalysis(savedAnalysis);
+        } catch (err) {
+            setError(
+                err.message || "Unable to load the AI analysis results."
+            );
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        loadResults();
+    }, [bugReportId]);
+
+    if (loading) {
+        return (
+            <div className="flex min-h-[55vh] flex-col items-center justify-center gap-4">
+                <LoaderCircle
+                    size={38}
+                    className="animate-spin text-blue-400"
+                />
+
+                <p className="text-sm text-slate-400">
+                    Loading saved AI analysis results...
+                </p>
+            </div>
+        );
+    }
+
+    if (error || !analysis) {
+        return (
+            <div className="space-y-6 animate-fade-up">
+                <PageHeader
+                    title="AI Analysis Results"
+                    description="Retrieve the saved analysis for your bug report."
+                    eyebrow="INTELLIGENT BUG ANALYSIS"
+                />
+
+                <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-5">
+                    <div className="flex items-start gap-3">
+                        <AlertTriangle
+                            size={22}
+                            className="shrink-0 text-rose-400"
+                        />
+
+                        <div>
+                            <h2 className="font-semibold text-rose-300">
+                                Unable to load analysis
+                            </h2>
+
+                            <p className="mt-2 text-sm leading-6 text-rose-200">
+                                {error || "Analysis data is unavailable."}
+                            </p>
+                        </div>
+                    </div>
+
+                    <button
+                        onClick={loadResults}
+                        className="bw-button-secondary mt-5"
+                    >
+                        <RefreshCw size={16} />
+                        Retry
+                    </button>
+                </div>
+
+                <Link
+                    to={`/bugs/${bugReportId}`}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300"
+                >
+                    <ArrowLeft size={17} />
+                    Back to Bug Details
+                </Link>
+            </div>
+        );
+    }
+
+    // Extract the actual saved API response.
+    const priority = analysis.priority_prediction || {};
+    const team = analysis.team_recommendation || {};
+    const resolution = analysis.resolution_time_estimate || {};
+    const duplicates = analysis.duplicate_detection || {};
+    const rag = analysis.rag_analysis || {};
+
+    const classScores = priority.class_scores || {};
+    const candidates = duplicates.candidates || [];
+    const ragSources = rag.sources || [];
+
+    const predictedPriority =
+        priority.predicted_priority || "Unavailable";
+
+    const recommendedTeam =
+        team.recommended_team || "Unavailable";
+
+    const estimatedDays = resolution.estimated_days;
+    const estimatedHours = resolution.estimated_hours;
+
+    return (
+        <div className="space-y-7 animate-fade-up">
+
             <PageHeader
                 title="AI Analysis Results"
-                description="Explore BugWise predictions, developer recommendations and historical debugging insights."
+                description="Explore real predictions, developer recommendations and historical debugging insights."
                 eyebrow="INTELLIGENT BUG ANALYSIS"
                 action={
                     <Link
                         to={`/bugs/${bugReportId}`}
-                        className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                        className="bw-button-secondary"
                     >
                         <ArrowLeft size={17} />
                         Bug Details
@@ -181,425 +269,525 @@ export default function AnalysisResults() {
                 }
             />
 
-            {/* Preview notice */}
-            <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4">
+            {/* Analysis status */}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+                <div className="flex items-center gap-3">
+                    <CheckCircle2
+                        size={21}
+                        className="text-emerald-400"
+                    />
 
-                <AlertTriangle size={20} className="mt-0.5 shrink-0 text-blue-600" />
+                    <div>
+                        <p className="text-sm font-semibold text-emerald-300">
+                            Saved AI analysis loaded successfully
+                        </p>
 
-                <div>
-                    <p className="text-sm font-semibold text-blue-900">
-                        Analysis preview
-                    </p>
-
-                    <p className="mt-1 text-xs leading-5 text-blue-700">
-                        Displaying sample results from a previously tested unified
-                        analysis. Live analysis records will be loaded from FastAPI
-                        during Phase 8.
-                    </p>
+                        <p className="mt-1 text-xs text-slate-400">
+                            Analysis ID: {analysis.id || "N/A"}
+                        </p>
+                    </div>
                 </div>
 
+                <button
+                    onClick={loadResults}
+                    className="bw-button-secondary"
+                >
+                    <RefreshCw size={15} />
+                    Refresh
+                </button>
             </div>
 
             {/* Bug report information */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-5">
-
-                <div className="flex flex-wrap items-center justify-between gap-3">
-
-                    <div>
-                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <div className="bw-card p-5">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="min-w-0">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
                             Analyzed bug report
                         </p>
 
-                        <h2 className="mt-2 text-lg font-bold text-slate-900">
-                            Application crashes when submitting login form
+                        <h2 className="mt-2 text-lg font-bold text-slate-100">
+                            {report?.summary || "Bug report"}
                         </h2>
 
-                        <p className="mt-2 break-all text-xs text-slate-500">
+                        <p className="mt-2 break-all text-xs text-slate-400">
                             Report ID: {bugReportId}
+                        </p>
+
+                        <p className="mt-1 text-xs text-slate-500">
+                            Project: {report?.project_name || "Not specified"}
+                            {" · "}
+                            Component: {report?.component || "Not specified"}
+                        </p>
+
+                        <p className="mt-1 text-xs text-slate-500">
+                            Submitted: {formatDate(report?.created_at)}
                         </p>
                     </div>
 
-                    <PriorityBadge priority={preview.priority.predicted} />
-
+                    <PriorityBadge priority={predictedPriority} />
                 </div>
 
+                {report?.description && (
+                    <div className="mt-5 border-t border-slate-700/70 pt-4">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            Description
+                        </p>
+
+                        <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-300">
+                            {report.description}
+                        </p>
+                    </div>
+                )}
             </div>
 
-            {/* Four main result cards */}
+            {/* Main metrics */}
             <section className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
-
                 <MetricCard
                     icon={ShieldAlert}
                     title="Predicted Priority"
-                    value={preview.priority.predicted}
-                    subtitle="Model prediction"
-                    color="bg-blue-50 text-blue-600"
+                    value={predictedPriority}
+                    subtitle="ML model prediction"
                 />
 
                 <MetricCard
                     icon={Users}
                     title="Recommended Team"
-                    value="Manual Triage"
-                    subtitle="Human review required"
-                    color="bg-amber-50 text-amber-600"
+                    value={recommendedTeam}
+                    subtitle={
+                        team.review_required
+                            ? "Human review required"
+                            : "Review recommendation"
+                    }
                 />
 
                 <MetricCard
                     icon={Clock3}
                     title="Resolution Estimate"
-                    value="12.38 days"
-                    subtitle="Experimental baseline"
-                    color="bg-emerald-50 text-emerald-600"
+                    value={
+                        estimatedDays !== undefined
+                            ? `${formatNumber(estimatedDays)} days`
+                            : "N/A"
+                    }
+                    subtitle="Experimental estimate"
                 />
 
                 <MetricCard
                     icon={Copy}
                     title="Similar Reports"
-                    value="5"
-                    subtitle="All matches are weak"
-                    color="bg-violet-50 text-violet-600"
+                    value={duplicates.returned_candidates ?? candidates.length}
+                    subtitle="Historical candidates retrieved"
                 />
-
             </section>
 
-            {/* Priority and team analysis */}
-            <section className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+            {/* Priority prediction */}
+            <SectionCard
+                icon={ShieldAlert}
+                title="Priority Prediction"
+            >
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <p className="text-sm text-slate-400">
+                            Predicted classification
+                        </p>
 
-                <SectionCard
-                    icon={ShieldAlert}
-                    title="Priority Prediction"
-                >
+                        <div className="mt-3">
+                            <PriorityBadge priority={predictedPriority} />
+                        </div>
+                    </div>
 
-                    <div className="flex items-center justify-between gap-3">
+                    <div className="text-right">
+                        <p className="text-2xl font-bold text-slate-100">
+                            {formatNumber(
+                                priority.predicted_class_score * 100
+                            )}%
+                        </p>
 
-                        <div>
-                            <p className="text-sm text-slate-500">
-                                Predicted classification
-                            </p>
+                        <p className="text-xs text-slate-500">
+                            Predicted class score
+                        </p>
+                    </div>
+                </div>
 
-                            <div className="mt-3">
-                                <PriorityBadge priority={preview.priority.predicted} />
+                <div className="space-y-5">
+                    {Object.entries(classScores).map(([name, score]) => (
+                        <div key={name}>
+                            <div className="mb-2 flex justify-between text-sm">
+                                <span className="font-medium text-slate-300">
+                                    {name}
+                                </span>
+
+                                <span className="font-semibold text-slate-200">
+                                    {formatPercent(score)}
+                                </span>
+                            </div>
+
+                            <div className="h-2.5 overflow-hidden rounded-full bg-slate-800">
+                                <div
+                                    className="h-full rounded-full bg-blue-500"
+                                    style={{
+                                        width: `${Math.max(
+                                            0,
+                                            Math.min(100, Number(score) * 100)
+                                        )}%`,
+                                    }}
+                                />
                             </div>
                         </div>
+                    ))}
+                </div>
 
-                        <div className="text-right">
-                            <p className="text-2xl font-bold text-slate-900">
-                                {(preview.priority.score * 100).toFixed(2)}%
-                            </p>
+                <p className="rounded-xl bg-slate-800/70 p-3 text-xs leading-5 text-slate-400">
+                    These are model probability estimates, not independently
+                    calibrated confidence scores.
+                </p>
+            </SectionCard>
 
-                            <p className="text-xs text-slate-500">
-                                Predicted class score
-                            </p>
-                        </div>
-
-                    </div>
-
-                    <div className="mt-7 space-y-5">
-
-                        {Object.entries(preview.priority.scores).map(
-                            ([name, score]) => (
-                                <div key={name}>
-
-                                    <div className="mb-2 flex justify-between text-sm">
-                                        <span className="font-medium text-slate-600">
-                                            {name}
-                                        </span>
-
-                                        <span className="font-semibold text-slate-800">
-                                            {(score * 100).toFixed(2)}%
-                                        </span>
-                                    </div>
-
-                                    <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
-                                        <div
-                                            className={`h-full rounded-full ${name === "Urgent"
-                                                    ? "bg-rose-500"
-                                                    : name === "High"
-                                                        ? "bg-orange-500"
-                                                        : name === "Normal"
-                                                            ? "bg-blue-500"
-                                                            : "bg-emerald-500"
-                                                }`}
-                                            style={{ width: `${score * 100}%` }}
-                                        />
-                                    </div>
-
-                                </div>
-                            )
-                        )}
-
-                    </div>
-
-                    <p className="mt-6 rounded-xl bg-slate-50 p-3 text-xs leading-5 text-slate-500">
-                        Model scores are probability estimates and are not
-                        independently calibrated confidence scores.
+            {/* Team recommendation */}
+            <SectionCard
+                icon={Users}
+                title="Developer Team Recommendation"
+            >
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">
+                        Recommended action
                     </p>
 
-                </SectionCard>
+                    <h3 className="mt-2 text-xl font-bold text-amber-200">
+                        {recommendedTeam}
+                    </h3>
 
-                <SectionCard
-                    icon={Users}
-                    title="Developer Team Recommendation"
-                >
+                    <p className="mt-2 text-sm leading-6 text-slate-300">
+                        {team.recommended_action ||
+                            team.review_reason ||
+                            team.recommendation_signal ||
+                            "No recommendation explanation provided."}
+                    </p>
+                </div>
 
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-4">
-
-                        <p className="text-xs font-semibold uppercase tracking-wide text-amber-700">
-                            Recommended action
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div className="rounded-xl bg-slate-800/70 p-4">
+                        <p className="text-xs text-slate-400">
+                            Primary candidate
                         </p>
 
-                        <h3 className="mt-2 text-xl font-bold text-amber-900">
-                            {preview.team.recommended}
-                        </h3>
+                        <p className="mt-2 text-sm font-semibold text-slate-100">
+                            {team.primary_candidate || "N/A"}
+                        </p>
+                    </div>
 
-                        <p className="mt-2 text-sm text-amber-800">
-                            {preview.team.reason}
+                    <div className="rounded-xl bg-slate-800/70 p-4">
+                        <p className="text-xs text-slate-400">
+                            Secondary candidate
                         </p>
 
+                        <p className="mt-2 text-sm font-semibold text-slate-100">
+                            {team.secondary_candidate || "N/A"}
+                        </p>
+                    </div>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-700 p-4">
+                    <div>
+                        <p className="text-sm font-semibold text-slate-200">
+                            Heuristic confidence
+                        </p>
+
+                        <p className="mt-1 text-xs text-slate-400">
+                            Rule-based evidence score, not a calibrated probability
+                        </p>
                     </div>
 
-                    <div className="mt-5 grid grid-cols-2 gap-3">
+                    <div className="text-right">
+                        <p className="text-2xl font-bold text-amber-400">
+                            {formatNumber(team.heuristic_confidence_index)}
+                        </p>
 
-                        <div className="rounded-xl bg-slate-50 p-4">
-                            <p className="text-xs text-slate-500">
-                                Primary candidate
-                            </p>
-
-                            <p className="mt-2 text-sm font-semibold text-slate-800">
-                                {preview.team.primary}
-                            </p>
-                        </div>
-
-                        <div className="rounded-xl bg-slate-50 p-4">
-                            <p className="text-xs text-slate-500">
-                                Secondary candidate
-                            </p>
-
-                            <p className="mt-2 text-sm font-semibold text-slate-800">
-                                {preview.team.secondary}
-                            </p>
-                        </div>
-
+                        <p className="text-xs font-semibold text-amber-300">
+                            {team.confidence_level || "N/A"}
+                        </p>
                     </div>
+                </div>
 
-                    <div className="mt-5 flex items-center justify-between rounded-xl border border-slate-200 p-4">
-
-                        <div>
-                            <p className="text-sm font-semibold text-slate-800">
-                                Heuristic confidence
-                            </p>
-
-                            <p className="mt-1 text-xs text-slate-500">
-                                Rule-based evidence score
-                            </p>
-                        </div>
-
-                        <div className="text-right">
-                            <p className="text-2xl font-bold text-amber-600">
-                                {preview.team.confidenceIndex}
-                            </p>
-
-                            <span className="text-xs font-semibold text-amber-700">
-                                {preview.team.confidence}
-                            </span>
-                        </div>
-
+                {team.human_approval_before_assignment && (
+                    <div className="flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300">
+                        <AlertTriangle size={18} className="shrink-0" />
+                        Human approval is required before team assignment.
                     </div>
+                )}
 
-                    {preview.team.humanApproval && (
-                        <div className="mt-4 flex items-center gap-2 rounded-xl bg-rose-50 p-3 text-sm font-medium text-rose-700">
-                            <ShieldAlert size={18} />
-                            Human approval required before assignment.
-                        </div>
-                    )}
+                {team.review_reason && (
+                    <p className="text-xs leading-5 text-slate-400">
+                        Review reason: {team.review_reason}
+                    </p>
+                )}
+            </SectionCard>
 
-                </SectionCard>
-
-            </section>
-
-            {/* Resolution time */}
+            {/* Resolution estimate */}
             <SectionCard
                 icon={Clock3}
                 title="Resolution-Time Estimation"
             >
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-
-                    <div className="rounded-xl bg-blue-50 p-5">
-                        <p className="text-sm text-blue-700">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div className="rounded-xl bg-blue-500/10 p-5">
+                        <p className="text-sm text-blue-300">
                             Estimated days
                         </p>
 
-                        <h3 className="mt-2 text-3xl font-bold text-blue-900">
-                            {preview.resolution.days}
+                        <h3 className="mt-2 text-3xl font-bold text-slate-100">
+                            {formatNumber(estimatedDays)}
                         </h3>
                     </div>
 
-                    <div className="rounded-xl bg-slate-50 p-5">
-                        <p className="text-sm text-slate-500">
+                    <div className="rounded-xl bg-slate-800/70 p-5">
+                        <p className="text-sm text-slate-400">
                             Estimated hours
                         </p>
 
-                        <h3 className="mt-2 text-3xl font-bold text-slate-900">
-                            {preview.resolution.hours}
+                        <h3 className="mt-2 text-3xl font-bold text-slate-100">
+                            {formatNumber(estimatedHours)}
                         </h3>
                     </div>
 
-                    <div className="rounded-xl bg-amber-50 p-5">
-                        <p className="text-sm text-amber-700">
-                            Estimate type
+                    <div className="rounded-xl bg-amber-500/10 p-5">
+                        <p className="text-sm text-amber-300">
+                            Model
                         </p>
 
-                        <h3 className="mt-2 text-lg font-bold text-amber-900">
-                            Historical baseline
+                        <h3 className="mt-2 text-lg font-bold text-slate-100">
+                            {resolution.selected_model || "N/A"}
                         </h3>
                     </div>
-
                 </div>
 
-                <p className="mt-5 text-xs leading-5 text-slate-500">
-                    This is an experimental median baseline. It is not personalized
-                    and does not use bug-specific features.
+                <p className="text-xs leading-6 text-slate-400">
+                    {resolution.estimate_note ||
+                        "This estimate should be treated as an experimental historical baseline, not a guaranteed resolution time."}
                 </p>
-
             </SectionCard>
 
             {/* Duplicate detection */}
             <SectionCard
                 icon={Copy}
                 title="Similar Historical Bug Reports"
+                action={
+                    <span className="rounded-full bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300">
+                        {duplicates.returned_candidates ?? candidates.length} candidates
+                    </span>
+                }
             >
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+                    <div className="flex items-start gap-3">
+                        <AlertTriangle
+                            size={19}
+                            className="mt-0.5 shrink-0 text-amber-400"
+                        />
 
-                <div className="mb-5 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                        <p className="text-sm leading-6 text-slate-300">
+                            {duplicates.similarity_note ||
+                                "Similarity results are candidates for investigation, not confirmed duplicates. Human verification is required."}
+                        </p>
+                    </div>
+                </div>
 
-                    <AlertTriangle size={19} className="mt-0.5 shrink-0 text-amber-600" />
-
-                    <p className="text-sm leading-6 text-amber-800">
-                        All five retrieved candidates have weak textual similarity.
-                        None is a confirmed duplicate. Human verification is required.
+                {candidates.length === 0 ? (
+                    <p className="text-sm text-slate-400">
+                        No similar historical reports were returned.
                     </p>
+                ) : (
+                    <div className="space-y-3">
+                        {candidates.map((item, index) => (
+                            <div
+                                key={`${item.issue_id || "candidate"}-${index}`}
+                                className="flex flex-col justify-between gap-3 rounded-xl border border-slate-700 p-4 sm:flex-row sm:items-center"
+                            >
+                                <div className="min-w-0">
+                                    <p className="text-xs font-semibold text-blue-400">
+                                        Historical Issue #{item.issue_id || "N/A"}
+                                    </p>
 
-                </div>
+                                    <p className="mt-1 text-sm font-medium text-slate-200">
+                                        {item.summary || "No summary available"}
+                                    </p>
 
-                <div className="space-y-3">
+                                    <p className="mt-2 text-xs text-slate-500">
+                                        Status: {item.status || "N/A"}
+                                        {" · "}
+                                        Resolution: {item.resolution || "N/A"}
+                                    </p>
+                                </div>
 
-                    {preview.duplicates.map((item) => (
-                        <div
-                            key={item.id}
-                            className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center"
-                        >
+                                <div className="flex shrink-0 items-center gap-3">
+                                    <span className="rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-slate-300">
+                                        {item.similarity_band || "Unknown"}
+                                    </span>
 
-                            <div className="min-w-0">
-                                <p className="text-xs font-semibold text-blue-600">
-                                    Historical Issue #{item.id}
-                                </p>
-
-                                <p className="mt-1 text-sm font-medium text-slate-800">
-                                    {item.summary}
-                                </p>
+                                    <span className="text-sm font-bold text-slate-200">
+                                        {formatPercent(item.similarity_score)}
+                                    </span>
+                                </div>
                             </div>
-
-                            <div className="flex shrink-0 items-center gap-3">
-
-                                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">
-                                    Weak match
-                                </span>
-
-                                <span className="text-sm font-bold text-slate-800">
-                                    {(item.score * 100).toFixed(2)}%
-                                </span>
-
-                            </div>
-
-                        </div>
-                    ))}
-
-                </div>
-
+                        ))}
+                    </div>
+                )}
             </SectionCard>
 
-            {/* RAG historical insights */}
+            {/* RAG insights */}
             <SectionCard
                 icon={Sparkles}
                 title="RAG Historical Insights"
                 action={
-                    <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                        Citation IDs {preview.rag.citationStatus}
+                    <span className="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-300">
+                        Citations: {rag.citation_status || "N/A"}
                     </span>
                 }
             >
-
-                <div className="mb-5 flex flex-wrap gap-3">
-
-                    <span className="rounded-lg bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600">
-                        LLM: {preview.rag.model}
+                <div className="flex flex-wrap gap-3">
+                    <span className="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300">
+                        LLM: {rag.llm_model || "N/A"}
                     </span>
 
-                    <span className="rounded-lg bg-slate-100 px-3 py-2 text-xs font-medium text-slate-600">
-                        Sources retrieved: {preview.rag.retrieved}
+                    <span className="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300">
+                        Sources retrieved: {rag.retrieved_source_count ?? 0}
                     </span>
 
+                    <span className="rounded-lg bg-slate-800 px-3 py-2 text-xs text-slate-300">
+                        Index chunks: {rag.total_index_chunks ?? "N/A"}
+                    </span>
                 </div>
 
-                <div className="rounded-xl bg-slate-50 p-5">
-
+                <div className="rounded-xl bg-slate-800/70 p-5">
                     <div className="flex items-center gap-2">
-                        <FileSearch size={19} className="text-blue-600" />
+                        <FileSearch size={19} className="text-blue-400" />
 
-                        <h3 className="font-semibold text-slate-900">
+                        <h3 className="font-semibold text-slate-100">
                             Historical Findings
                         </h3>
                     </div>
 
-                    <p className="mt-3 text-sm leading-7 text-slate-600">
-                        {preview.rag.findings}
-                    </p>
-
+                    <div className="mt-4 whitespace-pre-wrap text-sm leading-7 text-slate-300">
+                        {rag.answer || "No RAG answer was returned."}
+                    </div>
                 </div>
 
-                <div className="mt-5">
-                    <h3 className="mb-3 text-sm font-semibold text-slate-800">
+                <div>
+                    <h3 className="mb-3 text-sm font-semibold text-slate-200">
                         Cited Historical Issues
                     </h3>
 
                     <div className="flex flex-wrap gap-2">
-
-                        {preview.rag.citations.map((id) => (
+                        {(rag.cited_issue_ids || []).map((id) => (
                             <span
                                 key={id}
-                                className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700"
+                                className="rounded-lg border border-blue-500/30 bg-blue-500/10 px-3 py-2 text-xs font-semibold text-blue-300"
                             >
                                 Issue #{id}
                             </span>
                         ))}
 
+                        {(!rag.cited_issue_ids ||
+                            rag.cited_issue_ids.length === 0) && (
+                                <span className="text-xs text-slate-500">
+                                    No cited issue IDs available.
+                                </span>
+                            )}
                     </div>
                 </div>
 
-                <div className="mt-5 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4">
+                {rag.unsupported_issue_ids?.length > 0 && (
+                    <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+                        <p className="text-sm font-semibold text-amber-300">
+                            Unsupported issue references
+                        </p>
 
-                    <AlertTriangle size={19} className="mt-0.5 shrink-0 text-amber-600" />
+                        <p className="mt-2 text-xs text-slate-300">
+                            {rag.unsupported_issue_ids.join(", ")}
+                        </p>
+                    </div>
+                )}
 
+                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+                    <div className="flex items-start gap-3">
+                        <AlertTriangle
+                            size={19}
+                            className="mt-0.5 shrink-0 text-amber-400"
+                        />
+
+                        <div>
+                            <p className="text-sm font-semibold text-amber-300">
+                                Grounding limitation
+                            </p>
+
+                            <p className="mt-1 text-xs leading-6 text-slate-300">
+                                Citation validation confirms that cited issue IDs
+                                belong to retrieved sources. It does not independently
+                                verify every factual claim generated by the LLM.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {ragSources.length > 0 && (
                     <div>
-                        <p className="text-sm font-semibold text-amber-900">
-                            Grounding limitation
-                        </p>
+                        <h3 className="mb-3 text-sm font-semibold text-slate-200">
+                            Retrieved Source Evidence
+                        </h3>
 
-                        <p className="mt-1 text-xs leading-5 text-amber-800">
-                            {preview.rag.limitations}
-                        </p>
+                        <div className="space-y-3">
+                            {ragSources.map((source, index) => (
+                                <div
+                                    key={`${source.issue_id || "source"}-${index}`}
+                                    className="rounded-xl border border-slate-700 p-4"
+                                >
+                                    <p className="text-xs font-semibold text-blue-400">
+                                        Issue #{source.issue_id || "N/A"}
+                                    </p>
+
+                                    <p className="mt-2 text-sm font-medium text-slate-200">
+                                        {source.summary || "No summary available"}
+                                    </p>
+
+                                    <p className="mt-2 text-xs leading-6 text-slate-400">
+                                        {source.retrieved_evidence || "No evidence text available."}
+                                    </p>
+
+                                    <p className="mt-2 text-xs text-slate-500">
+                                        Similarity: {formatNumber(source.similarity_score, 4)}
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
                     </div>
-
-                </div>
-
+                )}
             </SectionCard>
 
-            {/* Bottom action */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
+            {/* Analysis metadata */}
+            <div className="rounded-xl border border-slate-700 bg-slate-800/40 p-5">
+                <div className="flex items-center gap-2">
+                    <FileText size={19} className="text-slate-400" />
 
+                    <h3 className="text-sm font-semibold text-slate-200">
+                        Analysis Information
+                    </h3>
+                </div>
+
+                <p className="mt-3 break-all text-xs leading-6 text-slate-400">
+                    Analysis ID: {analysis.id || "N/A"}
+                </p>
+
+                <p className="break-all text-xs leading-6 text-slate-400">
+                    Bug Report ID: {analysis.bug_report_id || bugReportId}
+                </p>
+
+                <p className="text-xs leading-6 text-slate-400">
+                    Analyzed at: {formatDate(analysis.analyzed_at)}
+                </p>
+            </div>
+
+            {/* Bottom actions */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
                 <Link
                     to="/bugs"
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
+                    className="bw-button-secondary"
                 >
                     <ArrowLeft size={17} />
                     Back to Bug History
@@ -607,12 +795,11 @@ export default function AnalysisResults() {
 
                 <Link
                     to="/review"
-                    className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+                    className="bw-button-primary"
                 >
                     Go to Human Review
-                    <ArrowUpRight size={17} />
+                    <Users size={17} />
                 </Link>
-
             </div>
 
         </div>

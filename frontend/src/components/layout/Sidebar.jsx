@@ -43,7 +43,7 @@ export default function Sidebar({
     onClose = () => { },
 }) {
     const linkClass = ({ isActive }) =>
-        `group flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition-all ${isActive
+        `group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${isActive
             ? "border border-blue-500/20 bg-blue-500/10 text-blue-400"
             : "text-slate-400 hover:bg-slate-800/70 hover:text-white"
         }`;
@@ -54,7 +54,7 @@ export default function Sidebar({
                 }`}
         >
             {/* Brand */}
-            <div className="flex h-[76px] items-center justify-between border-b border-slate-800 px-5">
+            <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-slate-800 px-5">
                 <Link
                     to="/"
                     onClick={onClose}
@@ -68,6 +68,7 @@ export default function Sidebar({
                         <h1 className="text-xl font-bold tracking-tight text-white">
                             BugWise
                         </h1>
+
                         <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500">
                             Intelligent Bug Triage
                         </p>
@@ -84,8 +85,10 @@ export default function Sidebar({
                 </button>
             </div>
 
-            {/* Navigation */}
-            <div className="flex-1 space-y-7 overflow-y-auto px-4 py-6">
+            {/* Main Navigation */}
+            <div className="flex-1 space-y-6 overflow-y-auto px-4 py-5">
+
+                {/* Workspace */}
                 <div>
                     <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">
                         Workspace
@@ -144,11 +147,12 @@ export default function Sidebar({
                                 Explore intelligent bug analysis and historical insights.
                             </p>
 
-                            <div className="mt-4 flex items-center gap-2">
+                            <div className="mt-3 flex items-center gap-2">
                                 <Activity
                                     size={13}
                                     className="text-emerald-400"
                                 />
+
                                 <span className="text-[10px] font-medium text-emerald-300">
                                     AI workspace
                                 </span>
@@ -158,14 +162,15 @@ export default function Sidebar({
                 </div>
             </div>
 
-            {/* Bottom Navigation */}
-            <div className="space-y-1 border-t border-slate-800 p-4">
+            {/* Compact Bottom Navigation */}
+            <div className="shrink-0 space-y-0.5 border-t border-slate-800 bg-[#0b1220] px-3 py-2">
+
                 <NavLink
                     to="/settings"
                     onClick={onClose}
                     className={linkClass}
                 >
-                    <Settings size={19} />
+                    <Settings size={18} />
                     <span>Settings</span>
                 </NavLink>
 
@@ -174,19 +179,21 @@ export default function Sidebar({
                     onClick={onClose}
                     className={linkClass}
                 >
-                    <LifeBuoy size={19} />
+                    <LifeBuoy size={18} />
                     <span>Help & Support</span>
                 </NavLink>
 
-                <div className="mt-4 rounded-xl border border-slate-800 bg-slate-900/70 p-3">
+                {/* Workspace Status */}
+                <div className="mt-2 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2">
                     <div className="flex items-center gap-2">
-                        <div className="h-2 w-2 rounded-full bg-emerald-400" />
-                        <span className="text-xs font-medium text-slate-300">
+                        <div className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+
+                        <span className="text-[11px] font-medium text-slate-300">
                             Local Workspace
                         </span>
                     </div>
 
-                    <p className="mt-1 text-[10px] text-slate-500">
+                    <p className="mt-0.5 text-[9px] text-slate-500">
                         BugWise development environment
                     </p>
                 </div>

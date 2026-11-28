@@ -93,7 +93,7 @@ export default function Settings() {
                     Workspace
                 </p>
 
-                <h1 className="mt-2 text-3xl font-bold text-slate-900">
+                <h1 className="mt-2 text-3xl font-bold text-white">
                     Settings
                 </h1>
 
@@ -114,8 +114,8 @@ export default function Settings() {
                             type="button"
                             onClick={() => toggleSection(item.id)}
                             className={`rounded-2xl border bg-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-md ${isActive
-                                    ? "border-blue-500 ring-2 ring-blue-100"
-                                    : "border-slate-200"
+                                ? "border-blue-500 ring-2 ring-blue-100"
+                                : "border-slate-200"
                                 }`}
                         >
                             <div className="mb-4 flex items-center justify-between">
@@ -271,8 +271,8 @@ export default function Settings() {
 
                                 <div
                                     className={`mt-3 rounded-lg p-5 ${theme === "Dark"
-                                            ? "bg-slate-900 text-white"
-                                            : "bg-slate-100 text-slate-900"
+                                        ? "bg-slate-900 text-white"
+                                        : "bg-slate-100 text-slate-900"
                                         }`}
                                 >
                                     <p className="font-semibold">

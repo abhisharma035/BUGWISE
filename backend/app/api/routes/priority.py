@@ -112,4 +112,4 @@ async def predict_bug_priority(
         raise HTTPException(
             status_code=500,
             detail="Priority prediction failed."
-        )
+       )
