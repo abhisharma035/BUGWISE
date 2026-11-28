@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+
 import {
     Settings as SettingsIcon,
     User,
@@ -52,7 +53,7 @@ export default function Settings() {
         updates: false,
     });
 
-    const [theme, setTheme] = useState("Light");
+    const [theme, setTheme] = useState("Dark");
 
     const [preferences, setPreferences] = useState({
         confidence: true,
@@ -86,10 +87,16 @@ export default function Settings() {
         setSaved(true);
     };
 
+    const inputClass =
+        "w-full rounded-xl border border-slate-600 bg-slate-800 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20";
+
+    const labelClass =
+        "mb-2 block text-sm font-medium text-slate-300";
+
     return (
         <div className="space-y-6">
             <div>
-                <p className="text-sm font-semibold uppercase tracking-widest text-blue-600">
+                <p className="text-sm font-semibold uppercase tracking-widest text-blue-400">
                     Workspace
                 </p>
 
@@ -97,7 +104,7 @@ export default function Settings() {
                     Settings
                 </h1>
 
-                <p className="mt-2 text-slate-500">
+                <p className="mt-2 text-slate-400">
                     Manage your BugWise workspace preferences.
                 </p>
             </div>
@@ -113,13 +120,14 @@ export default function Settings() {
                             key={item.id}
                             type="button"
                             onClick={() => toggleSection(item.id)}
-                            className={`rounded-2xl border bg-white p-6 text-left shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-md ${isActive
-                                ? "border-blue-500 ring-2 ring-blue-100"
-                                : "border-slate-200"
+                            aria-expanded={isActive}
+                            className={`rounded-2xl border bg-slate-900 p-6 text-left shadow-sm transition hover:-translate-y-1 hover:border-blue-500/50 hover:bg-slate-800 ${isActive
+                                    ? "border-blue-500 ring-2 ring-blue-500/20"
+                                    : "border-slate-700"
                                 }`}
                         >
                             <div className="mb-4 flex items-center justify-between">
-                                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
                                     <Icon size={22} />
                                 </div>
 
@@ -130,11 +138,11 @@ export default function Settings() {
                                 />
                             </div>
 
-                            <h2 className="font-semibold text-slate-900">
+                            <h2 className="font-semibold text-white">
                                 {item.title}
                             </h2>
 
-                            <p className="mt-2 text-sm leading-6 text-slate-500">
+                            <p className="mt-2 text-sm leading-6 text-slate-400">
                                 {item.description}
                             </p>
                         </button>
@@ -144,16 +152,18 @@ export default function Settings() {
 
             {/* Selected Settings Panel */}
             {activeSection && (
-                <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-sm">
                     <div className="mb-6 flex items-center justify-between">
                         <div>
-                            <h2 className="text-xl font-bold text-slate-900">
-                                {settingItems.find(
-                                    (item) => item.id === activeSection
-                                )?.title}
+                            <h2 className="text-xl font-bold text-white">
+                                {
+                                    settingItems.find(
+                                        (item) => item.id === activeSection
+                                    )?.title
+                                }
                             </h2>
 
-                            <p className="mt-1 text-sm text-slate-500">
+                            <p className="mt-1 text-sm text-slate-400">
                                 Update your workspace settings below.
                             </p>
                         </div>
@@ -161,7 +171,7 @@ export default function Settings() {
                         <button
                             type="button"
                             onClick={() => setActiveSection(null)}
-                            className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
                             aria-label="Close settings panel"
                         >
                             <X size={20} />
@@ -172,11 +182,12 @@ export default function Settings() {
                     {activeSection === "profile" && (
                         <div className="max-w-xl space-y-5">
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-slate-700">
+                                <label className={labelClass} htmlFor="display-name">
                                     Display Name
                                 </label>
 
                                 <input
+                                    id="display-name"
                                     type="text"
                                     value={profile.name}
                                     onChange={(e) => {
@@ -186,16 +197,17 @@ export default function Settings() {
                                         });
                                         setSaved(false);
                                     }}
-                                    className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                    className={inputClass}
                                 />
                             </div>
 
                             <div>
-                                <label className="mb-2 block text-sm font-medium text-slate-700">
+                                <label className={labelClass} htmlFor="email-address">
                                     Email Address
                                 </label>
 
                                 <input
+                                    id="email-address"
                                     type="email"
                                     placeholder="Enter your email"
                                     value={profile.email}
@@ -206,7 +218,7 @@ export default function Settings() {
                                         });
                                         setSaved(false);
                                     }}
-                                    className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+                                    className={inputClass}
                                 />
                             </div>
                         </div>
@@ -219,17 +231,20 @@ export default function Settings() {
                                 {
                                     key: "analysis",
                                     title: "Analysis Completed",
-                                    description: "Receive updates when bug analysis is completed.",
+                                    description:
+                                        "Receive updates when bug analysis is completed.",
                                 },
                                 {
                                     key: "review",
                                     title: "Human Review",
-                                    description: "Receive updates about pending review activities.",
+                                    description:
+                                        "Receive updates about pending review activities.",
                                 },
                                 {
                                     key: "updates",
                                     title: "Application Updates",
-                                    description: "Receive general application update notifications.",
+                                    description:
+                                        "Receive general application update notifications.",
                                 },
                             ].map((item) => (
                                 <ToggleOption
@@ -237,9 +252,7 @@ export default function Settings() {
                                     title={item.title}
                                     description={item.description}
                                     checked={notifications[item.key]}
-                                    onChange={() =>
-                                        updateNotification(item.key)
-                                    }
+                                    onChange={() => updateNotification(item.key)}
                                 />
                             ))}
                         </div>
@@ -248,36 +261,35 @@ export default function Settings() {
                     {/* Appearance */}
                     {activeSection === "appearance" && (
                         <div className="max-w-xl space-y-4">
-                            <label className="block text-sm font-medium text-slate-700">
+                            <label className={labelClass} htmlFor="workspace-theme">
                                 Workspace Theme
                             </label>
 
                             <select
+                                id="workspace-theme"
                                 value={theme}
                                 onChange={(e) => {
                                     setTheme(e.target.value);
                                     setSaved(false);
                                 }}
-                                className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 outline-none focus:border-blue-500"
+                                className={inputClass}
                             >
                                 <option value="Light">Light</option>
                                 <option value="Dark">Dark</option>
                             </select>
 
-                            <div className="rounded-xl border border-slate-200 p-4">
-                                <p className="text-sm font-semibold text-slate-800">
+                            <div className="rounded-xl border border-slate-700 bg-slate-800 p-4">
+                                <p className="text-sm font-semibold text-slate-200">
                                     Theme Preview
                                 </p>
 
                                 <div
                                     className={`mt-3 rounded-lg p-5 ${theme === "Dark"
-                                        ? "bg-slate-900 text-white"
-                                        : "bg-slate-100 text-slate-900"
+                                            ? "bg-slate-950 text-white"
+                                            : "bg-slate-200 text-slate-900"
                                         }`}
                                 >
-                                    <p className="font-semibold">
-                                        BugWise Workspace
-                                    </p>
+                                    <p className="font-semibold">BugWise Workspace</p>
                                     <p className="mt-1 text-sm opacity-75">
                                         {theme} theme selected
                                     </p>
@@ -293,34 +305,30 @@ export default function Settings() {
                                 title="Show Confidence Scores"
                                 description="Display model confidence information in analysis results."
                                 checked={preferences.confidence}
-                                onChange={() =>
-                                    updatePreference("confidence")
-                                }
+                                onChange={() => updatePreference("confidence")}
                             />
 
                             <ToggleOption
                                 title="Compact Layout"
                                 description="Use a more compact layout for workspace content."
                                 checked={preferences.compact}
-                                onChange={() =>
-                                    updatePreference("compact")
-                                }
+                                onChange={() => updatePreference("compact")}
                             />
                         </div>
                     )}
 
-                    <div className="mt-7 border-t border-slate-100 pt-5">
+                    <div className="mt-7 border-t border-slate-700 pt-5">
                         <button
                             type="button"
                             onClick={handleSave}
-                            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+                            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
                         >
                             {saved ? <Check size={18} /> : <Save size={18} />}
                             {saved ? "Saved in Preview" : "Save Changes"}
                         </button>
 
                         {saved && (
-                            <p className="mt-3 text-sm text-green-600">
+                            <p className="mt-3 text-sm text-emerald-400">
                                 Your changes are reflected in this page's current session.
                             </p>
                         )}
@@ -328,7 +336,7 @@ export default function Settings() {
                 </div>
             )}
 
-            <p className="text-sm text-slate-400">
+            <p className="text-sm text-slate-500">
                 Settings are currently stored in frontend session state.
                 Permanent storage and account integration will be added later.
             </p>
@@ -338,10 +346,10 @@ export default function Settings() {
 
 function ToggleOption({ title, description, checked, onChange }) {
     return (
-        <div className="flex items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div className="flex items-center justify-between gap-4 border-b border-slate-700 pb-4">
             <div>
-                <p className="font-medium text-slate-800">{title}</p>
-                <p className="mt-1 text-sm text-slate-500">
+                <p className="font-medium text-slate-200">{title}</p>
+                <p className="mt-1 text-sm text-slate-400">
                     {description}
                 </p>
             </div>
@@ -351,7 +359,7 @@ function ToggleOption({ title, description, checked, onChange }) {
                 role="switch"
                 aria-checked={checked}
                 onClick={onChange}
-                className={`relative h-6 w-11 shrink-0 rounded-full transition ${checked ? "bg-blue-600" : "bg-slate-300"
+                className={`relative h-6 w-11 shrink-0 rounded-full transition ${checked ? "bg-blue-600" : "bg-slate-600"
                     }`}
             >
                 <span

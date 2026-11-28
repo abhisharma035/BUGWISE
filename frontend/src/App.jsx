@@ -13,6 +13,7 @@ import BugHistory from "./pages/BugHistory";
 import BugDetails from "./pages/BugDetails";
 import HumanReview from "./pages/HumanReview";
 import AnalysisResults from "./pages/AnalysisResults";
+import AIInsights from "./pages/AIInsights";
 import Settings from "./pages/Settings";
 import HelpSupport from "./pages/HelpSupport";
 import NotFound from "./pages/NotFound";
@@ -47,6 +48,11 @@ function App() {
           <Route
             path="/analysis/:bugReportId"
             element={<AnalysisResults />}
+          />
+
+          <Route
+            path="/ai-insights"
+            element={<AIInsights />}
           />
 
           <Route

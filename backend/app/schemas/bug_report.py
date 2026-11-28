@@ -1,5 +1,6 @@
 
 from datetime import datetime
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -41,7 +42,7 @@ class BugReportCreate(BaseModel):
 
 
 class BugReportResponse(BaseModel):
-    """Structure returned after retrieving a bug report."""
+    """Structure returned when retrieving a bug report."""
 
     id: str
     summary: str
@@ -51,3 +52,14 @@ class BugReportResponse(BaseModel):
     environment: str | None = None
     status: str
     created_at: datetime
+
+    # Latest saved AI analysis, if one exists.
+    has_analysis: bool = False
+    latest_analysis_id: str | None = None
+    analyzed_at: datetime | None = None
+
+    priority_prediction: Any | None = None
+    team_recommendation: Any | None = None
+    resolution_time_estimate: Any | None = None
+    duplicate_detection: Any | None = None
+    rag_analysis: Any | None = None
