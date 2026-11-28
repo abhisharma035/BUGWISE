@@ -1,4 +1,5 @@
 import { getPriority } from "../utils/format";
+import { getWorkspacePreferences } from "../services/auth";
 
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -61,21 +62,35 @@ function formatDate(value) {
 }
 
 export default function BugHistory() {
+    const initialLimit = Number(getWorkspacePreferences().pageSize) || 25;
     const [reports, setReports] = useState([]);
+    const [totalCount, setTotalCount] = useState(0);
+    const [page, setPage] = useState(0);
+    const [pageSize] = useState(initialLimit);
     const [searchTerm, setSearchTerm] = useState("");
     const [priorityFilter, setPriorityFilter] = useState("All");
     const [statusFilter, setStatusFilter] = useState("All");
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    const fetchReports = async () => {
+    const fetchReports = async (targetPage = page) => {
         setLoading(true);
         setError("");
 
         try {
-            const data = await api.get("/api/v1/bugs/?skip=0&limit=100");
+            const params = new URLSearchParams({
+                skip: String(targetPage * pageSize),
+                limit: String(pageSize),
+            });
+            if (statusFilter !== "All") params.set("status", statusFilter);
+            if (priorityFilter !== "All") params.set("priority", priorityFilter);
+            if (searchTerm.trim()) params.set("search", searchTerm.trim());
 
-            setReports(Array.isArray(data) ? data : []);
+            const { data, total } = await api.getWithMeta(`/api/v1/bugs/?${params.toString()}`);
+
+            const items = Array.isArray(data) ? data : [];
+            setReports(items);
+            setTotalCount(total ?? items.length);
         } catch (err) {
             setError(err.message || "Unable to load bug reports.");
         } finally {
@@ -84,8 +99,8 @@ export default function BugHistory() {
     };
 
     useEffect(() => {
-        fetchReports();
-    }, []);
+        fetchReports(page);
+    }, [page, pageSize, priorityFilter, statusFilter]);
 
     const filteredReports = useMemo(() => {
         const search = searchTerm.trim().toLowerCase();
@@ -389,8 +404,29 @@ export default function BugHistory() {
 
             </section>
 
-            <div className="pb-4 text-xs leading-5 text-slate-500">
-                Bug history displays reports returned by the backend. Priority information will appear once analysis data is joined to the report list.
+            {/* Server-side pagination controls */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 text-xs text-slate-400">
+                <span>
+                    Showing page {page + 1} of {Math.max(1, Math.ceil(totalCount / pageSize))} ({totalCount} total reports, {pageSize} per page)
+                </span>
+                <div className="flex items-center gap-2">
+                    <button
+                        type="button"
+                        disabled={loading || page === 0}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                        className="bw-button-secondary px-3 py-1.5 text-xs disabled:opacity-40"
+                    >
+                        Previous
+                    </button>
+                    <button
+                        type="button"
+                        disabled={loading || (page + 1) * pageSize >= totalCount}
+                        onClick={() => setPage((p) => p + 1)}
+                        className="bw-button-secondary px-3 py-1.5 text-xs disabled:opacity-40"
+                    >
+                        Next
+                    </button>
+                </div>
             </div>
 
         </div>

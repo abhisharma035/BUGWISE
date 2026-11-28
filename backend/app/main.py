@@ -15,7 +15,20 @@ from app.api.routes.settings import router as settings_router
 
 from app.api.routes.explanation import router as explanation_router
 
+from app.api.routes.monitoring import router as monitoring_router
+
+from app.api.routes.integrations import (
+    router as integrations_router,
+    webhook_router as integrations_webhook_router,
+)
+
+from app.api.routes.auth import router as auth_router
+
+from app.api.routes.metrics import router as metrics_router
+
 from app.core.config import get_cors_origins, get_ollama_model
+
+from app.core.middleware import ObservabilityAndRateLimitMiddleware
 
 from app.core.security import require_api_key
 
@@ -157,18 +170,25 @@ app = FastAPI(
 # CORS CONFIGURATION
 # ============================================================
 
+app.add_middleware(ObservabilityAndRateLimitMiddleware)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=get_cors_origins(),
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "PATCH", "OPTIONS"],
-    allow_headers=["Content-Type", "X-API-Key"],
-    expose_headers=["X-Total-Count"],
+    allow_headers=["Content-Type", "X-API-Key", "Authorization"],
+    expose_headers=["X-Total-Count", "X-Request-ID", "X-RateLimit-Limit", "X-RateLimit-Remaining"],
 )
 
 # ============================================================
 # REGISTER API ROUTES
 # ============================================================
+
+# Public / self-authenticated endpoints (auth, webhooks with HMAC, metrics)
+app.include_router(auth_router)
+app.include_router(integrations_webhook_router)
+app.include_router(metrics_router)
 
 protected = [Depends(require_api_key)]
 
@@ -183,6 +203,8 @@ for _router in (
     feedback_router,
     unified_analysis_router,
     explanation_router,
+    monitoring_router,
+    integrations_router,
     settings_router,
 ):
     app.include_router(_router, dependencies=protected)

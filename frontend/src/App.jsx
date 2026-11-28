@@ -13,6 +13,7 @@ import AnalysisResults from "./pages/AnalysisResults";
 import AIInsights from "./pages/AIInsights";
 import Settings from "./pages/Settings";
 import HelpSupport from "./pages/HelpSupport";
+import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 
 function App() {
@@ -69,6 +70,11 @@ function App() {
           <Route
             path="/help"
             element={<HelpSupport />}
+          />
+
+          <Route
+            path="/login"
+            element={<Login />}
           />
 
           <Route

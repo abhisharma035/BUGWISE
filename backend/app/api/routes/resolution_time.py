@@ -66,7 +66,9 @@ def estimate_bug_resolution_time(
     try:
 
         result = estimate_resolution_time(
-            loader.resolution_model
+            loader.resolution_model,
+            summary=payload.summary,
+            description=payload.description,
         )
 
         return result

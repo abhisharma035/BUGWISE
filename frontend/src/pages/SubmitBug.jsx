@@ -79,9 +79,9 @@ export default function SubmitBug() {
                 id: report.id,
             });
 
-            // STEP 2: Run the existing unified AI analysis.
+            // STEP 2: Run fast ML triage immediately and queue RAG in the background.
             const analysis = await api.post(
-                `/api/v1/bugs/${report.id}/analyze?top_k=5`
+                `/api/v1/bugs/${report.id}/analyze?top_k=5&async_rag=true`
             );
 
             // STEP 3: Navigate to the analysis results page.

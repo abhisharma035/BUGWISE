@@ -144,6 +144,13 @@ def get_settings_collection(request: Request):
     return database["workspace_settings"]
 
 
+def _settings_doc_id(request: Request) -> str:
+    user = getattr(request.state, "user", None)
+    if isinstance(user, dict) and user.get("sub"):
+        return f"user:{user['sub']}"
+    return "default"
+
+
 # --------------------------------------------------
 # GET SETTINGS
 # --------------------------------------------------
@@ -152,9 +159,10 @@ def get_settings_collection(request: Request):
 async def get_settings(request: Request):
 
     collection = get_settings_collection(request)
+    doc_id = _settings_doc_id(request)
 
     try:
-        document = await collection.find_one({"_id": "default"})
+        document = await collection.find_one({"_id": doc_id})
     except Exception:
         logger.exception("Settings retrieval error")
         raise HTTPException(
@@ -166,11 +174,13 @@ async def get_settings(request: Request):
         return {
             "settings": default_settings(),
             "updated_at": None,
+            "scope": doc_id,
         }
 
     return {
         "settings": sanitize_stored_settings(document),
         "updated_at": document.get("updated_at"),
+        "scope": doc_id,
     }
 
 
@@ -185,6 +195,7 @@ async def save_settings(
 ):
 
     collection = get_settings_collection(request)
+    doc_id = _settings_doc_id(request)
 
     updated_at = datetime.now(timezone.utc)
 
@@ -195,7 +206,7 @@ async def save_settings(
 
     try:
         await collection.update_one(
-            {"_id": "default"},
+            {"_id": doc_id},
             {
                 "$set": document,
                 "$setOnInsert": {"created_at": updated_at},
@@ -213,4 +224,5 @@ async def save_settings(
         "message": "Settings saved successfully.",
         "settings": payload.model_dump(),
         "updated_at": updated_at,
+        "scope": doc_id,
     }

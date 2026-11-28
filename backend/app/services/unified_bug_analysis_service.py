@@ -1,6 +1,7 @@
 
+import logging
 import math
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from functools import partial
 from typing import Any
 
@@ -13,6 +14,8 @@ from app.services.resolution_time_service import estimate_resolution_time
 from app.services.bug_analysis_service import BugAnalysisService
 
 from app.schemas.bug_analysis import BugAnalysisCreate
+
+logger = logging.getLogger(__name__)
 
 
 def make_bson_safe(value: Any) -> Any:
@@ -88,6 +91,209 @@ class UnifiedBugAnalysisService:
         self.rag_generation_service = rag_generation_service
 
         self.analysis_storage = BugAnalysisService(database)
+        self.jobs_collection = database["analysis_jobs"]
+
+    async def _run_fast_components(
+        self,
+        summary: str,
+        description: str,
+        top_k: int
+    ) -> dict[str, dict]:
+        """Run the four fast ML/heuristic components concurrently in threadpool."""
+
+        priority_result = validate_analysis_result(
+            await run_in_threadpool(
+                predict_priority,
+                summary,
+                description,
+                self.model_loader.priority_model
+            ),
+            "Priority prediction"
+        )
+
+        team_result = validate_analysis_result(
+            await run_in_threadpool(
+                recommend_team,
+                summary,
+                description
+            ),
+            "Team recommendation"
+        )
+
+        resolution_result = validate_analysis_result(
+            await run_in_threadpool(
+                estimate_resolution_time,
+                self.model_loader.resolution_model,
+                summary,
+                description
+            ),
+            "Resolution-time estimation"
+        )
+
+        duplicate_result = validate_analysis_result(
+            await run_in_threadpool(
+                self.duplicate_service.find_similar_bugs,
+                summary,
+                description,
+                top_k
+            ),
+            "Duplicate detection"
+        )
+
+        return {
+            "priority_prediction": priority_result,
+            "team_recommendation": team_result,
+            "resolution_time_estimate": resolution_result,
+            "duplicate_detection": duplicate_result,
+        }
+
+    async def start_async_analysis(
+        self,
+        bug_report_id: str,
+        top_k: int = 5
+    ):
+        """Return fast ML triage immediately and create a background RAG job."""
+
+        report = await self.database["bug_reports"].find_one(
+            {"_id": ObjectId(bug_report_id)}
+        )
+        if report is None:
+            raise LookupError("Bug report not found.")
+
+        summary = report.get("summary", "")
+        description = report.get("description", "")
+        if not isinstance(summary, str) or not summary.strip():
+            raise ValueError("Bug report summary is missing.")
+        if not isinstance(description, str) or not description.strip():
+            raise ValueError("Bug report description is missing.")
+
+        fast_results = await self._run_fast_components(summary, description, top_k)
+
+        now = datetime.now(timezone.utc)
+        job_doc = {
+            "bug_report_id": ObjectId(bug_report_id),
+            "status": "pending",
+            "top_k": top_k,
+            "created_at": now,
+            "updated_at": now,
+            "error": None,
+        }
+        job_insert = await self.jobs_collection.insert_one(job_doc)
+        job_id = str(job_insert.inserted_id)
+
+        pending_rag = {
+            "status": "pending",
+            "job_id": job_id,
+            "answer": None,
+            "sources": [],
+            "grounding_note": "Historical RAG insights are being generated in the background.",
+        }
+
+        analysis_data = BugAnalysisCreate(
+            priority_prediction=fast_results["priority_prediction"],
+            team_recommendation=fast_results["team_recommendation"],
+            resolution_time_estimate=fast_results["resolution_time_estimate"],
+            duplicate_detection=fast_results["duplicate_detection"],
+            rag_analysis=pending_rag,
+        )
+
+        saved_analysis = await self.analysis_storage.create_analysis(
+            bug_report_id=bug_report_id,
+            analysis=analysis_data,
+        )
+
+        if saved_analysis is None:
+            raise LookupError("Bug report not found.")
+
+        await self.jobs_collection.update_one(
+            {"_id": ObjectId(job_id)},
+            {"$set": {"analysis_id": ObjectId(saved_analysis.id)}}
+        )
+
+        return saved_analysis, job_id, summary, description
+
+    async def complete_rag_job(
+        self,
+        job_id: str,
+        bug_report_id: str,
+        analysis_id: str,
+        summary: str,
+        description: str,
+        top_k: int = 5,
+    ) -> None:
+        """Background worker that completes RAG generation and patches the analysis."""
+
+        job_oid = ObjectId(job_id)
+        analysis_oid = ObjectId(analysis_id)
+
+        await self.jobs_collection.update_one(
+            {"_id": job_oid},
+            {"$set": {"status": "running", "updated_at": datetime.now(timezone.utc)}}
+        )
+        await self.database["bug_analyses"].update_one(
+            {"_id": analysis_oid},
+            {"$set": {"rag_analysis.status": "running"}}
+        )
+
+        rag_query = f"Bug Summary: {summary}\n\nBug Description: {description}"
+        rag_call = partial(
+            self.rag_generation_service.generate_answer,
+            query=rag_query,
+            top_k=top_k,
+        )
+
+        try:
+            rag_result = validate_analysis_result(
+                await run_in_threadpool(rag_call),
+                "RAG generation",
+            )
+            rag_result["status"] = "completed"
+            rag_result["job_id"] = job_id
+
+            finished_at = datetime.now(timezone.utc)
+            await self.database["bug_analyses"].update_one(
+                {"_id": analysis_oid},
+                {"$set": {"rag_analysis": rag_result}}
+            )
+            await self.jobs_collection.update_one(
+                {"_id": job_oid},
+                {
+                    "$set": {
+                        "status": "completed",
+                        "updated_at": finished_at,
+                        "completed_at": finished_at,
+                        "error": None,
+                    }
+                }
+            )
+        except Exception as exc:
+            logger.exception("Background RAG job %s failed", job_id)
+            failed_at = datetime.now(timezone.utc)
+            error_msg = str(exc) or "RAG generation failed."
+            await self.database["bug_analyses"].update_one(
+                {"_id": analysis_oid},
+                {
+                    "$set": {
+                        "rag_analysis": {
+                            "status": "failed",
+                            "job_id": job_id,
+                            "error": error_msg,
+                            "answer": None,
+                            "sources": [],
+                        }
+                    }
+                }
+            )
+            await self.jobs_collection.update_one(
+                {"_id": job_oid},
+                {
+                    "$set": {
+                        "status": "failed",
+                        "updated_at": failed_at,
+                        "error": error_msg,
+                    }
+                }
+            )
 
     async def analyze_bug_report(
         self,
@@ -165,7 +371,9 @@ class UnifiedBugAnalysisService:
 
         resolution_result = await run_in_threadpool(
             estimate_resolution_time,
-            self.model_loader.resolution_model
+            self.model_loader.resolution_model,
+            summary,
+            description
         )
 
         resolution_result = validate_analysis_result(

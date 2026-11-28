@@ -43,7 +43,10 @@ class BugReportService:
             created_at=document["created_at"],
             assigned_team=document.get("assigned_team"),
             review_status=document.get("review_status"),
-            updated_at=document.get("updated_at")
+            updated_at=document.get("updated_at"),
+            external_source=document.get("external_source"),
+            external_id=document.get("external_id"),
+            external_url=document.get("external_url"),
         )
 
     @staticmethod

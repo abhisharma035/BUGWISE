@@ -1,23 +1,27 @@
 {
-    "project": "BugWise",
-    "phase": "Phase 5",
-    "step": "Step 5.2",
-    "experiment": "Temporally corrected resolution-time model",
-    "eligible_resolved_reports": 3412,
-    "original_training_records": 2731,
-    "corrected_training_records": 2586,
-    "excluded_future_label_records": 145,
-    "testing_records": 681,
-    "split_date": "2023-11-03 21:01:00+00:00",
-    "selected_model": "Corrected Median Baseline",
-    "mae_hours": 758.346,
-    "median_absolute_error_hours": 277.314,
-    "rmse_hours": 1508.528,
-    "r2_score": -0.142,
-    "method": "Chronological split with training targets restricted to outcomes resolved before cutoff.",
-    "caveats": [
-        "Heuristic initial research model.",
-        "Potential post-creation description edits cannot be verified without issue-history snapshots.",
-        "The evaluation represents eventually resolved test reports."
+  "model_version": "phase6_personalized_sla_ridge_v1",
+  "trained_at": "2026-11-28T19:02:03.872219+00:00",
+  "temporal_cutoff": "2023-11-03T21:01:00+00:00",
+  "train_samples": 2587,
+  "test_samples": 681,
+  "selected_model_name": "Personalized TF-IDF + Ridge & SLA Classifier",
+  "ridge_alpha": 5.0,
+  "regressor_metrics": {
+    "log_mae": 1.668,
+    "mae_hours": 747.81,
+    "medae_hours": 244.93,
+    "rmse_hours": 1510.42
+  },
+  "sla_classifier_metrics": {
+    "accuracy": 0.3465,
+    "balanced_accuracy": 0.3329,
+    "macro_f1": 0.3316,
+    "classes": [
+      "< 24h",
+      "1-7 days",
+      "1-4 weeks",
+      "> 1 month"
     ]
+  },
+  "personalized": true
 }

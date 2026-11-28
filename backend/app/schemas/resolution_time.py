@@ -3,14 +3,8 @@
 BugWise - Resolution-Time API Schemas
 """
 
-from typing import Literal
-
 from pydantic import BaseModel, ConfigDict, Field
 
-
-# ============================================================
-# REQUEST SCHEMA
-# ============================================================
 
 class ResolutionTimeRequest(BaseModel):
 
@@ -32,10 +26,6 @@ class ResolutionTimeRequest(BaseModel):
     )
 
 
-# ============================================================
-# RESPONSE SCHEMA
-# ============================================================
-
 class ResolutionTimeResponse(BaseModel):
 
     selected_model: str
@@ -44,6 +34,10 @@ class ResolutionTimeResponse(BaseModel):
 
     estimated_days: float = Field(ge=0)
 
-    personalized_estimate: Literal[False]
+    sla_bucket: str | None = None
+
+    sla_bucket_probabilities: dict[str, float] | None = None
+
+    personalized_estimate: bool
 
     estimate_note: str

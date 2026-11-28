@@ -92,6 +92,11 @@ class BugReportResponse(BaseModel):
     review_status: str | None = None
     updated_at: datetime | None = None
 
+    # External issue-tracker metadata (GitHub / Jira webhooks).
+    external_source: str | None = None
+    external_id: str | None = None
+    external_url: str | None = None
+
     # Latest saved AI analysis, if one exists.
     has_analysis: bool = False
     latest_analysis_id: str | None = None

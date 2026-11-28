@@ -113,6 +113,10 @@ class RAGAnswerRequest(BaseModel):
         le=5
     )
 
+    allowed_statuses: list[str] | None = Field(
+        default=None
+    )
+
 
 # ============================================================
 # RAG ANSWER GENERATION RESPONSE

@@ -9,10 +9,12 @@ Only historical records whose stored features can be
 reproduced from their current text are searched.
 """
 
+import threading
+
 import numpy as np
 import pandas as pd
 
-from scipy.sparse import hstack
+from scipy.sparse import hstack, vstack
 from sklearn.metrics.pairwise import cosine_similarity
 
 
@@ -245,6 +247,7 @@ class DuplicateDetectionService:
         self.verified_historical_count = (
             len(self.historical_records)
         )
+        self._lock = threading.RLock()
 
         self.excluded_historical_count = (
             len(self.excluded_positions)
@@ -326,6 +329,63 @@ class DuplicateDetectionService:
             return "Low"
 
         return "Weak"
+
+    def add_historical_bug(
+        self,
+        issue_id: str,
+        summary: str,
+        description: str = "",
+        status: str = "Resolved",
+        resolution: str = "Fixed",
+        created: str = "",
+    ) -> dict:
+        """Append a newly resolved bug to the live duplicate-detection index."""
+
+        issue_key = str(issue_id).strip()
+        combined = f"{self._safe_text(summary)} {self._safe_text(description)}".strip()
+        if not issue_key or not combined:
+            raise ValueError("issue_id and text are required.")
+
+        with self._lock:
+            existing_ids = set(self.historical_records["Issue id"].astype(str))
+            if issue_key in existing_ids:
+                return {
+                    "indexed": False,
+                    "reason": "already_indexed",
+                    "issue_id": issue_key,
+                    "total_historical_records": self.verified_historical_count,
+                }
+
+            word_vec = self.word_vectorizer.transform([combined])
+            char_vec = self.char_vectorizer.transform([combined])
+            new_vec = hstack([word_vec, char_vec], format="csr")
+
+            self.historical_feature_matrix = vstack(
+                [self.historical_feature_matrix, new_vec],
+                format="csr",
+            )
+
+            new_row = pd.DataFrame([{
+                "Issue id": issue_key,
+                "Summary": self._safe_text(summary),
+                "Description": self._safe_text(description),
+                "Created": str(created or ""),
+                "Created_Parsed": pd.Timestamp.utcnow(),
+                "Status": str(status or "Resolved"),
+                "Resolution": str(resolution or "Fixed"),
+            }])
+
+            self.historical_records = pd.concat(
+                [self.historical_records, new_row],
+                ignore_index=True,
+            )
+            self.verified_historical_count = len(self.historical_records)
+
+            return {
+                "indexed": True,
+                "issue_id": issue_key,
+                "total_historical_records": self.verified_historical_count,
+            }
 
     # --------------------------------------------------------
     # FIND SIMILAR HISTORICAL BUGS

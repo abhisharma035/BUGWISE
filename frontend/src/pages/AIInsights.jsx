@@ -17,9 +17,7 @@ import {
 } from "lucide-react";
 
 import PageHeader from "../components/common/PageHeader";
-
-const API_BASE_URL =
-    import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000";
+import api from "../services/api";
 
 function MetricCard({ title, value, subtitle, icon: Icon, accent }) {
     return (
@@ -71,6 +69,8 @@ function PriorityBadge({ priority }) {
 
 export default function AIInsights() {
     const [reports, setReports] = useState([]);
+    const [drift, setDrift] = useState(null);
+    const [integrations, setIntegrations] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [lastUpdated, setLastUpdated] = useState(null);
@@ -80,21 +80,19 @@ export default function AIInsights() {
         setError("");
 
         try {
-            const response = await fetch(
-                `${API_BASE_URL}/api/v1/bugs/?skip=0&limit=100`
-            );
+            const [bugsData, driftData, integrationsData] = await Promise.all([
+                api.get("/api/v1/bugs/?skip=0&limit=100"),
+                api.get("/api/v1/monitoring/drift").catch(() => null),
+                api.get("/api/v1/integrations/status").catch(() => null),
+            ]);
 
-            if (!response.ok) {
-                throw new Error(`Backend returned HTTP ${response.status}`);
-            }
-
-            const data = await response.json();
-
-            if (!Array.isArray(data)) {
+            if (!Array.isArray(bugsData)) {
                 throw new Error("Unexpected response received from the backend.");
             }
 
-            setReports(data);
+            setReports(bugsData);
+            setDrift(driftData);
+            setIntegrations(integrationsData);
             setLastUpdated(new Date());
         } catch (err) {
             setError(
@@ -250,6 +248,104 @@ export default function AIInsights() {
                     accent="bg-emerald-500/10 text-emerald-400"
                 />
             </section>
+
+            {/* Live Model Health, Drift Monitoring & Integrations */}
+            {drift && (
+                <section className="grid grid-cols-1 gap-6 xl:grid-cols-2">
+                    <Panel title="Model Health & Live Drift Monitoring" icon={Activity}>
+                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                            <div className="rounded-xl border border-slate-700/70 bg-slate-800/60 p-3">
+                                <p className="text-xs text-slate-400">Priority PSI</p>
+                                <p className="mt-1 text-xl font-bold text-white">
+                                    {drift.priority_drift?.psi ?? 0}
+                                </p>
+                                <p className="mt-0.5 text-xs text-blue-300">
+                                    Drift: {drift.priority_drift?.drift_level || "Low"}
+                                </p>
+                            </div>
+                            <div className="rounded-xl border border-slate-700/70 bg-slate-800/60 p-3">
+                                <p className="text-xs text-slate-400">Human Override Rate</p>
+                                <p className="mt-1 text-xl font-bold text-white">
+                                    {Math.round((drift.human_feedback?.priority_override_rate || 0) * 100)}%
+                                </p>
+                                <p className="mt-0.5 text-xs text-slate-400">
+                                    {drift.summary?.feedback_records ?? 0} reviews logged
+                                </p>
+                            </div>
+                            <div className="rounded-xl border border-slate-700/70 bg-slate-800/60 p-3">
+                                <p className="text-xs text-slate-400">Vocab OOV Rate</p>
+                                <p className="mt-1 text-xl font-bold text-white">
+                                    {drift.summary?.vocabulary_oov_rate != null
+                                        ? `${Math.round(drift.summary.vocabulary_oov_rate * 100)}%`
+                                        : "N/A"}
+                                </p>
+                                <p className="mt-0.5 text-xs text-slate-400">vs TF-IDF vocab</p>
+                            </div>
+                        </div>
+
+                        <div
+                            className={`mt-4 rounded-xl border p-3 text-xs leading-5 ${
+                                drift.retraining?.recommended
+                                    ? "border-amber-500/30 bg-amber-500/10 text-amber-200"
+                                    : "border-emerald-500/30 bg-emerald-500/10 text-emerald-200"
+                            }`}
+                        >
+                            <p className="font-semibold">
+                                {drift.retraining?.recommended
+                                    ? "Retraining Recommended"
+                                    : "Models Healthy"}
+                            </p>
+                            <p className="mt-1">
+                                {(drift.retraining?.reasons || []).join(" ")}
+                            </p>
+                        </div>
+                    </Panel>
+
+                    {integrations && (
+                        <Panel title="Issue-Tracker Webhooks" icon={BrainCircuit}>
+                            <div className="space-y-3">
+                                <div className="flex items-center justify-between rounded-xl border border-slate-700/70 bg-slate-800/60 p-4">
+                                    <div>
+                                        <p className="text-sm font-semibold text-white">GitHub Issues Webhook</p>
+                                        <p className="mt-0.5 text-xs text-slate-400">
+                                            POST /api/v1/integrations/github/webhook
+                                        </p>
+                                    </div>
+                                    <div className="text-right">
+                                        <p className="text-sm font-bold text-blue-300">
+                                            {integrations.github?.ingested_bugs ?? 0} ingested
+                                        </p>
+                                        <p className="text-xs text-slate-400">
+                                            {integrations.github?.reply_token_configured
+                                                ? "Auto-comment ON"
+                                                : "Auto-comment OFF"}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-center justify-between rounded-xl border border-slate-700/70 bg-slate-800/60 p-4">
+                                    <div>
+                                        <p className="text-sm font-semibold text-white">Jira Webhook</p>
+                                        <p className="mt-0.5 text-xs text-slate-400">
+                                            POST /api/v1/integrations/jira/webhook
+                                        </p>
+                                    </div>
+                                    <div className="text-right">
+                                        <p className="text-sm font-bold text-blue-300">
+                                            {integrations.jira?.ingested_bugs ?? 0} ingested
+                                        </p>
+                                        <p className="text-xs text-slate-400">
+                                            {integrations.jira?.reply_credentials_configured
+                                                ? "Auto-comment ON"
+                                                : "Auto-comment OFF"}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </Panel>
+                    )}
+                </section>
+            )}
 
             <section className="grid grid-cols-1 gap-6 xl:grid-cols-2">
                 <Panel title="Priority Distribution" icon={ShieldAlert}>

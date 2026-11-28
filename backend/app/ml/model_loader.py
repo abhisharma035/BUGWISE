@@ -171,10 +171,7 @@ class ModelLoader:
         required_resolution_keys = {
             "selected_model_name",
             "selected_model",
-            "ridge_model",
-            "baseline_model",
-            "numeric_features",
-            "text_fields"
+            "inverse_transform",
         }
 
         if not isinstance(resolution_model, dict):

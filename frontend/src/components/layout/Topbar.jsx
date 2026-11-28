@@ -1,4 +1,5 @@
 import { getInitials } from "../../utils/format";
+import { clearAuthSession, getAuthUser } from "../../services/auth";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -794,20 +795,52 @@ export default function Topbar({ onMenuClick }) {
 }
 
 function ProfileBadge() {
-    let name = "";
+    const [user, setUser] = useState(() => getAuthUser());
 
+    useEffect(() => {
+        const sync = () => setUser(getAuthUser());
+        window.addEventListener("bugwise-auth-change", sync);
+        return () => window.removeEventListener("bugwise-auth-change", sync);
+    }, []);
+
+    let fallbackName = "";
     try {
-        name = JSON.parse(localStorage.getItem("bugwise_profile") || "{}")?.name || "";
+        fallbackName = JSON.parse(localStorage.getItem("bugwise_profile") || "{}")?.name || "";
     } catch {
-        name = "";
+        fallbackName = "";
+    }
+
+    const displayName = user?.name || fallbackName || "BugWise user";
+
+    if (!user) {
+        return (
+            <Link
+                to="/login"
+                title={`Sign in (${displayName})`}
+                className="flex items-center gap-2 rounded-xl border border-blue-500/30 bg-blue-500/15 px-3 py-2 text-xs font-bold text-blue-300 transition hover:bg-blue-500/25"
+            >
+                <span>{getInitials(displayName)}</span>
+                <span className="hidden sm:inline">Sign In</span>
+            </Link>
+        );
     }
 
     return (
-        <div
-            title={name || "BugWise user"}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/15 text-sm font-bold text-blue-300"
-        >
-            {getInitials(name)}
+        <div className="flex items-center gap-2">
+            <div
+                title={`${user.name} (${user.role})`}
+                className="flex h-9 items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-2.5 text-xs font-semibold text-emerald-300"
+            >
+                <span className="font-bold">{getInitials(user.name)}</span>
+                <span className="hidden uppercase tracking-wide sm:inline">{user.role}</span>
+            </div>
+            <button
+                type="button"
+                onClick={() => clearAuthSession()}
+                className="rounded-xl border border-slate-700 bg-slate-900 px-2.5 py-2 text-xs font-semibold text-slate-300 transition hover:bg-slate-800"
+            >
+                Sign Out
+            </button>
         </div>
     );
 }

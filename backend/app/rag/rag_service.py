@@ -10,9 +10,12 @@ is reused without modifying its artifacts.
 """
 
 import importlib.util
+import threading
 
+from datetime import datetime, timezone
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 
@@ -138,6 +141,7 @@ class BugWiseRAGService:
         )
 
         self.ready = True
+        self._lock = threading.RLock()
 
         # ----------------------------------------------------
         # 4. RECORD RETRIEVAL INFORMATION
@@ -240,11 +244,12 @@ class BugWiseRAGService:
         # 2. CALL ORIGINAL PHASE 5 RETRIEVER
         # ----------------------------------------------------
 
-        results = self.retriever.search(
-            query=query,
-            top_k=top_k,
-            allowed_statuses=allowed_statuses
-        )
+        with self._lock:
+            results = self.retriever.search(
+                query=query,
+                top_k=top_k,
+                allowed_statuses=allowed_statuses
+            )
 
         # ----------------------------------------------------
         # 3. CONVERT DATAFRAME INTO API-FRIENDLY RECORDS
@@ -325,6 +330,104 @@ class BugWiseRAGService:
                 "duplicate status or applicability of a past fix."
             )
         }
+
+    # --------------------------------------------------------
+    # DYNAMIC KNOWLEDGE BASE INGESTION
+    # --------------------------------------------------------
+
+    @staticmethod
+    def chunk_text(text: str, chunk_size: int = 750, overlap: int = 100) -> list[str]:
+        cleaned = " ".join(str(text or "").split())
+        if not cleaned:
+            return []
+        if len(cleaned) <= chunk_size:
+            return [cleaned]
+        chunks = []
+        step = max(1, chunk_size - overlap)
+        for start in range(0, len(cleaned), step):
+            piece = cleaned[start:start + chunk_size].strip()
+            if piece:
+                chunks.append(piece)
+            if start + chunk_size >= len(cleaned):
+                break
+        return chunks
+
+    def add_bug_to_index(
+        self,
+        issue_id: str,
+        summary: str,
+        description: str,
+        status: str = "Resolved",
+        priority: str = "",
+        resolution: str = "Fixed",
+        created: str = "",
+        resolved: str = "",
+    ) -> dict:
+        """Dynamically embed and append a newly resolved bug to the live FAISS index."""
+
+        if not self.ready:
+            raise RuntimeError("BugWise RAG service is unavailable.")
+
+        issue_key = str(issue_id).strip()
+        if not issue_key:
+            raise ValueError("issue_id is required.")
+
+        combined = f"Summary: {summary}\nDescription: {description}".strip()
+        text_chunks = self.chunk_text(combined[:12000])
+        if not text_chunks:
+            raise ValueError("Bug text cannot be empty.")
+
+        now_iso = datetime.now(timezone.utc).isoformat()
+        resolved_ts = resolved or now_iso
+
+        with self._lock:
+            existing_ids = set(self.retriever.chunks["Issue id"].astype(str))
+            if issue_key in existing_ids:
+                return {
+                    "indexed": False,
+                    "reason": "already_indexed",
+                    "issue_id": issue_key,
+                    "added_chunks": 0,
+                    "total_index_chunks": self.total_chunks,
+                }
+
+            embeddings = self.retriever.model.encode(
+                text_chunks,
+                convert_to_numpy=True,
+                normalize_embeddings=True,
+            )
+            embeddings = np.ascontiguousarray(embeddings, dtype=np.float32)
+
+            self.retriever.index.add(embeddings)
+
+            new_rows = pd.DataFrame([
+                {
+                    "Issue id": issue_key,
+                    "Summary": str(summary or ""),
+                    "Status": str(status or "Resolved"),
+                    "Priority": str(priority or ""),
+                    "Resolution": str(resolution or "Fixed"),
+                    "Created": str(created or ""),
+                    "Resolved": str(resolved_ts),
+                    "chunk_number": idx,
+                    "chunk_text": chunk,
+                }
+                for idx, chunk in enumerate(text_chunks)
+            ])
+
+            self.retriever.chunks = pd.concat(
+                [self.retriever.chunks, new_rows],
+                ignore_index=True,
+            )
+            self.total_chunks = len(self.retriever.chunks)
+            self.total_index_vectors = int(self.retriever.index.ntotal)
+
+            return {
+                "indexed": True,
+                "issue_id": issue_key,
+                "added_chunks": len(text_chunks),
+                "total_index_chunks": self.total_chunks,
+            }
 
     # --------------------------------------------------------
     # CLEAN VALUES FOR JSON RESPONSES

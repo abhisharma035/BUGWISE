@@ -2,12 +2,14 @@
 from bson import ObjectId
 from fastapi import (
     APIRouter,
+    BackgroundTasks,
     HTTPException,
     Query,
     Request,
     Response,
     status
 )
+from starlette.concurrency import run_in_threadpool
 
 from app.schemas.bug_report import (
     BugReportCreate,
@@ -138,6 +140,43 @@ async def get_bug_report(
 # UPDATE STATUS / ASSIGNED TEAM
 # --------------------------------------------------
 
+async def _auto_index_resolved_bug(report, app_state) -> None:
+    """Dynamically add newly resolved bugs to live RAG and duplicate indexes."""
+    rag_service = getattr(app_state, "rag_service", None)
+    duplicate_service = getattr(app_state, "duplicate_service", None)
+    priority = (report.priority_prediction or {}).get("predicted_priority", "")
+
+    if rag_service is not None and hasattr(rag_service, "add_bug_to_index"):
+        try:
+            await run_in_threadpool(
+                rag_service.add_bug_to_index,
+                issue_id=report.id,
+                summary=report.summary,
+                description=report.description,
+                status=report.status,
+                priority=priority,
+                resolution="Fixed",
+                created=str(report.created_at),
+                resolved=str(report.updated_at or ""),
+            )
+        except Exception:
+            pass
+
+    if duplicate_service is not None and hasattr(duplicate_service, "add_historical_bug"):
+        try:
+            await run_in_threadpool(
+                duplicate_service.add_historical_bug,
+                issue_id=report.id,
+                summary=report.summary,
+                description=report.description,
+                status=report.status,
+                resolution="Fixed",
+                created=str(report.created_at),
+            )
+        except Exception:
+            pass
+
+
 @router.patch(
     "/{report_id}",
     response_model=BugReportResponse
@@ -145,7 +184,8 @@ async def get_bug_report(
 async def update_bug_report(
     report_id: str,
     update: BugReportUpdate,
-    request: Request
+    request: Request,
+    background_tasks: BackgroundTasks
 ):
     """Update the lifecycle status or assigned team of a report."""
 
@@ -167,6 +207,13 @@ async def update_bug_report(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Bug report not found."
+        )
+
+    if update.status == "Resolved":
+        background_tasks.add_task(
+            _auto_index_resolved_bug,
+            report,
+            request.app.state,
         )
 
     return report

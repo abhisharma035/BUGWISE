@@ -19,6 +19,7 @@ import {
 
 import PageHeader from "../components/common/PageHeader";
 import api from "../services/api";
+import { getAIPreferences } from "../services/auth";
 import { formatNumber, formatPercent } from "../utils/format";
 
 function SectionCard({ icon: Icon, title, action, children }) {
@@ -225,6 +226,28 @@ export default function AnalysisResults() {
     useEffect(() => {
         loadResults();
     }, [bugReportId]);
+
+    // Auto-poll while async background RAG generation is pending/running.
+    const ragStatus = analysis?.rag_analysis?.status;
+    useEffect(() => {
+        if (ragStatus !== "pending" && ragStatus !== "running") return undefined;
+
+        const timer = setInterval(async () => {
+            try {
+                const refreshed = await api.get(`/api/v1/bugs/${bugReportId}/analyses`);
+                const latest = getAnalysisRecord(refreshed);
+                if (latest) {
+                    setAnalysis(latest);
+                }
+            } catch {
+                // Keep polling quietly until next tick
+            }
+        }, 2500);
+
+        return () => clearInterval(timer);
+    }, [bugReportId, ragStatus]);
+
+    const aiPrefs = getAIPreferences();
 
     if (loading) {
         return (
@@ -452,15 +475,17 @@ export default function AnalysisResults() {
                         </div>
                     </div>
 
-                    <div className="text-right">
-                        <p className="text-2xl font-bold text-slate-100">
-                            {formatPercent(priority.predicted_class_score, 1)}
-                        </p>
+                    {aiPrefs.showConfidenceScores && (
+                        <div className="text-right">
+                            <p className="text-2xl font-bold text-slate-100">
+                                {formatPercent(priority.predicted_class_score, 1)}
+                            </p>
 
-                        <p className="text-xs text-slate-500">
-                            Predicted class score
-                        </p>
-                    </div>
+                            <p className="text-xs text-slate-500">
+                                Predicted class score
+                            </p>
+                        </div>
+                    )}
                 </div>
 
                 <div className="space-y-5">
@@ -581,7 +606,24 @@ export default function AnalysisResults() {
             <SectionCard
                 icon={Clock3}
                 title="Resolution-Time Estimation"
+                action={
+                    resolution.sla_bucket ? (
+                        <span className="rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold text-blue-300">
+                            SLA Bucket: {resolution.sla_bucket}
+                        </span>
+                    ) : null
+                }
             >
+                {resolution.sla_bucket_probabilities && (
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                        {Object.entries(resolution.sla_bucket_probabilities).map(([bucket, prob]) => (
+                            <div key={bucket} className="rounded-lg border border-slate-700/70 bg-slate-800/60 px-3 py-2">
+                                <p className="text-xs text-slate-400">{bucket}</p>
+                                <p className="mt-1 text-sm font-semibold text-slate-100">{formatPercent(prob, 1)}</p>
+                            </div>
+                        ))}
+                    </div>
+                )}
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                     <div className="rounded-xl bg-blue-500/10 p-5">
                         <p className="text-sm text-blue-300">
@@ -720,7 +762,18 @@ export default function AnalysisResults() {
                     </div>
 
                     <div className="mt-4 whitespace-pre-wrap text-sm leading-7 text-slate-300">
-                        {rag.answer || "No RAG answer was returned."}
+                        {rag.status === "pending" || rag.status === "running" ? (
+                            <span className="inline-flex items-center gap-2 text-blue-300">
+                                <LoaderCircle size={16} className="animate-spin" />
+                                Generating historical RAG insights in the background... this panel will update automatically.
+                            </span>
+                        ) : rag.status === "failed" ? (
+                            <span className="text-rose-300">
+                                Background RAG generation failed: {rag.error || "Check Ollama service."}
+                            </span>
+                        ) : (
+                            rag.answer || "No RAG answer was returned."
+                        )}
                     </div>
                 </div>
 
