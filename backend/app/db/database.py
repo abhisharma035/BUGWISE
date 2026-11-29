@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from pymongo import AsyncMongoClient
 
 from app.db.local_store import LocalMongoDatabase
+from app.core.config import is_production
 
 try:
     import certifi
@@ -44,7 +45,8 @@ async def connect_to_mongodb() -> Any:
     global mongo_client, mongo_database
 
     use_local_only = _flag("USE_LOCAL_DB", default=False)
-    require_atlas = _flag("REQUIRE_ATLAS", default=False)
+    # In production the silent local fallback is disabled by default.
+    require_atlas = _flag("REQUIRE_ATLAS", default=is_production())
 
     if use_local_only or not MONGODB_URI:
         if require_atlas and not MONGODB_URI:

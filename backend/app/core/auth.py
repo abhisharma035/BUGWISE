@@ -150,6 +150,16 @@ async def get_current_user_required(request: Request) -> dict[str, Any]:
     return user
 
 
+async def require_admin(user: dict = Depends(get_current_user_required)) -> dict:
+    """Strict admin-only dependency (always requires a valid admin token)."""
+    if user.get("role") != "admin":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Administrator role required.",
+        )
+    return user
+
+
 def require_role(*allowed_roles: str):
     """RBAC dependency: enforces role when authenticated or when BUGWISE_AUTH_REQUIRED=true."""
 

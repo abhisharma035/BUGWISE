@@ -11,7 +11,8 @@ async def initialize_database(db):
         "feedback",
         "workspace_settings",
         "analysis_jobs",
-        "users"
+        "users",
+        "bug_comments"
     ]
 
     # Find collections that already exist.
@@ -89,6 +90,13 @@ async def initialize_database(db):
         IndexModel(
             [("status", ASCENDING)],
             name="idx_analysis_jobs_status"
+        )
+    ])
+
+    await db["bug_comments"].create_indexes([
+        IndexModel(
+            [("bug_report_id", ASCENDING), ("created_at", ASCENDING)],
+            name="idx_comments_bug_created"
         )
     ])
 

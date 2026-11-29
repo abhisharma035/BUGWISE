@@ -15,6 +15,8 @@ from app.api.routes.settings import router as settings_router
 
 from app.api.routes.explanation import router as explanation_router
 
+from app.api.routes.comments import router as comments_router
+
 from app.api.routes.monitoring import router as monitoring_router
 
 from app.api.routes.integrations import (
@@ -26,7 +28,11 @@ from app.api.routes.auth import router as auth_router
 
 from app.api.routes.metrics import router as metrics_router
 
-from app.core.config import get_cors_origins, get_ollama_model
+from app.core.config import (
+    get_cors_origins,
+    get_ollama_model,
+    validate_production_config,
+)
 
 from app.core.middleware import ObservabilityAndRateLimitMiddleware
 
@@ -67,6 +73,8 @@ from app.rag.rag_generation_service import (
 
 from app.db.collections import initialize_database
 
+from app.db.local_store import LocalMongoDatabase
+
 from app.api.routes.bug_reports import router as bug_reports_router
 
 from app.api.routes.feedback import router as feedback_router
@@ -88,6 +96,12 @@ async def lifespan(app: FastAPI):
     print("\n========================================")
     print("STARTING BUGWISE BACKEND")
     print("========================================")
+
+    config_problems = validate_production_config()
+    if config_problems:
+        raise RuntimeError(
+            "Unsafe production configuration: " + " ".join(config_problems)
+        )
 
     # Load all trained models into memory.
     await run_in_threadpool(model_loader.load_all)
@@ -202,6 +216,7 @@ for _router in (
     feedback_router,
     unified_analysis_router,
     explanation_router,
+    comments_router,
     monitoring_router,
     integrations_router,
     settings_router,
@@ -235,9 +250,20 @@ async def health_check(request: Request):
 
     loader = request.app.state.model_loader
 
+    db = getattr(request.app.state, "db", None)
+    if db is None:
+        db_mode = "unavailable"
+    elif isinstance(db, LocalMongoDatabase):
+        db_mode = "local-json-fallback"
+    else:
+        db_mode = "mongodb-atlas"
+
+    healthy = loader.loaded and db is not None
+
     return {
-        "status": "healthy" if loader.loaded else "unhealthy",
+        "status": "healthy" if healthy else "unhealthy",
         "application": "BugWise API",
+        "database": db_mode,
         "models": loader.get_status()
     }
 

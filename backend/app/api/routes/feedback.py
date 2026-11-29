@@ -14,6 +14,7 @@ from app.schemas.feedback import (
     FeedbackResponse
 )
 
+from app.core.auth import require_role
 from app.services.feedback_service import FeedbackService
 
 
@@ -37,7 +38,8 @@ def _get_db(request: Request):
 @router.post(
     "/{bug_report_id}/feedback",
     response_model=FeedbackResponse,
-    status_code=status.HTTP_201_CREATED
+    status_code=status.HTTP_201_CREATED,
+    dependencies=[require_role("admin", "reviewer")]
 )
 async def create_feedback(
     bug_report_id: str,

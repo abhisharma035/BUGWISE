@@ -74,6 +74,22 @@ class BugReportUpdate(BaseModel):
         max_length=120
     )
 
+    # Link this report to the report it duplicates (also sets status=Duplicate).
+    duplicate_of: str | None = Field(
+        default=None,
+        min_length=24,
+        max_length=24
+    )
+
+
+class BulkStatusUpdate(BaseModel):
+    """Change the status of many reports at once."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    ids: list[str] = Field(min_length=1, max_length=100)
+    status: BugStatus
+
 
 class BugReportResponse(BaseModel):
     """Structure returned when retrieving a bug report."""
@@ -91,6 +107,7 @@ class BugReportResponse(BaseModel):
     assigned_team: str | None = None
     review_status: str | None = None
     updated_at: datetime | None = None
+    duplicate_of: str | None = None
 
     # External issue-tracker metadata (GitHub / Jira webhooks).
     external_source: str | None = None

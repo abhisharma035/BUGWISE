@@ -56,6 +56,20 @@ export function needsHumanReview(report) {
     );
 }
 
+/** Build the CSV export path for the current Bug History filters. */
+export function buildExportPath({ status, priority, search } = {}) {
+    const params = new URLSearchParams();
+
+    if (status && status !== "All") params.set("status", status);
+    if (priority && priority !== "All") params.set("priority", priority);
+    if (typeof search === "string" && search.trim()) {
+        params.set("search", search.trim());
+    }
+
+    const query = params.toString();
+    return `/api/v1/bugs/export.csv${query ? `?${query}` : ""}`;
+}
+
 /** Up to two initials from a profile name, falling back to "BW". */
 export function getInitials(name) {
     const parts = String(name || "")

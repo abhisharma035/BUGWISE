@@ -13,6 +13,7 @@ from app.core.config import (
     get_github_webhook_secret,
     get_jira_config,
     get_jira_webhook_secret,
+    is_production,
 )
 from app.services.unified_bug_analysis_service import UnifiedBugAnalysisService
 
@@ -25,9 +26,12 @@ def verify_github_signature(
     signature_header: str | None,
     secret: str | None,
 ) -> bool:
-    """Verify GitHub X-Hub-Signature-256 HMAC header when a secret is configured."""
+    """Verify GitHub X-Hub-Signature-256 HMAC header.
+
+    Without a configured secret, requests are accepted only outside production.
+    """
     if secret is None:
-        return True
+        return not is_production()
     if not signature_header or not signature_header.startswith("sha256="):
         return False
     expected = "sha256=" + hmac.new(
@@ -42,9 +46,9 @@ def verify_jira_secret(
     secret_header: str | None,
     expected_secret: str | None,
 ) -> bool:
-    """Verify Jira shared webhook secret header when configured."""
+    """Verify Jira shared webhook secret (required in production)."""
     if expected_secret is None:
-        return True
+        return not is_production()
     if not secret_header:
         return False
     return hmac.compare_digest(secret_header.strip(), expected_secret)

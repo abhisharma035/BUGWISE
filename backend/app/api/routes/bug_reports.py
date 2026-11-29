@@ -1,4 +1,7 @@
 
+import csv
+import io
+
 from bson import ObjectId
 from fastapi import (
     APIRouter,
@@ -11,11 +14,13 @@ from fastapi import (
 )
 from starlette.concurrency import run_in_threadpool
 
+from app.core.auth import require_role
 from app.schemas.bug_report import (
     BugReportCreate,
     BugReportResponse,
     BugReportUpdate,
-    BugStatus
+    BugStatus,
+    BulkStatusUpdate
 )
 
 from app.services.bug_report_service import BugReportService
@@ -107,6 +112,92 @@ async def list_bug_reports(
     response.headers["X-Total-Count"] = str(total)
 
     return reports
+
+
+# --------------------------------------------------
+# EXPORT CSV (must be declared before "/{report_id}")
+# --------------------------------------------------
+
+def _csv_safe(value) -> str:
+    """Neutralise spreadsheet formula injection (=, +, -, @ prefixes)."""
+    text = "" if value is None else str(value)
+    if text[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + text
+    return text
+
+
+@router.get("/export.csv")
+async def export_bug_reports_csv(
+    request: Request,
+    status_filter: BugStatus | None = Query(default=None, alias="status"),
+    priority: str | None = Query(
+        default=None,
+        pattern="^(Urgent|High|Normal|Low)$"
+    ),
+    search: str | None = Query(default=None, max_length=200),
+    project_name: str | None = Query(default=None, max_length=100)
+):
+    """Download the (filtered) bug list as CSV, capped at 5000 rows."""
+
+    reports, _total = await get_service(request).list_bug_reports(
+        skip=0,
+        limit=5000,
+        status=status_filter,
+        priority=priority,
+        search=search,
+        project_name=project_name
+    )
+
+    buffer = io.StringIO()
+    writer = csv.writer(buffer)
+    writer.writerow([
+        "id", "summary", "project", "component", "status", "priority",
+        "recommended_team", "sla_bucket", "assigned_team", "review_status",
+        "created_at"
+    ])
+
+    for report in reports:
+        priority_pred = report.priority_prediction or {}
+        team = report.team_recommendation or {}
+        resolution = report.resolution_time_estimate or {}
+        writer.writerow([
+            _csv_safe(value) for value in (
+                report.id,
+                report.summary,
+                report.project_name,
+                report.component,
+                report.status,
+                priority_pred.get("predicted_priority"),
+                team.get("recommended_team"),
+                resolution.get("sla_bucket"),
+                report.assigned_team,
+                report.review_status,
+                report.created_at.isoformat(),
+            )
+        ])
+
+    return Response(
+        content=buffer.getvalue(),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="bugwise_bugs.csv"'}
+    )
+
+
+# --------------------------------------------------
+# BULK STATUS UPDATE
+# --------------------------------------------------
+
+@router.post(
+    "/bulk-status",
+    dependencies=[require_role("admin", "reviewer")]
+)
+async def bulk_update_status(payload: BulkStatusUpdate, request: Request):
+    """Set the same status on up to 100 reports at once."""
+
+    return await get_service(request).bulk_update_status(
+        payload.ids,
+        payload.status
+    )
 
 
 # --------------------------------------------------

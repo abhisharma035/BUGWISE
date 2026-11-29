@@ -30,8 +30,38 @@ def is_auth_required() -> bool:
     }
 
 
+DEFAULT_JWT_SECRET = "bugwise-dev-secret-change-in-production"
+
+
+def get_environment() -> str:
+    return os.getenv("BUGWISE_ENV", "development").strip().lower()
+
+
+def is_production() -> bool:
+    return get_environment() in {"production", "prod"}
+
+
 def get_jwt_secret() -> str:
-    return os.getenv("JWT_SECRET_KEY", "bugwise-dev-secret-change-in-production")
+    return os.getenv("JWT_SECRET_KEY", DEFAULT_JWT_SECRET)
+
+
+def validate_production_config() -> list[str]:
+    """Return a list of problems that make the current config unsafe for production."""
+    if not is_production():
+        return []
+
+    problems: list[str] = []
+    secret = get_jwt_secret()
+    if secret == DEFAULT_JWT_SECRET or len(secret) < 32:
+        problems.append("JWT_SECRET_KEY must be set to a random value of at least 32 characters.")
+    if not is_auth_required():
+        problems.append("BUGWISE_AUTH_REQUIRED must be true.")
+    if not os.getenv("MONGODB_URI", "").strip():
+        problems.append("MONGODB_URI must be set (the local JSON fallback is disabled in production).")
+    if not get_github_webhook_secret() and not get_jira_webhook_secret():
+        # Webhooks are rejected without secrets in production, which is safe; no problem to report.
+        pass
+    return problems
 
 
 def get_jwt_expire_minutes() -> int:

@@ -44,6 +44,10 @@ class BugReportService:
             assigned_team=document.get("assigned_team"),
             review_status=document.get("review_status"),
             updated_at=document.get("updated_at"),
+            duplicate_of=(
+                str(document["duplicate_of"])
+                if document.get("duplicate_of") else None
+            ),
             external_source=document.get("external_source"),
             external_id=document.get("external_id"),
             external_url=document.get("external_url"),
@@ -135,6 +139,25 @@ class BugReportService:
         if not changes:
             raise ValueError("No changes supplied.")
 
+        if "duplicate_of" in changes:
+            target_id = changes["duplicate_of"]
+
+            if not ObjectId.is_valid(target_id):
+                raise ValueError("duplicate_of is not a valid bug report ID.")
+
+            if target_id == report_id:
+                raise ValueError("A bug report cannot be a duplicate of itself.")
+
+            target = await self.collection.find_one(
+                {"_id": ObjectId(target_id)},
+                {"_id": 1}
+            )
+            if target is None:
+                raise ValueError("duplicate_of target bug report does not exist.")
+
+            changes["duplicate_of"] = ObjectId(target_id)
+            changes.setdefault("status", "Duplicate")
+
         changes["updated_at"] = datetime.now(timezone.utc)
 
         existing = await self.collection.find_one(
@@ -151,6 +174,38 @@ class BugReportService:
         )
 
         return await self.get_bug_report(report_id)
+
+    async def bulk_update_status(
+        self,
+        ids: list[str],
+        new_status: str
+    ) -> dict:
+        """Set the status of several reports. Returns updated and missing IDs."""
+
+        updated: list[str] = []
+        missing: list[str] = []
+        now = datetime.now(timezone.utc)
+
+        for report_id in dict.fromkeys(ids):
+            if not ObjectId.is_valid(report_id):
+                missing.append(report_id)
+                continue
+
+            existing = await self.collection.find_one(
+                {"_id": ObjectId(report_id)},
+                {"_id": 1}
+            )
+            if existing is None:
+                missing.append(report_id)
+                continue
+
+            await self.collection.update_one(
+                {"_id": ObjectId(report_id)},
+                {"$set": {"status": new_status, "updated_at": now}}
+            )
+            updated.append(report_id)
+
+        return {"updated": updated, "not_found": missing, "status": new_status}
 
     async def _latest_analyses(
         self,

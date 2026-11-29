@@ -1,4 +1,4 @@
-import { getPriority } from "../utils/format";
+import { buildExportPath, getPriority } from "../utils/format";
 import { getWorkspacePreferences } from "../services/auth";
 
 import { useEffect, useMemo, useState } from "react";
@@ -71,6 +71,7 @@ export default function BugHistory() {
     const [priorityFilter, setPriorityFilter] = useState("All");
     const [statusFilter, setStatusFilter] = useState("All");
     const [loading, setLoading] = useState(true);
+    const [exporting, setExporting] = useState(false);
     const [error, setError] = useState("");
 
     const fetchReports = async (targetPage = page) => {
@@ -160,6 +161,35 @@ export default function BugHistory() {
         setStatusFilter("All");
     };
 
+    const exportCsv = async () => {
+        setExporting(true);
+        setError("");
+
+        try {
+            const csv = await api.get(
+                buildExportPath({
+                    status: statusFilter,
+                    priority: priorityFilter,
+                    search: searchTerm,
+                })
+            );
+
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "bugwise_bugs.csv";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(url);
+        } catch (err) {
+            setError(err.message || "Could not export bug reports.");
+        } finally {
+            setExporting(false);
+        }
+    };
+
     const underReviewCount = reports.filter(
         (report) => report.status === "In Progress"
     ).length;
@@ -176,13 +206,24 @@ export default function BugHistory() {
                 description="Search, filter and explore submitted software bug reports."
                 eyebrow="BUGWISE WORKSPACE"
                 action={
-                    <Link
-                        to="/submit-bug"
-                        className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
-                    >
-                        <Bug size={18} />
-                        Submit New Bug
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={exportCsv}
+                            disabled={exporting}
+                            className="bw-button-secondary inline-flex items-center gap-2"
+                        >
+                            {exporting ? "Exporting..." : "Export CSV"}
+                        </button>
+
+                        <Link
+                            to="/submit-bug"
+                            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-500"
+                        >
+                            <Bug size={18} />
+                            Submit New Bug
+                        </Link>
+                    </div>
                 }
             />
 

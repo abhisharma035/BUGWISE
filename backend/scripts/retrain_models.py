@@ -122,10 +122,12 @@ def train_priority_model(include_feedback: bool = False, save: bool = True) -> d
 
     # Evaluate existing saved model on test split as reference
     baseline_macro_f1 = 0.3583
+    baseline_balanced_acc = 0.41
     if PRIORITY_MODEL_PATH.is_file():
         old_model = joblib.load(PRIORITY_MODEL_PATH)
         old_pred = old_model.predict(X_test)
         baseline_macro_f1 = float(f1_score(y_test, old_pred, average="macro", zero_division=0))
+        baseline_balanced_acc = float(balanced_accuracy_score(y_test, old_pred))
 
     cv = StratifiedKFold(n_splits=3, shuffle=True, random_state=42)
     vectorizer = TfidfVectorizer(
@@ -206,7 +208,14 @@ def train_priority_model(include_feedback: bool = False, save: bool = True) -> d
         "test_weighted_f1": round(float(f1_score(y_test, y_pred, average="weighted", zero_division=0)), 4),
     }
 
-    promoted = metrics["test_macro_f1"] >= baseline_macro_f1
+    # Promote only if the candidate is not worse on the minority-sensitive metrics.
+    # Plain accuracy is deliberately ignored: with ~93% "Normal" it rewards
+    # predicting the majority class.
+    metrics["baseline_test_balanced_accuracy"] = round(baseline_balanced_acc, 4)
+    promoted = (
+        metrics["test_macro_f1"] >= baseline_macro_f1
+        and metrics["test_balanced_accuracy"] >= baseline_balanced_acc - 0.005
+    )
     metrics["promoted"] = promoted
 
     if save and promoted:

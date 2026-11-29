@@ -379,7 +379,87 @@ export default function BugDetails() {
                     )}
                 </div>
             </section>
+
+            <CommentsSection bugReportId={bugReportId} />
         </div>
+    );
+}
+
+function CommentsSection({ bugReportId }) {
+    const [comments, setComments] = useState([]);
+    const [draft, setDraft] = useState("");
+    const [busy, setBusy] = useState(false);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        let cancelled = false;
+        (async () => {
+            try {
+                const data = await api.get(`/api/v1/bugs/${bugReportId}/comments`);
+                if (!cancelled) setComments(Array.isArray(data) ? data : []);
+            } catch (err) {
+                if (!cancelled) setError(err.message || "Could not load comments.");
+            }
+        })();
+        return () => { cancelled = true; };
+    }, [bugReportId]);
+
+    const submit = async (event) => {
+        event.preventDefault();
+        const body = draft.trim();
+        if (!body || busy) return;
+
+        setBusy(true);
+        setError("");
+
+        try {
+            const created = await api.post(`/api/v1/bugs/${bugReportId}/comments`, { body });
+            setComments((previous) => [...previous, created]);
+            setDraft("");
+        } catch (err) {
+            setError(err.message || "Could not post comment.");
+        } finally {
+            setBusy(false);
+        }
+    };
+
+    return (
+        <section className="bw-card p-6">
+            <h2 className="font-bold text-white">Discussion ({comments.length})</h2>
+
+            <ul className="mt-4 space-y-3">
+                {comments.length === 0 && (
+                    <li className="text-sm text-slate-500">No comments yet. Start the discussion below.</li>
+                )}
+                {comments.map((comment) => (
+                    <li key={comment.id} className="rounded-xl border border-slate-700/70 bg-slate-800/50 p-3">
+                        <p className="text-xs text-slate-400">
+                            <strong className="text-slate-200">{comment.author}</strong>
+                            {comment.author_role ? ` (${comment.author_role})` : ""} ·{" "}
+                            {new Date(comment.created_at).toLocaleString()}
+                        </p>
+                        <p className="mt-1 whitespace-pre-wrap text-sm text-slate-200">{comment.body}</p>
+                    </li>
+                ))}
+            </ul>
+
+            <form onSubmit={submit} className="mt-4 space-y-2">
+                <label htmlFor="new-comment" className="sr-only">Add a comment</label>
+                <textarea
+                    id="new-comment"
+                    value={draft}
+                    onChange={(event) => setDraft(event.target.value)}
+                    maxLength={2000}
+                    rows={3}
+                    placeholder="Add a comment..."
+                    className="bw-input w-full"
+                />
+                {error && <p role="alert" className="text-sm text-rose-300">{error}</p>}
+                <button type="submit" disabled={busy || !draft.trim()} className="bw-button-primary">
+                    {busy ? "Posting..." : "Post comment"}
+                </button>
+            </form>
+        </section>
     );
 }
 

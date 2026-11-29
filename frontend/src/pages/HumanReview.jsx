@@ -332,8 +332,8 @@ export default function HumanReview() {
                                     type="button"
                                     onClick={() => setSelectedId(id)}
                                     className={`w-full rounded-xl border p-4 text-left transition ${active
-                                            ? "border-blue-500/50 bg-blue-500/10"
-                                            : "border-slate-700 bg-slate-900/50 hover:border-slate-600"
+                                        ? "border-blue-500/50 bg-blue-500/10"
+                                        : "border-slate-700 bg-slate-900/50 hover:border-slate-600"
                                         }`}
                                 >
                                     <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
@@ -482,8 +482,8 @@ export default function HumanReview() {
                                         type="button"
                                         onClick={() => setDecision("approved")}
                                         className={`flex items-center justify-center gap-2 rounded-xl border p-4 text-sm font-semibold ${decision === "approved"
-                                                ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
-                                                : "border-slate-700 text-slate-400 hover:bg-slate-800"
+                                            ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
+                                            : "border-slate-700 text-slate-400 hover:bg-slate-800"
                                             }`}
                                     >
                                         <CheckCircle2 size={19} />
@@ -494,8 +494,8 @@ export default function HumanReview() {
                                         type="button"
                                         onClick={() => setDecision("rejected")}
                                         className={`flex items-center justify-center gap-2 rounded-xl border p-4 text-sm font-semibold ${decision === "rejected"
-                                                ? "border-rose-500/50 bg-rose-500/10 text-rose-300"
-                                                : "border-slate-700 text-slate-400 hover:bg-slate-800"
+                                            ? "border-rose-500/50 bg-rose-500/10 text-rose-300"
+                                            : "border-slate-700 text-slate-400 hover:bg-slate-800"
                                             }`}
                                     >
                                         <XCircle size={19} />
@@ -506,8 +506,8 @@ export default function HumanReview() {
                                         type="button"
                                         onClick={() => setDecision("needs_revision")}
                                         className={`flex items-center justify-center gap-2 rounded-xl border p-4 text-sm font-semibold ${decision === "needs_revision"
-                                                ? "border-amber-500/50 bg-amber-500/10 text-amber-300"
-                                                : "border-slate-700 text-slate-400 hover:bg-slate-800"
+                                            ? "border-amber-500/50 bg-amber-500/10 text-amber-300"
+                                            : "border-slate-700 text-slate-400 hover:bg-slate-800"
                                             }`}
                                     >
                                         <RefreshCw size={19} />
@@ -584,8 +584,8 @@ export default function HumanReview() {
                                 <div
                                     role={notice.type === "error" ? "alert" : "status"}
                                     className={`rounded-xl border p-4 text-sm ${notice.type === "success"
-                                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
-                                            : "border-rose-500/30 bg-rose-500/10 text-rose-300"
+                                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                                        : "border-rose-500/30 bg-rose-500/10 text-rose-300"
                                         }`}
                                 >
                                     {notice.message}

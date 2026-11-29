@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import json
 import os
+import asyncio
 import unittest
 from types import SimpleNamespace
 
@@ -363,20 +364,30 @@ class AuthRbacPerUserSettingsAndObservabilityTests(unittest.TestCase):
 
         client = TestClient(app)
 
+        # Seed an admin directly (the first registered account becomes admin;
+        # afterwards self-registration can only ever create developers).
+        asyncio.run(app.state.db["users"].insert_one({
+            "name": "Admin User",
+            "email": "admin@example.com",
+            "password_hash": hash_password("Password123!"),
+            "role": "admin",
+        }))
+
         # Unauthenticated blocked when BUGWISE_AUTH_REQUIRED=true
         self.assertEqual(client.get("/api/v1/settings/").status_code, 401)
 
-        # Register two users with different roles
+        # Self-registration, even asking for admin, only yields a developer
         reg_dev = client.post(
             "/api/v1/auth/register",
             json={
                 "name": "Dev One",
                 "email": "dev@example.com",
                 "password": "Password123!",
-                "role": "developer",
+                "role": "admin",
             },
         )
         self.assertEqual(reg_dev.status_code, 201)
+        self.assertEqual(reg_dev.json()["user"]["role"], "developer")
         dev_token = reg_dev.json()["access_token"]
 
         # Duplicate email -> 409
@@ -390,16 +401,12 @@ class AuthRbacPerUserSettingsAndObservabilityTests(unittest.TestCase):
         )
         self.assertEqual(dup_reg.status_code, 409)
 
-        reg_admin = client.post(
-            "/api/v1/auth/register",
-            json={
-                "name": "Admin User",
-                "email": "admin@example.com",
-                "password": "Password123!",
-                "role": "admin",
-            },
+        admin_login = client.post(
+            "/api/v1/auth/login",
+            json={"email": "admin@example.com", "password": "Password123!"},
         )
-        admin_token = reg_admin.json()["access_token"]
+        self.assertEqual(admin_login.status_code, 200)
+        admin_token = admin_login.json()["access_token"]
 
         # Login works
         login = client.post(

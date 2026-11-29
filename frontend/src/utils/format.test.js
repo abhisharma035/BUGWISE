@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
 import {
+    buildExportPath,
     formatDecision,
     formatNumber,
     formatPercent,
@@ -66,6 +67,23 @@ describe("needsHumanReview", () => {
             false
         );
         assert.equal(needsHumanReview(null), false);
+    });
+});
+
+describe("buildExportPath", () => {
+    it("omits empty and 'All' filters", () => {
+        assert.equal(buildExportPath(), "/api/v1/bugs/export.csv");
+        assert.equal(
+            buildExportPath({ status: "All", priority: "All", search: "   " }),
+            "/api/v1/bugs/export.csv"
+        );
+    });
+
+    it("encodes active filters", () => {
+        assert.equal(
+            buildExportPath({ status: "In Progress", priority: "High", search: "a&b" }),
+            "/api/v1/bugs/export.csv?status=In+Progress&priority=High&search=a%26b"
+        );
     });
 });
 
