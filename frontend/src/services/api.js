@@ -1,4 +1,4 @@
-import { getAuthToken } from "./auth.js";
+import { clearAuthSession, getAuthToken } from "./auth.js";
 
 const API_BASE_URL =
     import.meta.env?.VITE_API_BASE_URL || "http://127.0.0.1:8000";
@@ -36,17 +36,27 @@ export function extractErrorMessage(data) {
 
 export async function apiRequestWithMeta(endpoint, options = {}) {
     const token = getAuthToken();
-    const headers = {
+    const buildHeaders = (authToken) => ({
         "Content-Type": "application/json",
         ...(API_KEY ? { "X-API-Key": API_KEY } : {}),
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(authToken ? { Authorization: `Bearer ${authToken}` } : {}),
         ...options.headers,
-    };
-
-    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-        ...options,
-        headers,
     });
+
+    let response = await fetch(`${API_BASE_URL}${endpoint}`, {
+        ...options,
+        headers: buildHeaders(token),
+    });
+
+    if (response.status === 401 && token && !endpoint.startsWith("/api/v1/auth/login")) {
+        clearAuthSession();
+        if (!endpoint.startsWith("/api/v1/auth/")) {
+            response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                ...options,
+                headers: buildHeaders(""),
+            });
+        }
+    }
 
     const contentType = response.headers.get("content-type");
     const data = contentType?.includes("application/json")
